@@ -47,7 +47,7 @@ class BackgroundMusic {
     try {
       const ctx = new Ctor();
       const master = ctx.createGain();
-      master.gain.value = this.volume * 0.18;
+      master.gain.value = this.volume * 0.42;
       master.connect(ctx.destination);
 
       const noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.05), ctx.sampleRate);
@@ -84,7 +84,7 @@ class BackgroundMusic {
     this.enabled = enabled;
     this.volume = volume;
     if (this.master && this.ctx) {
-      this.master.gain.setTargetAtTime(volume * 0.18, this.ctx.currentTime, 0.08);
+      this.master.gain.setTargetAtTime(volume * 0.42, this.ctx.currentTime, 0.08);
     }
     if (!enabled) this.stop();
   }

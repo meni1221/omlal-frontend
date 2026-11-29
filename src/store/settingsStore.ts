@@ -12,7 +12,7 @@ export interface Settings {
 const DEFAULTS: Settings = {
   musicEnabled: true,
   sfxEnabled: true,
-  volume: 0.28,
+  volume: 0.45,
   botsCount: 1,
 };
 
