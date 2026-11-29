@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { useGameStore } from '@/store/gameStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { SettingsSheet } from '@/components/layout/SettingsSheet';
@@ -26,6 +26,8 @@ import {
 import { ConnectionBanner, useOnlineStatus } from '@/components/layout/ConnectionBanner';
 import {
   CardIcon,
+  GamepadIcon,
+  HelpIcon,
   LinkIcon,
   PlayIcon,
   RobotIcon,
@@ -142,9 +144,12 @@ export function HomeScreen() {
       <ConnectionBanner />
 
       <header className="flex items-center justify-between px-4 pt-3">
-        <a href="/" aria-label={he.a11y.homeLink} onClick={(e) => e.preventDefault()}>
-          <Logo size={54} />
-        </a>
+        <span
+          aria-hidden="true"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-blue-100)] text-[var(--color-blue-700)]"
+        >
+          <GamepadIcon size={22} />
+        </span>
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -157,30 +162,35 @@ export function HomeScreen() {
           <button
             type="button"
             onClick={() => setRulesOpen(true)}
-            className="min-h-[44px] rounded-full px-3 text-[14px] font-bold text-[var(--color-blue-700)]"
+            aria-label={he.common.rules}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
           >
-            {he.common.rules}
+            <HelpIcon size={20} />
           </button>
         </div>
       </header>
 
       <main className="flex flex-1 flex-col gap-4 px-4 pb-10 pt-2">
-        <section className="flex flex-col items-center pt-1 text-center">
-          <Logo size={128} className="mb-1" />
-          <h1 className="text-balance font-display text-[34px] font-black leading-[1.05] text-[var(--color-navy)]">
+        <section className="relative flex flex-col items-center pt-3 text-center">
+          <span
+            aria-hidden="true"
+            className="absolute -top-2 h-24 w-32 rounded-full bg-[var(--color-orange-100)] blur-2xl"
+          />
+          <Logo size={124} className="home-logo mb-1" />
+          <h1 className="text-balance font-display text-[26px] font-black leading-[1.1] text-[var(--color-navy)]">
             {he.tagline}
           </h1>
-          <p className="mt-2 text-[14px] font-medium text-[var(--color-text-secondary)]">
+          <p className="home-compact-hide mt-2 text-[14px] font-medium text-[var(--color-text-secondary)]">
             {he.subtitle}
           </p>
-          <p className="mt-1 text-[12px] font-medium text-[var(--color-text-secondary)]">
+          <p className="home-compact-hide mt-1 text-[12px] font-medium text-[var(--color-text-secondary)]">
             {he.home.logoHint}
           </p>
         </section>
 
         <section
           aria-label={he.rules.title}
-          className="grid grid-cols-3 gap-2"
+          className="home-compact-hide grid grid-cols-3 gap-2"
         >
           {[
             { icon: <CardIcon size={18} />, label: he.rules.roundTitle },
@@ -223,7 +233,7 @@ export function HomeScreen() {
           </Card>
         )}
 
-        <Card variant="raised" padding="default">
+        <Card variant="raised" padding="default" className="compact-card">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-[20px] font-extrabold text-[var(--color-navy)]">
               {he.home.createCardTitle}
@@ -341,12 +351,16 @@ export function HomeScreen() {
           )}
         </Card>
 
-        <Card variant="plain" padding="default" className="bg-[var(--color-surface-muted)]">
+        <Card
+          variant="plain"
+          padding="default"
+          className="compact-card bg-[var(--color-surface-muted)]"
+        >
           <h2 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
             {he.home.joinTitle}
           </h2>
 
-          <div className="mb-3 mt-2 flex items-center gap-2">
+          <div className="home-compact-hide mb-3 mt-2 flex items-center gap-2">
             <Avatar id={avatar} name={name || '?'} size="sm" decorative />
             <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-[var(--color-navy)]">
               {name.trim() || he.home.namePlaceholder}
@@ -397,9 +411,10 @@ export function HomeScreen() {
         <button
           type="button"
           onClick={() => setRulesOpen(true)}
-          className="mx-auto min-h-[44px] rounded-full px-4 text-[14px] font-bold text-[var(--color-blue-700)]"
+          aria-label={he.common.rules}
+          className="home-compact-hide mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--color-blue-700)] shadow-[var(--shadow-sm)]"
         >
-          {he.home.rulesLink}
+          <HelpIcon size={20} />
         </button>
       </main>
 

@@ -75,9 +75,15 @@
     width: 100%;
     max-width: var(--app-max-width);
     margin-inline: auto;
-    min-height: 100dvh;
-    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
     padding-top: env(safe-area-inset-top);
+  }
+
+  .app-shell > main {
+    min-height: 0;
   }
 
   .surface {
@@ -217,25 +223,20 @@ body::before {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Faint logo watermark — original brand art, never interferes with text. */
-.game-stage::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url('/logo.webp');
-  background-repeat: no-repeat;
-  background-position: center 42%;
-  background-size: 86% auto;
-  opacity: 0.045;
+.wordmark {
+  background-image: linear-gradient(145deg, #ff8a24 0%, #f58220 38%, #1746c8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(20, 33, 61, 0.16));
+  letter-spacing: -0.03em;
 }
 
 /* ---- The card table ---------------------------------------------------- */
 .game-table {
   position: relative;
   width: 100%;
-  height: clamp(120px, 20dvh, 250px);
+  height: clamp(108px, 19dvh, 240px);
   border-radius: 32px;
   overflow: hidden;
   border: 6px solid rgba(255, 255, 255, 0.55);
@@ -478,6 +479,30 @@ body::before {
   }
 }
 
+.guess-history {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 4px 6px;
+}
+
+@media (max-height: 620px) {
+  .guess-history > div:first-child {
+    display: none;
+  }
+}
+
+.history-token {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: #fff;
+  transform: translateX(50%);
+  box-shadow: 0 1px 3px rgba(6, 16, 40, 0.35);
+}
+
 .scale-range-marker {
   position: absolute;
   top: 50%;
@@ -492,6 +517,113 @@ body::before {
 
 .scale-range-marker--high {
   background: var(--color-blue-700);
+}
+
+/* No page ever needs to scroll: compact everything on short screens. */
+@media (max-height: 760px) {
+  .home-logo img {
+    height: clamp(62px, 11dvh, 100px) !important;
+    width: auto !important;
+  }
+
+  .home-compact-hide {
+    display: none;
+  }
+
+  .app-shell main {
+    gap: 8px;
+  }
+
+  .app-shell main > section,
+  .app-shell main > div {
+    flex-shrink: 0;
+  }
+
+  .compact-card {
+    padding: 12px !important;
+  }
+
+  .compact-card > div:first-child {
+    margin-bottom: 8px !important;
+  }
+}
+
+@media (max-height: 620px) {
+  .results-hero {
+    min-height: 150px !important;
+    padding-top: 16px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .home-logo {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .app-shell:not(.game-screen) main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 8px;
+  }
+}
+
+/* Landscape phones and wide short screens: two-column board, still no scrolling. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .app-shell.game-screen {
+    max-width: 100%;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .game-screen > main {
+    padding: 0 10px 64px;
+  }
+
+  .game-stage {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .game-stage > :nth-child(-n + 2) {
+    display: none;
+  }
+
+  .game-table-column {
+    flex: 0 0 48%;
+    height: 100%;
+  }
+
+  .game-table-column .game-table {
+    height: 100%;
+  }
+
+  .game-play-column {
+    flex: 1 1 auto;
+    height: 100%;
+  }
+
+  .game-play-column .scenario-paper {
+    min-height: 92px;
+    padding: 10px 14px;
+  }
+
+  .game-play-column .scenario-paper p {
+    font-size: 15px !important;
+    line-height: 20px !important;
+  }
+
+  .game-screen .dock-fade {
+    max-width: 100%;
+  }
+
+  .reveal-card {
+    display: none;
+  }
 }
 
 /* Keep the whole play screen in view on shorter phones. */

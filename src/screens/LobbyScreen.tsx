@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { he } from '@/i18n/he';
+import { useNavigate } from 'react-router-dom';
+import { he } from '@/i18n';
 import type { GameStateView, Session } from '@/api/types';
 import { useGameStore } from '@/store/gameStore';
 import { copyText, shareUrl } from '@/lib/clipboard';
@@ -15,7 +16,7 @@ import {
   ShareIcon,
   UsersIcon,
 } from '@/components/ui';
-import { PlayIcon, PlusIcon, RobotIcon, TrashIcon } from '@/components/ui/Icons';
+import { HelpIcon, PlayIcon, PlusIcon, RobotIcon, TrashIcon } from '@/components/ui/Icons';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
 import { LeaveSheet } from '@/components/layout/LeaveSheet';
@@ -27,6 +28,7 @@ export interface LobbyScreenProps {
 }
 
 export function LobbyScreen({ state, session }: LobbyScreenProps) {
+  const navigate = useNavigate();
   const busy = useGameStore((s) => s.busy);
   const connection = useGameStore((s) => s.connection);
   const config = useGameStore((s) => s.config);
@@ -114,9 +116,10 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
           <button
             type="button"
             onClick={() => setRulesOpen(true)}
-            className="min-h-[44px] rounded-full px-3 text-[13px] font-bold text-[var(--color-blue-700)]"
+            aria-label={he.common.rules}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
           >
-            {he.common.rules}
+            <HelpIcon size={20} />
           </button>
         }
       />
@@ -168,15 +171,19 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
             </Badge>
           </div>
 
-          <ul role="list" className="grid grid-cols-2 gap-3">
+          <ul role="list" className="grid grid-cols-3 gap-2">
             {players.map((player) => (
-              <li key={player.id}>
-                <PlayerChip player={player} isMe={player.id === session.playerId} variant="tile" />
+              <li key={player.id} className="flex justify-center">
+                <PlayerChip
+                  player={player}
+                  isMe={player.id === session.playerId}
+                  variant="compact"
+                />
               </li>
             ))}
             {!full &&
               Array.from({ length: emptySlots }).map((_, index) => (
-                <li key={`empty-${index}`}>
+                <li key={`empty-${index}`} className="home-compact-hide">
                   <EmptySlot />
                 </li>
               ))}
@@ -309,6 +316,7 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
         onLeave={async () => {
           await leave();
           setLeaveOpen(false);
+          navigate('/');
         }}
         isHost={isHost}
         busy={busy === 'leave'}

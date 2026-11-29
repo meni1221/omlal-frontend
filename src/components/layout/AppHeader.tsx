@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { ChevronRightIcon } from '@/components/ui';
 
 export interface AppHeaderProps {
@@ -44,13 +44,6 @@ export function AppHeader({
             center && 'justify-center text-center',
           )}
         >
-          <img
-            src="/logo.webp"
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="h-6 w-auto shrink-0 object-contain"
-          />
           <span className="truncate">{title}</span>
         </div>
         <div className="flex shrink-0 items-center gap-1">{right}</div>

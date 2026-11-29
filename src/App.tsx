@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useGameStore } from '@/store/gameStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { music } from '@/lib/music';
 import { sfx } from '@/lib/sfx';
+import { getLocale } from '@/i18n';
+import { GlobalSoundButton } from '@/components/layout/GlobalSoundButton';
 import { Toaster } from '@/components/ui';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { RoomScreen } from '@/screens/RoomScreen';
@@ -14,6 +16,7 @@ export default function App() {
   const musicEnabled = useSettingsStore((s) => s.musicEnabled);
   const sfxEnabled = useSettingsStore((s) => s.sfxEnabled);
   const volume = useSettingsStore((s) => s.volume);
+  const [locale, setLocaleState] = useState(getLocale());
 
   useEffect(() => {
     wire();
@@ -36,14 +39,23 @@ export default function App() {
     };
   }, [musicEnabled]);
 
+  useEffect(() => {
+    const onLocale = () => setLocaleState(getLocale());
+    window.addEventListener('omlal:locale', onLocale);
+    return () => window.removeEventListener('omlal:locale', onLocale);
+  }, []);
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomeScreen />} />
-        <Route path="/join/:code" element={<HomeScreen />} />
-        <Route path="/room/:code" element={<RoomScreen />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <GlobalSoundButton />
+      <div key={locale} className="contents">
+        <Routes>
+          <Route path="/" element={<HomeScreen />} />
+          <Route path="/join/:code" element={<HomeScreen />} />
+          <Route path="/room/:code" element={<RoomScreen />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
       <Toaster />
     </BrowserRouter>
   );

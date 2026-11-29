@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import type { GameStateView, Session } from '@/api/types';
 import { topScorers } from '@/api/types';
 import { joinNames } from '@/lib/format';
@@ -73,7 +73,7 @@ export function ResultsScreen({ state, session }: ResultsScreenProps) {
 
       <main className="flex flex-1 flex-col pb-[150px]">
         <section
-          className="relative flex min-h-[280px] flex-col items-center justify-end overflow-hidden rounded-b-[32px] px-5 pb-12 pt-8 text-white"
+          className="results-hero relative flex min-h-[280px] flex-col items-center justify-end overflow-hidden rounded-b-[32px] px-5 pb-12 pt-8 text-white"
           style={{ background: 'var(--gradient-night)' }}
         >
           <div

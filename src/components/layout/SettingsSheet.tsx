@@ -1,7 +1,8 @@
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { useSettingsStore } from '@/store/settingsStore';
 import { music } from '@/lib/music';
+import { getLocale, setLocale, type Locale } from '@/i18n';
 import { Button, Card, Sheet } from '@/components/ui';
 import {
   BoltIcon,
@@ -30,6 +31,28 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
   return (
     <Sheet open={open} onClose={onClose} title={he.settings.title} variant="bottom">
       <div className="flex flex-col gap-3 pb-6">
+        <Card variant="plain" padding="default">
+          <p className="text-[15px] font-bold text-[var(--color-navy)]">
+            {he.settings.language}
+          </p>
+          <p className="mb-3 text-[12px] leading-snug text-[var(--color-text-secondary)]">
+            {he.settings.languageHint}
+          </p>
+          <div className="flex gap-2">
+            {(['he', 'en'] as Locale[]).map((locale) => (
+              <Button
+                key={locale}
+                size="sm"
+                variant={getLocale() === locale ? 'primary' : 'secondary'}
+                className="flex-1"
+                onClick={() => setLocale(locale)}
+              >
+                {locale === 'he' ? 'עברית' : 'English'}
+              </Button>
+            ))}
+          </div>
+        </Card>
+
         <Card variant="plain" padding="default">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2">
