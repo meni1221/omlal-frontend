@@ -37,8 +37,8 @@ export function GameTable({
       {players.map((player, index) => {
         // Spread seats evenly around an ellipse; rotate so the host sits at the top.
         const angle = -Math.PI / 2 + (index / total) * Math.PI * 2;
-        const left = 50 + Math.cos(angle) * 42;
-        const top = 50 + Math.sin(angle) * 38;
+        const left = 50 + Math.cos(angle) * 33;
+        const top = 50 + Math.sin(angle) * 37;
 
         return (
           <div

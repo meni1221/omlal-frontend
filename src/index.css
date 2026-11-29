@@ -583,7 +583,7 @@ body::after {
 }
 
 /* No page ever needs to scroll: compact everything on short screens. */
-@media (max-height: 900px) {
+@media (max-height: 1100px) {
   .app-shell:not(.game-screen) main {
     padding-bottom: 12px !important;
   }
@@ -651,6 +651,10 @@ body::after {
   .join-button {
     margin-top: 0 !important;
     flex-shrink: 0;
+  }
+
+  .join-card > p {
+    display: none;
   }
 }
 

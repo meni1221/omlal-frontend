@@ -344,7 +344,7 @@ export function HomeScreen() {
             {creating ? he.home.creating : he.home.create}
           </Button>
           {!online && (
-            <p className="mt-2 text-center text-[12px] text-[var(--color-text-secondary)]">
+            <p className="mt-2 max-w-full break-words text-center text-[12px] text-[var(--color-text-secondary)]">
               {he.home.offlineHint}
             </p>
           )}
@@ -406,7 +406,7 @@ export function HomeScreen() {
             {joining ? he.home.joining : he.home.join}
           </Button>
           {(!codeValid || !nameValid) && (
-            <p className="mt-2 text-center text-[12px] text-[var(--color-text-secondary)]">
+            <p className="mt-2 max-w-full break-words text-center text-[12px] text-[var(--color-text-secondary)]">
               {he.home.joinDisabled}
             </p>
           )}
