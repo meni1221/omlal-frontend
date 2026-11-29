@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { he } from '@/i18n';
 import { useGameStore } from '@/store/gameStore';
+import { toast } from '@/store/toastStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { SettingsSheet } from '@/components/layout/SettingsSheet';
 import { AVATARS, avatarLabel, randomAvatar } from '@/lib/avatars';
@@ -105,11 +106,13 @@ export function HomeScreen() {
     const codeValidation = validateCode(code);
     if (nameValidation) {
       setNameError(nameValidation);
+      toast.error(nameValidation); // helper text is hidden on short screens
       nameRef.current?.focus();
       return;
     }
     if (codeValidation) {
       setCodeError(codeValidation);
+      toast.error(codeValidation); // helper text is hidden on short screens
       return;
     }
     setNameError(null);

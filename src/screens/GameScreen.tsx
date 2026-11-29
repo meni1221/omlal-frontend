@@ -128,7 +128,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
     : he.game.readerIs(turnPlayer?.name ?? '');
 
   return (
-    <div className="app-shell game-screen flex h-[100dvh] flex-col overflow-hidden">
+    <div className="app-shell game-screen relative flex h-[100dvh] flex-col overflow-hidden">
       <AppHeader
         title={he.game.round(roundIndex)}
         onBack={() => setLeaveOpen(true)}
@@ -189,7 +189,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
       {state.paused && (
         <div
           role="status"
-          className="mx-3 rounded-[12px] border-2 border-[var(--color-navy)] bg-[var(--color-orange-100)] px-3 py-1.5 text-center text-[12px] font-bold text-[var(--color-navy)]"
+          className="absolute inset-x-3 top-[52px] z-[var(--z-header)] rounded-[12px] border-2 border-[var(--color-navy)] bg-[var(--color-orange-100)] px-3 py-1.5 text-center text-[12px] font-bold text-[var(--color-navy)]"
         >
           {he.game.pausedBanner}
         </div>
