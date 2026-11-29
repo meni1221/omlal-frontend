@@ -39,7 +39,7 @@ export function GameTable({
             meId={meId}
             round={round}
             targetCards={targetCards}
-            left={50 + Math.cos(angle) * 33}
+            left={50 + Math.cos(angle) * 30}
             top={50 + Math.sin(angle) * 37}
           />
         );

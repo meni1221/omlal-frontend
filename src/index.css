@@ -426,7 +426,7 @@ body::after {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  max-width: 116px;
+  max-width: 138px;
   padding: 4px 6px;
   border: 2px solid var(--color-navy);
   border-radius: var(--radius-md);
@@ -475,7 +475,7 @@ body::after {
 }
 
 .game-seat-name {
-  max-width: 84px;
+  max-width: 96px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -887,6 +887,10 @@ body::after {
   }
 
   .range-label {
+    display: none;
+  }
+
+  .game-table-center-label {
     display: none;
   }
 }
