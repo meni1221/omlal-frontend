@@ -354,9 +354,9 @@ export function HomeScreen() {
         <Card
           variant="plain"
           padding="default"
-          className="compact-card bg-[var(--color-surface-muted)]"
+          className="join-card compact-card bg-[var(--color-surface-muted)]"
         >
-          <h2 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
+          <h2 className="join-title font-display text-[19px] font-extrabold text-[var(--color-navy)]">
             {he.home.joinTitle}
           </h2>
 
@@ -391,7 +391,7 @@ export function HomeScreen() {
           </div>
 
           <Button
-            className="mt-4"
+            className="join-button mt-4"
             variant="secondary"
             size="md"
             leadingIcon={<LinkIcon size={17} />}
