@@ -366,8 +366,18 @@ export function MiseryScale({
         </div>
 
         <div className="mt-2 flex items-center justify-between font-numeric text-[12px] font-semibold text-[var(--color-text-secondary)]">
-          <span>{max}</span>
-          <span>{min}</span>
+          <span className="flex flex-col items-center leading-tight">
+            <span>{max}</span>
+            <span className="text-[9px] font-bold text-[var(--color-danger-700)]">
+              {he.game.scaleHigh}
+            </span>
+          </span>
+          <span className="flex flex-col items-center leading-tight">
+            <span>{min}</span>
+            <span className="text-[9px] font-bold text-[var(--color-success-700)]">
+              {he.game.scaleLow}
+            </span>
+          </span>
         </div>
       </div>
 

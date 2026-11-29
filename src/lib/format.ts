@@ -1,26 +1,43 @@
+import { getLocale } from '@/i18n';
+
 export interface MiseryBand {
   index: 1 | 2 | 3 | 4 | 5 | 6;
   label: string;
   color: string;
 }
 
-const BANDS: MiseryBand[] = [
-  { index: 1, label: 'בסדר', color: 'var(--color-misery-1)' },
-  { index: 2, label: 'מעצבן', color: 'var(--color-misery-2)' },
-  { index: 3, label: 'מבאס', color: 'var(--color-misery-3)' },
-  { index: 4, label: 'גרוע', color: 'var(--color-misery-4)' },
-  { index: 5, label: 'נורא', color: 'var(--color-misery-5)' },
-  { index: 6, label: 'אסון', color: 'var(--color-misery-6)' },
+const COLORS = [
+  'var(--color-misery-1)',
+  'var(--color-misery-2)',
+  'var(--color-misery-3)',
+  'var(--color-misery-4)',
+  'var(--color-misery-5)',
+  'var(--color-misery-6)',
 ];
+
+const LABELS: Record<'he' | 'en', string[]> = {
+  he: ['בסדר', 'מעצבן', 'מבאס', 'גרוע', 'נורא', 'אסון'],
+  en: ['fine', 'annoying', 'ugh', 'bad', 'awful', 'disaster'],
+};
+
+function bands(): MiseryBand[] {
+  const locale = getLocale();
+  return LABELS[locale].map((label, index) => ({
+    index: (index + 1) as MiseryBand['index'],
+    label,
+    color: COLORS[index]!,
+  }));
+}
 
 export function miseryBand(value: number): MiseryBand {
   const v = clamp(Math.round(value), 1, 100);
-  if (v <= 20) return BANDS[0];
-  if (v <= 40) return BANDS[1];
-  if (v <= 60) return BANDS[2];
-  if (v <= 80) return BANDS[3];
-  if (v <= 95) return BANDS[4];
-  return BANDS[5];
+  const list = bands();
+  if (v <= 20) return list[0];
+  if (v <= 40) return list[1];
+  if (v <= 60) return list[2];
+  if (v <= 80) return list[3];
+  if (v <= 95) return list[4];
+  return list[5];
 }
 
 export function clamp(value: number, min: number, max: number): number {
