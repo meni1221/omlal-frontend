@@ -92,7 +92,7 @@ export function ScenarioCard({
   }
 
   const length = Array.from(card.text).length;
-  const long = length > (compact ? 90 : 180);
+  const long = length > 180;
 
   return (
     <motion.article
@@ -121,7 +121,7 @@ export function ScenarioCard({
         className={clsx(
           'flex flex-1 items-center justify-center px-1 text-center text-[var(--color-cream)]',
           compact ? compactTextClass(length) : textClass(length),
-          (compact || long) && !expanded && 'line-clamp-6',
+          long && !expanded && 'line-clamp-8',
         )}
       >
         {card.text}
