@@ -153,6 +153,20 @@
     box-shadow: none;
     border-radius: var(--radius-lg);
   }
+
+  /* Toy-like controls: chunky outline + hard drop shadow, no layout shift on press. */
+  .game-button {
+    border: 2px solid var(--color-navy) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow:
+      0 4px 0 var(--color-navy),
+      0 12px 20px -12px rgba(20, 33, 61, 0.55) !important;
+  }
+
+  .game-button:active:not(:disabled) {
+    transform: translateY(3px) scale(0.99);
+    box-shadow: 0 1px 0 var(--color-navy) !important;
+  }
 }
 
 html,
@@ -195,6 +209,20 @@ body::before {
   background-size: cover;
   background-position: center top;
   opacity: 0.18;
+}
+
+/* Confetti-like dots in the brand palette — a quiet party backdrop. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 138, 36, 0.16) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(36, 99, 235, 0.14) 1px, transparent 1.5px);
+  background-size: 46px 46px, 31px 31px;
+  background-position: 8px 12px, 22px 4px;
 }
 
 #root {
@@ -272,16 +300,21 @@ body::before {
 
 .game-seat {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(-2deg);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   max-width: 116px;
   padding: 4px 6px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 4px 12px rgba(8, 20, 48, 0.28);
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  box-shadow: 0 3px 0 var(--color-navy), 0 8px 14px rgba(8, 20, 48, 0.3);
+}
+
+.game-seat:nth-child(even) {
+  transform: translate(-50%, -50%) rotate(2deg);
 }
 
 .game-seat-main {
@@ -391,6 +424,9 @@ body::before {
   border-radius: var(--radius-md);
   border: 2px solid var(--color-cream);
   overflow: hidden;
+  box-shadow:
+    0 5px 0 rgba(20, 33, 61, 0.35),
+    0 18px 30px -14px rgba(20, 33, 61, 0.65);
 }
 
 .scenario-paper {

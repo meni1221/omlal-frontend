@@ -56,7 +56,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-[20px] font-display font-bold',
+        'game-button inline-flex items-center justify-center gap-2 rounded-[20px] font-display font-bold',
         'transition-[transform,background-color,box-shadow,opacity] duration-[140ms]',
         'active:scale-[.97] disabled:pointer-events-none disabled:opacity-[.45] disabled:shadow-none',
         'select-none',
