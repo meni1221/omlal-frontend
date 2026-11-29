@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { getLocale, he } from '@/i18n';
 
 export interface CardBackProps {
   className?: string;
@@ -18,7 +18,7 @@ export function CardBack({ className, decorative = true }: CardBackProps) {
       aria-label={decorative ? undefined : he.brandAlt}
     >
       <img
-        src="/logo.webp"
+        src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
         alt={decorative ? '' : he.brandAlt}
         draggable={false}
         className="card-back-logo"

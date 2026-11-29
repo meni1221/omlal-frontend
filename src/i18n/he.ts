@@ -150,6 +150,7 @@ export const he = {
     seat: (name: string, cards: number, target: number) =>
       `${name}, ${cards} מתוך ${target} קלפים`,
     cardsWon: (n: number) => `${n} קלפים שנצברו`,
+    guessedCards: 'קלפים שניחשו כבר',
   },
 
   game: {

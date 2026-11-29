@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { getLocale, he } from '@/i18n';
 import type { PublicCard } from '@/api/types';
 import { stableHash } from '@/lib/avatars';
 import { Badge, Skeleton } from '@/components/ui';
@@ -119,7 +119,7 @@ export function ScenarioCard({
       )}
 
       <img
-        src="/logo.webp"
+        src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
         alt=""
         aria-hidden="true"
         draggable={false}

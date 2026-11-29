@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { getLocale, he } from '@/i18n';
 
 export interface LogoProps {
   size?: number;
@@ -16,7 +16,7 @@ export function Logo({ size = 120, className, withWordmark = false, inverse = fa
   return (
     <div className={clsx('inline-flex items-center gap-3', className)}>
       <img
-        src="/logo.webp"
+        src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
         alt={he.brandAlt}
         width={size}
         height={size}

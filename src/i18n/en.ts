@@ -84,6 +84,7 @@ export const en = {
     seat: (name: string, cards: number, target: number) =>
       `${name}, ${cards} of ${target} cards`,
     cardsWon: (n: number) => `${n} cards collected`,
+    guessedCards: 'Guessed cards',
   },
 
   home: {
