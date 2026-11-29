@@ -1,0 +1,319 @@
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
+import clsx from 'clsx';
+import { he } from '@/i18n/he';
+import type { GuessResult, PlayerView } from '@/api/types';
+import { clamp, clampGuess, miseryBand } from '@/lib/format';
+import { Avatar } from '@/components/ui';
+
+export interface MiseryReveal {
+  misery: number;
+  results: GuessResult[];
+  players: PlayerView[];
+}
+
+export interface MiseryScaleProps {
+  value: number;
+  onChange?: (value: number) => void;
+  disabled?: boolean;
+  locked?: boolean;
+  reveal?: MiseryReveal | null;
+  compact?: boolean;
+  helper?: string;
+  helperId?: string;
+  className?: string;
+  testId?: string;
+}
+
+const OUTCOME_RING: Record<GuessResult['outcome'], string> = {
+  perfect: 'var(--color-success-500)',
+  close: 'var(--color-orange-500)',
+  miss: 'var(--color-navy-300, #a3afc7)',
+  timeout: 'rgba(163,175,199,0.45)',
+};
+
+function percentOf(value: number): number {
+  return ((clampGuess(value) - 1) / 99) * 100;
+}
+
+export function MiseryScale({
+  value,
+  onChange,
+  disabled = false,
+  locked = false,
+  reveal = null,
+  compact = false,
+  helper = he.game.helper,
+  helperId,
+  className,
+  testId,
+}: MiseryScaleProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const interactive = !disabled && !locked && !reveal;
+  const displayValue = reveal ? reveal.misery : clampGuess(value);
+  const band = miseryBand(displayValue);
+  const pct = percentOf(displayValue);
+  const bubblePct = clamp(pct, 9, 91);
+
+  const commit = useCallback(
+    (next: number) => {
+      if (!interactive) return;
+      onChange?.(clampGuess(next));
+    },
+    [interactive, onChange],
+  );
+
+  const valueFromClientX = useCallback((clientX: number) => {
+    const track = trackRef.current;
+    if (!track) return 50;
+    const rect = track.getBoundingClientRect();
+    if (rect.width <= 0) return 50;
+    const ratio = 1 - (clientX - rect.left) / rect.width; // RTL: 1 at the right edge
+    return clampGuess(1 + ratio * 99);
+  }, []);
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!interactive) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+    commit(valueFromClientX(event.clientX));
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragging || !interactive) return;
+    commit(valueFromClientX(event.clientX));
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    setDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!interactive) return;
+    let next: number | null = null;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        next = displayValue + 1;
+        break;
+      case 'ArrowRight':
+      case 'ArrowDown':
+        next = displayValue - 1;
+        break;
+      case 'PageUp':
+        next = displayValue + 10;
+        break;
+      case 'PageDown':
+        next = displayValue - 10;
+        break;
+      case 'Home':
+        next = 1;
+        break;
+      case 'End':
+        next = 100;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    commit(next);
+  };
+
+  const guessMarkers = useMemo(() => {
+    if (!reveal) return [];
+    const players = new Map(reveal.players.map((p) => [p.id, p]));
+    const lanes = new Map<number, number>();
+    return reveal.results
+      .filter((r) => r.value !== null)
+      .map((result) => {
+        const bucket = Math.round(result.value as number);
+        const lane = lanes.get(bucket) ?? 0;
+        lanes.set(bucket, lane + 1);
+        return {
+          result,
+          player: players.get(result.playerId) ?? null,
+          lane: lane % 3,
+        };
+      });
+  }, [reveal]);
+
+  return (
+    <div
+      className={clsx(
+        'rounded-[20px] border border-[var(--color-border-subtle)] bg-white p-4 shadow-[var(--shadow-sm)]',
+        disabled && 'opacity-45',
+        className,
+      )}
+      data-testid={testId}
+    >
+      <div className="mb-1 flex items-center justify-between gap-2">
+        <p className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
+          {he.game.prompt}
+        </p>
+        <span
+          className="text-[14px] font-bold"
+          style={{ color: band.color }}
+        >
+          {band.label}
+        </span>
+      </div>
+
+      <div className={clsx('relative', compact ? 'pb-6 pt-11' : 'pb-7 pt-12')}>
+        {/* Value bubble */}
+        <div
+          className="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center"
+          style={{
+            insetInlineStart: `${bubblePct}%`,
+            transform: 'translateX(50%)',
+          }}
+          aria-hidden="true"
+        >
+          <span
+            className="flex min-w-[56px] items-center justify-center rounded-[16px] border bg-white px-2 py-1 font-numeric text-[20px] font-extrabold tabular-nums shadow-[var(--shadow-md)]"
+            style={{ color: band.color, borderColor: band.color }}
+          >
+            {displayValue}
+          </span>
+          <span
+            className="mt-0.5 h-2 w-2 rotate-45 border-b border-e bg-white"
+            style={{ borderColor: band.color }}
+          />
+        </div>
+
+        <div
+          ref={trackRef}
+          role={reveal ? undefined : 'slider'}
+          tabIndex={reveal ? undefined : interactive ? 0 : -1}
+          aria-label={he.a11y.guessSlider}
+          aria-valuemin={1}
+          aria-valuemax={100}
+          aria-valuenow={reveal ? undefined : displayValue}
+          aria-valuetext={`${displayValue}, ${band.label}`}
+          aria-disabled={!interactive || undefined}
+          aria-describedby={helperId}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onKeyDown={onKeyDown}
+          className={clsx(
+            'relative h-[14px] touch-none rounded-full',
+            interactive ? 'cursor-pointer' : 'cursor-default',
+            'focus-visible:outline-none focus-visible:shadow-[var(--shadow-focus)]',
+            locked && 'saturate-[.55]',
+          )}
+          style={{
+            background: 'var(--gradient-misery)',
+            boxShadow: 'var(--shadow-inset-scale)',
+            border: '1px solid rgba(20,33,61,0.08)',
+          }}
+        >
+          {/* Guess markers (reveal only) */}
+          {reveal && (
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              {guessMarkers.map(({ result, player, lane }, index) => {
+                const left = percentOf(result.value as number);
+                return (
+                  <span
+                    key={`${result.playerId}-${index}`}
+                    className="absolute flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-[var(--shadow-sm)]"
+                    style={{
+                      insetInlineStart: `${left}%`,
+                      bottom: `calc(100% + ${6 + lane * 15}px)`,
+                      transform: 'translateX(50%)',
+                      border: `3px solid ${OUTCOME_RING[result.outcome]}`,
+                      opacity: result.outcome === 'timeout' ? 0.45 : 1,
+                    }}
+                  >
+                    {player ? (
+                      <Avatar id={player.avatar} name={player.name} size="xs" decorative />
+                    ) : (
+                      <span className="h-2 w-2 rounded-full bg-[var(--color-navy)]" />
+                    )}
+                  </span>
+                );
+              })}
+
+              {/* True misery flag */}
+              <span
+                className="absolute flex flex-col items-center"
+                style={{
+                  insetInlineStart: `${pct}%`,
+                  bottom: 'calc(100% + 44px)',
+                  transform: 'translateX(50%)',
+                }}
+              >
+                <span
+                  className="flex h-8 min-w-8 items-center justify-center rounded-[10px] px-1.5 font-numeric text-[14px] font-extrabold text-white shadow-[var(--shadow-md)]"
+                  style={{ background: 'var(--color-navy)' }}
+                >
+                  {reveal.misery}
+                </span>
+                <span className="h-3 w-0.5 bg-[var(--color-navy)]" />
+              </span>
+            </div>
+          )}
+
+          {/* Thumb */}
+          <span
+            className={clsx(
+              'pointer-events-none absolute top-1/2 flex h-11 w-11 items-center justify-center',
+              dragging && 'scale-105',
+            )}
+            style={{
+              insetInlineStart: `${pct}%`,
+              transform: 'translate(50%, -50%)',
+              transition: dragging ? 'none' : 'inset-inline-start 180ms var(--ease-spring)',
+            }}
+            aria-hidden="true"
+          >
+            <span
+              className="h-8 w-8 rounded-full border-[3px] bg-white shadow-[var(--shadow-md)]"
+              style={{ borderColor: 'var(--color-blue-700)' }}
+            />
+          </span>
+        </div>
+
+        <div className="mt-2 flex items-center justify-between font-numeric text-[12px] font-semibold text-[var(--color-text-secondary)]">
+          <span>100</span>
+          <span>1</span>
+        </div>
+      </div>
+
+      <div className="mt-1 flex items-center gap-3">
+        <p id={helperId} className="flex-1 text-[12px] leading-4 text-[var(--color-text-secondary)]">
+          {locked ? he.game.locked : helper}
+        </p>
+        {!reveal && (
+          <label className="flex items-center gap-1.5">
+            <span className="sr-only">{he.game.exactGuess}</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={100}
+              value={displayValue}
+              disabled={!interactive}
+              onChange={(event) => {
+                const parsed = Number(event.target.value);
+                if (Number.isFinite(parsed)) commit(parsed);
+              }}
+              className="h-11 w-[72px] rounded-[12px] border border-[var(--color-border-input)] bg-white text-center font-numeric text-[16px] font-bold tabular-nums text-[var(--color-navy)] focus:border-[var(--color-blue-700)] focus:outline-none focus:shadow-[var(--shadow-focus)] disabled:opacity-60"
+            />
+          </label>
+        )}
+      </div>
+    </div>
+  );
+}

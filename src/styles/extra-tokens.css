@@ -1,0 +1,163 @@
+/* OMLAL — additive tokens that the base palette file does not define.
+   Names match DESIGN_SYSTEM.md; values are the frozen brand ramps. */
+:root {
+  /* Semantic surfaces */
+  --color-surface: var(--color-white);
+  --color-surface-muted: #f6f8fc;
+  --color-surface-sunken: #e9effa;
+  --color-surface-inverse: var(--color-navy);
+  --color-surface-accent-soft: #fff4e8;
+  --color-border-subtle: #e5ebf6;
+  --color-border-input: #7e8cab;
+  --color-text-primary: var(--color-navy);
+  --color-text-secondary: #4c5a78;
+  --color-success-700: #0c7a52;
+  --color-success-500: #1fa971;
+  --color-danger-700: #b3232b;
+  --color-danger-500: #e5484d;
+  --color-warning-700: #8a5a00;
+  --color-focus-ring: var(--color-blue-700);
+
+  /* Misery bands (1–100) */
+  --color-misery-1: #2f80ed;
+  --color-misery-2: #27b48a;
+  --color-misery-3: #f5b301;
+  --color-misery-4: #ff8a24;
+  --color-misery-5: #f2603c;
+  --color-misery-6: #c4292f;
+  --gradient-misery: linear-gradient(
+    to left,
+    #2f80ed 0%,
+    #27b48a 20%,
+    #f5b301 40%,
+    #ff8a24 60%,
+    #f2603c 80%,
+    #c4292f 100%
+  );
+
+  /* Avatar pastel / ink pairs */
+  --color-avatar-1-bg: #dce6ff;
+  --color-avatar-1-ink: #1746c8;
+  --color-avatar-2-bg: #ffe6cc;
+  --color-avatar-2-ink: #9c470c;
+  --color-avatar-3-bg: #dcf7ec;
+  --color-avatar-3-ink: #0c7a52;
+  --color-avatar-4-bg: #f3e4ff;
+  --color-avatar-4-ink: #6b2fa8;
+  --color-avatar-5-bg: #ffe4e5;
+  --color-avatar-5-ink: #b3232b;
+  --color-avatar-6-bg: #e6f4ff;
+  --color-avatar-6-ink: #0e3fa6;
+  --color-avatar-7-bg: #fff4cc;
+  --color-avatar-7-ink: #7a3a0f;
+  --color-avatar-8-bg: #e7ebf3;
+  --color-avatar-8-ink: #34425f;
+
+  /* Layout helpers */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-dock-padding: calc(12px + var(--safe-bottom));
+  --touch-target-min: 44px;
+  --font-numeric: 'Rubik', 'Heebo', system-ui, sans-serif;
+  --shadow-inset-scale: inset 0 1px 2px rgba(20, 33, 61, 0.18);
+  --shadow-focus: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-blue-700);
+  --shadow-focus-inverse: 0 0 0 3px var(--color-navy), 0 0 0 6px var(--color-orange-300);
+  --tracking-code: 0.18em;
+}
+
+@keyframes omlal-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes omlal-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes omlal-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes omlal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes omlal-pop-in {
+  0% {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes omlal-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(4px);
+  }
+  40%,
+  80% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes omlal-confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--confetti-drift, 0px), 108vh, 0) rotate(var(--confetti-spin, 540deg));
+    opacity: 0.9;
+  }
+}
+
+@keyframes omlal-timer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omlal-confetti-piece {
+    animation: none !important;
+  }
+}

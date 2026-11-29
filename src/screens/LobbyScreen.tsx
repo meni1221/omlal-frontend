@@ -1,0 +1,312 @@
+import { useState } from 'react';
+import { he } from '@/i18n/he';
+import type { GameStateView, Session } from '@/api/types';
+import { useGameStore } from '@/store/gameStore';
+import { copyText, shareUrl } from '@/lib/clipboard';
+import { toast } from '@/store/toastStore';
+import {
+  Badge,
+  Button,
+  Card,
+  CopyIcon,
+  EmptySlot,
+  LinkIcon,
+  PlayerChip,
+  ShareIcon,
+  UsersIcon,
+} from '@/components/ui';
+import { AppHeader } from '@/components/layout/AppHeader';
+import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
+import { LeaveSheet } from '@/components/layout/LeaveSheet';
+import { RulesSheet } from '@/components/layout/RulesSheet';
+
+export interface LobbyScreenProps {
+  state: GameStateView;
+  session: Session;
+}
+
+export function LobbyScreen({ state, session }: LobbyScreenProps) {
+  const busy = useGameStore((s) => s.busy);
+  const connection = useGameStore((s) => s.connection);
+  const config = useGameStore((s) => s.config);
+  const startGame = useGameStore((s) => s.startGame);
+  const addBots = useGameStore((s) => s.addBots);
+  const removeBot = useGameStore((s) => s.removeBot);
+  const leave = useGameStore((s) => s.leave);
+
+  const [leaveOpen, setLeaveOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [botBusy, setBotBusy] = useState(false);
+
+  const isHost = state.hostId === session.playerId;
+  const connected = connection === 'connected';
+  const players = state.players;
+  const canStart = players.length >= config.minPlayers && connected && !busy;
+  const emptySlots = Math.max(0, config.maxPlayers - players.length);
+  const full = players.length >= config.maxPlayers;
+
+  const handleCopy = async () => {
+    const ok = await copyText(state.roomCode);
+    if (ok) toast.success(he.lobby.codeCopied);
+    else toast.error(he.lobby.copyFailed);
+  };
+
+  const handleShare = async () => {
+    const url = shareUrl(state.roomCode);
+    const data = {
+      title: he.lobby.shareTitle,
+      text: he.lobby.shareText(state.roomCode),
+      url,
+    };
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    const ok = await copyText(url);
+    if (ok) toast.success(he.lobby.linkCopied);
+    else toast.error(he.lobby.copyFailed);
+  };
+
+  const bots = players.filter((player) => player.isBot);
+  const handleAddBot = async () => {
+    setBotBusy(true);
+    await addBots(1);
+    setBotBusy(false);
+  };
+
+  const handleRemoveBot = async (botId?: string) => {
+    const target = botId ?? bots[0]?.id;
+    if (!target) return;
+    setBotBusy(true);
+    await removeBot(target);
+    setBotBusy(false);
+  };
+
+  const handleStart = async () => {
+    setStarting(true);
+    await startGame();
+    setStarting(false);
+  };
+
+  return (
+    <div className="app-shell flex min-h-[100dvh] flex-col">
+      <AppHeader
+        title={
+          <span className="flex items-center gap-2">
+            <span>{he.common.players}</span>
+            <span
+              dir="ltr"
+              className="rounded-full bg-[var(--color-blue-100)] px-2 py-0.5 font-numeric text-[13px] font-bold tracking-[0.08em] text-[var(--color-blue-800)]"
+            >
+              {state.roomCode}
+            </span>
+          </span>
+        }
+        onBack={() => setLeaveOpen(true)}
+        backLabel={he.a11y.leaveRoom}
+        right={
+          <button
+            type="button"
+            onClick={() => setRulesOpen(true)}
+            className="min-h-[44px] rounded-full px-3 text-[13px] font-bold text-[var(--color-blue-700)]"
+          >
+            {he.common.rules}
+          </button>
+        }
+      />
+      <ConnectionBanner />
+
+      <main className="flex flex-1 flex-col gap-4 px-4 pb-[150px] pt-2">
+        <Card
+          padding="spacious"
+          className="border-0 text-white shadow-[var(--shadow-card)]"
+          style={{ background: 'var(--gradient-brand)' }}
+        >
+          <p className="text-center text-[13px] font-semibold text-white/80">{he.lobby.roomCode}</p>
+          <p
+            dir="ltr"
+            aria-label={`קוד חדר: ${Array.from(state.roomCode).join(' ')}`}
+            className="mt-1 text-center font-numeric text-[42px] font-black tracking-[0.18em] text-white"
+          >
+            {state.roomCode}
+          </p>
+          <div className="mt-4 flex gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleCopy}
+              leadingIcon={<CopyIcon size={18} />}
+              className="border border-white/25 bg-white/15 text-white hover:bg-white/25"
+            >
+              {he.lobby.copyCode}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleShare}
+              leadingIcon={<ShareIcon size={18} />}
+              className="border border-white/25 bg-white/15 text-white hover:bg-white/25"
+            >
+              {he.lobby.share}
+            </Button>
+          </div>
+        </Card>
+
+        <section>
+          <div className="mb-2 flex items-center justify-between">
+            <h1 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
+              {he.lobby.whoIsHere}
+            </h1>
+            <Badge tone={full ? 'accent' : 'neutral'} size="sm">
+              {full ? he.lobby.full : he.lobby.playersCount(players.length, config.maxPlayers)}
+            </Badge>
+          </div>
+
+          <ul role="list" className="grid grid-cols-2 gap-3">
+            {players.map((player) => (
+              <li key={player.id}>
+                <PlayerChip player={player} isMe={player.id === session.playerId} variant="tile" />
+              </li>
+            ))}
+            {!full &&
+              Array.from({ length: emptySlots }).map((_, index) => (
+                <li key={`empty-${index}`}>
+                  <EmptySlot />
+                </li>
+              ))}
+          </ul>
+
+          {players.length === 1 && isHost && (
+            <Card variant="plain" padding="compact" className="mt-3 flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-blue-100)] text-[var(--color-blue-700)]">
+                <UsersIcon size={22} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-bold text-[var(--color-navy)]">{he.lobby.nobody}</p>
+                <p className="text-[12px] text-[var(--color-text-secondary)]">
+                  {he.lobby.nobodyBody}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopy}
+                aria-label={he.a11y.copyCode}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-blue-700)] text-white"
+              >
+                <CopyIcon size={18} />
+              </button>
+            </Card>
+          )}
+
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[12px] text-[var(--color-text-secondary)]">
+            <LinkIcon size={14} />
+            {he.lobby.explainer(config.minPlayers, config.maxPlayers)}
+          </p>
+        </section>
+
+        {isHost && (
+          <Card variant="plain" padding="compact">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[14px] font-bold text-[var(--color-navy)]">{he.bots.title}</p>
+                <p className="mt-0.5 text-[12px] leading-snug text-[var(--color-text-secondary)]">
+                  {he.bots.hint}
+                </p>
+              </div>
+              <Badge tone={bots.length > 0 ? 'accent' : 'neutral'} size="sm">
+                {bots.length > 0 ? he.bots.count(bots.length) : he.bots.none}
+              </Badge>
+            </div>
+            <div className="mt-3 flex gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                loading={botBusy}
+                disabled={!connected || full || botBusy}
+                onClick={() => void handleAddBot()}
+              >
+                {he.bots.add}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={!connected || bots.length === 0 || botBusy}
+                onClick={() => void handleRemoveBot()}
+              >
+                {he.bots.remove}
+              </Button>
+            </div>
+            {bots.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {bots.map((bot) => (
+                  <button
+                    key={bot.id}
+                    type="button"
+                    disabled={botBusy}
+                    onClick={() => void handleRemoveBot(bot.id)}
+                    aria-label={he.bots.removeOne(bot.name)}
+                    className="min-h-[36px] rounded-full bg-[var(--color-blue-100)] px-3 text-[12px] font-bold text-[var(--color-blue-800)] transition active:scale-95 disabled:opacity-50"
+                  >
+                    {bot.name} ×
+                  </button>
+                ))}
+              </div>
+            )}
+          </Card>
+        )}
+      </main>
+
+      <div
+        className="dock-fade fixed inset-x-0 bottom-0 mx-auto w-full max-w-[var(--app-max-width)] px-4 pt-3"
+        style={{
+          zIndex: 'var(--z-dock)',
+          paddingBottom: 'var(--safe-dock-padding)',
+        }}
+      >
+        {isHost ? (
+          <>
+            <Button
+              size="lg"
+              loading={starting || busy === 'start'}
+              disabled={!canStart}
+              onClick={handleStart}
+            >
+              {starting || busy === 'start' ? he.lobby.starting : he.lobby.start}
+            </Button>
+            {!canStart && (
+              <p className="mt-2 text-center text-[12px] font-medium text-[var(--color-text-secondary)]">
+                {!connected ? he.connection.retrying : he.lobby.startHint(config.minPlayers)}
+              </p>
+            )}
+          </>
+        ) : (
+          <div className="flex min-h-[56px] items-center justify-center gap-2 rounded-[20px] bg-white px-4 shadow-[var(--shadow-sm)]">
+            <span className="animate-dot h-2 w-2 rounded-full bg-[var(--color-orange-500)]" />
+            <span className="animate-dot h-2 w-2 rounded-full bg-[var(--color-orange-500)] [animation-delay:120ms]" />
+            <span className="animate-dot h-2 w-2 rounded-full bg-[var(--color-orange-500)] [animation-delay:240ms]" />
+            <span className="ms-1 text-[14px] font-semibold text-[var(--color-text-secondary)]">
+              {he.lobby.waitingHost}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <LeaveSheet
+        open={leaveOpen}
+        onClose={() => setLeaveOpen(false)}
+        onLeave={async () => {
+          await leave();
+          setLeaveOpen(false);
+        }}
+        isHost={isHost}
+        busy={busy === 'leave'}
+      />
+      <RulesSheet open={rulesOpen} onClose={() => setRulesOpen(false)} config={config} />
+    </div>
+  );
+}
