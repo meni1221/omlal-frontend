@@ -121,10 +121,23 @@ export const he = {
     leaveFailed: 'לא הצלחנו לצאת. נסו שוב.',
   },
 
+  table: {
+    label: 'שולחן המשחק',
+    deck: 'ערמת קלפים',
+    deckHint: 'הקלפים מונחים על השולחן',
+    revealHint: 'הקלף נחשף על השולחן',
+    seat: (name: string, cards: number, target: number) =>
+      `${name}, ${cards} מתוך ${target} קלפים`,
+  },
+
   game: {
-    round: (n: number) => `סיבוב ${n}`,
-    readerIs: (name: string) => `הקורא בסיבוב: ${name}`,
-    readerIsMe: 'אתם הקוראים — גם אתם מנחשים',
+    round: (n: number) => `תור ${n}`,
+    readerIs: (name: string) => `התור של ${name}`,
+    readerIsMe: 'התור שלכם — הניחוש שלכם',
+    rangeTitle: 'קלפי הטווח שלכם',
+    rangeValue: (low: number, high: number) => `${low} – ${high}`,
+    rangeHint: 'שני הקלפים שלכם קובעים את טווח הניחוש. הניחוש חייב להיות ביניהם.',
+    meterHint: 'המד יקפוץ מיד אחרי הניחוש',
     prompt: 'כמה אומלל המצב?',
     helper: 'גררו או הקלידו מספר בין 1 ל-100',
     exactGuess: 'ניחוש מדויק',
@@ -175,6 +188,8 @@ export const he = {
     nextFailed: 'לא הצלחנו לפתוח את הסיבוב הבא. נסו שוב.',
     someoneAdvanced: 'מישהו כבר פתח את הסיבוב הבא',
     youAreReader: 'אתם הקוראים',
+    yourTurn: 'התור שלכם',
+    rangeLine: (low: number, high: number) => `הטווח שלכם: ${low}–${high}`,
   },
 
   results: {

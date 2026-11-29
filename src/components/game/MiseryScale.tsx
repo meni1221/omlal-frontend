@@ -9,7 +9,7 @@ import {
 import clsx from 'clsx';
 import { he } from '@/i18n/he';
 import type { GuessResult, PlayerView } from '@/api/types';
-import { clamp, clampGuess, miseryBand } from '@/lib/format';
+import { clamp, miseryBand } from '@/lib/format';
 import { Avatar } from '@/components/ui';
 
 export interface MiseryReveal {
@@ -29,6 +29,9 @@ export interface MiseryScaleProps {
   helperId?: string;
   className?: string;
   testId?: string;
+  /** The two starting cards bound the guessable range. */
+  min?: number;
+  max?: number;
 }
 
 const OUTCOME_RING: Record<GuessResult['outcome'], string> = {
@@ -38,8 +41,8 @@ const OUTCOME_RING: Record<GuessResult['outcome'], string> = {
   timeout: 'rgba(163,175,199,0.45)',
 };
 
-function percentOf(value: number): number {
-  return ((clampGuess(value) - 1) / 99) * 100;
+function percentOf(value: number, min: number, max: number): number {
+  return ((Math.max(min, Math.min(max, value)) - min) / Math.max(1, max - min)) * 100;
 }
 
 export function MiseryScale({
@@ -53,21 +56,27 @@ export function MiseryScale({
   helperId,
   className,
   testId,
+  min = 1,
+  max = 100,
 }: MiseryScaleProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const interactive = !disabled && !locked && !reveal;
-  const displayValue = reveal ? reveal.misery : clampGuess(value);
+  const clampValue = useCallback(
+    (next: number) => Math.max(min, Math.min(max, Math.round(next))),
+    [min, max],
+  );
+  const displayValue = reveal ? reveal.misery : clampValue(value);
   const band = miseryBand(displayValue);
-  const pct = percentOf(displayValue);
+  const pct = percentOf(displayValue, min, max);
   const bubblePct = clamp(pct, 9, 91);
 
   const commit = useCallback(
     (next: number) => {
       if (!interactive) return;
-      onChange?.(clampGuess(next));
+      onChange?.(clampValue(next));
     },
-    [interactive, onChange],
+    [interactive, onChange, clampValue],
   );
 
   const valueFromClientX = useCallback((clientX: number) => {
@@ -76,8 +85,8 @@ export function MiseryScale({
     const rect = track.getBoundingClientRect();
     if (rect.width <= 0) return 50;
     const ratio = 1 - (clientX - rect.left) / rect.width; // RTL: 1 at the right edge
-    return clampGuess(1 + ratio * 99);
-  }, []);
+    return clampValue(min + ratio * (max - min));
+  }, [clampValue, min, max]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!interactive) return;
@@ -118,10 +127,10 @@ export function MiseryScale({
         next = displayValue - 10;
         break;
       case 'Home':
-        next = 1;
+        next = min;
         break;
       case 'End':
-        next = 100;
+        next = max;
         break;
       default:
         return;
@@ -196,8 +205,8 @@ export function MiseryScale({
           role={reveal ? undefined : 'slider'}
           tabIndex={reveal ? undefined : interactive ? 0 : -1}
           aria-label={he.a11y.guessSlider}
-          aria-valuemin={1}
-          aria-valuemax={100}
+          aria-valuemin={min}
+          aria-valuemax={max}
           aria-valuenow={reveal ? undefined : displayValue}
           aria-valuetext={`${displayValue}, ${band.label}`}
           aria-disabled={!interactive || undefined}
@@ -223,7 +232,7 @@ export function MiseryScale({
           {reveal && (
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               {guessMarkers.map(({ result, player, lane }, index) => {
-                const left = percentOf(result.value as number);
+                const left = percentOf(result.value as number, min, max);
                 return (
                   <span
                     key={`${result.playerId}-${index}`}
@@ -286,8 +295,8 @@ export function MiseryScale({
         </div>
 
         <div className="mt-2 flex items-center justify-between font-numeric text-[12px] font-semibold text-[var(--color-text-secondary)]">
-          <span>100</span>
-          <span>1</span>
+          <span>{max}</span>
+          <span>{min}</span>
         </div>
       </div>
 
@@ -301,8 +310,8 @@ export function MiseryScale({
             <input
               type="number"
               inputMode="numeric"
-              min={1}
-              max={100}
+              min={min}
+              max={max}
               value={displayValue}
               disabled={!interactive}
               onChange={(event) => {

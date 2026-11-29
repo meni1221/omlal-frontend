@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { he } from '@/i18n/he';
 import type { GameStateView, RevealPayload } from '@/api/types';
-import { orderedResults, readerBonusEarned } from '@/api/types';
+import { orderedResults } from '@/api/types';
 import { joinNames, miseryBand } from '@/lib/format';
 import { Avatar, Badge, Button, XIcon } from '@/components/ui';
 import { ScenarioCard } from './ScenarioCard';
@@ -56,7 +56,7 @@ export function RevealOverlay({
   const card = reveal?.card ?? state.round?.revealedCard ?? null;
   const results = reveal?.results ?? state.round?.results ?? null;
   const misery = card?.misery ?? null;
-  const readerId = state.round?.readerId ?? null;
+  const turnPlayerId = state.round?.playerId ?? null;
   const playerMap = useMemo(
     () => new Map(state.players.map((p) => [p.id, p])),
     [state.players],
@@ -65,11 +65,8 @@ export function RevealOverlay({
     () => (results ? orderedResults(results, state.players) : []),
     [results, state.players],
   );
-  const bonus = useMemo(
-    () => (results ? readerBonusEarned(results, readerId) : false),
-    [results, readerId],
-  );
-  const reader = readerId ? playerMap.get(readerId) : null;
+  const bonus = false; // turn-based rules removed the reader bonus
+  const turnPlayer = turnPlayerId ? playerMap.get(turnPlayerId) : null;
   const gameOver = state.phase === 'game_over';
 
   useEffect(() => {
@@ -177,16 +174,16 @@ export function RevealOverlay({
         initial={reduceMotion ? false : { y: 60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="flex max-h-[92vh] w-full max-w-[480px] flex-col overflow-hidden rounded-t-[28px] bg-[var(--color-bg)] shadow-[0_-20px_60px_-20px_rgba(20,33,61,0.6)] outline-none sm:rounded-[28px]"
+        className="flex max-h-[100dvh] w-full max-w-[480px] flex-col overflow-hidden rounded-t-[28px] bg-[var(--color-bg)] shadow-[0_-20px_60px_-20px_rgba(20,33,61,0.6)] outline-none sm:rounded-[28px]"
       >
         <header className="flex items-center justify-between gap-2 bg-white px-5 pb-2 pt-4">
           <h2 id={titleId} className="font-display text-[22px] font-extrabold text-[var(--color-navy)]">
             {he.reveal.title}
           </h2>
           <div className="flex items-center gap-2">
-            {reader && reader.id === meId && (
+            {turnPlayer && turnPlayer.id === meId && (
               <Badge tone="accent" size="sm">
-                {he.reveal.youAreReader}
+                {he.reveal.yourTurn}
               </Badge>
             )}
             <button
@@ -207,7 +204,7 @@ export function RevealOverlay({
           </div>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+        <div className="min-h-0 flex-1 overflow-hidden px-4 pb-2">
           <div className="rounded-[24px] bg-white px-4 py-5 text-center shadow-[var(--shadow-sm)]">
             <p className="font-numeric text-[64px] font-black leading-none tabular-nums text-[var(--color-navy)]">
               {shown}
@@ -223,7 +220,7 @@ export function RevealOverlay({
             </p>
           </div>
 
-          <div className="mt-3">
+          <div className="reveal-card mt-3">
             <ScenarioCard card={card} compact revealed />
           </div>
 
@@ -275,6 +272,9 @@ export function RevealOverlay({
                       </p>
                       <p className="text-[12px] text-[var(--color-text-secondary)]">
                         {he.reveal.guessValue(result.value)}
+                         <span className="mt-0.5 block text-[11px] font-semibold text-[var(--color-blue-700)]">
+                           {he.reveal.rangeLine(player?.rangeLow ?? 0, player?.rangeHigh ?? 0)}
+                         </span>
                       </p>
                     </div>
                     <Badge tone={OUTCOME_TONE[result.outcome]} size="sm">

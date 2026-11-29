@@ -25,6 +25,8 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
         isBot: false,
         connected: true,
         hasGuessed: false,
+        rangeLow: 20,
+        rangeHigh: 50,
       },
       {
         id: 'p_2',
@@ -36,11 +38,13 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
         isBot: false,
         connected: true,
         hasGuessed: false,
+        rangeLow: 20,
+        rangeHigh: 50,
       },
     ],
     round: {
       index: 1,
-      readerId: 'p_2',
+      playerId: 'p_2',
       card: { id: 'c001', text: 'פגישה שהתחילה באיחור', category: 'עבודה' },
       revealedCard: null,
       myGuess: null,

@@ -103,14 +103,19 @@ export function findPlayer(state: GameStateView | null, id: string | null): Play
   return state.players.find((p) => p.id === id) ?? null;
 }
 
-export function readerOf(state: GameStateView | null): PlayerView | null {
+/** The single player whose turn it is. */
+export function turnPlayerOf(state: GameStateView | null): PlayerView | null {
   if (!state?.round) return null;
-  return findPlayer(state, state.round.readerId);
+  return findPlayer(state, state.round.playerId);
 }
 
+/** Backwards-compatible alias used by the table/scoreboard. */
+export const readerOf = turnPlayerOf;
+
 export function connectedPendingGuessers(state: GameStateView | null): PlayerView[] {
-  if (!state) return [];
-  return state.players.filter((p) => p.connected && !p.hasGuessed);
+  if (!state?.round || state.round.submittedCount > 0) return [];
+  const player = turnPlayerOf(state);
+  return player ? [player] : [];
 }
 
 export function sortedPlayersByCards(players: PlayerView[]): PlayerView[] {
@@ -144,15 +149,11 @@ export function orderedResults(results: GuessResult[], players: PlayerView[]): G
  * scored 0 and the reader scored at least one card.
  */
 export function readerBonusEarned(
-  results: GuessResult[],
-  readerId: string | null,
+  _results: GuessResult[],
+  _playerId: string | null,
 ): boolean {
-  if (!readerId || results.length < 2) return false;
-  const reader = results.find((r) => r.playerId === readerId);
-  if (!reader || reader.awarded < 1) return false;
-  return results
-    .filter((r) => r.playerId !== readerId)
-    .every((r) => r.awarded === 0);
+  // The turn-based rules have no reader bonus; kept as a stable helper.
+  return false;
 }
 
 export function topScorers(players: PlayerView[]): PlayerView[] {

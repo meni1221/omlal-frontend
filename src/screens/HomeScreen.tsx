@@ -22,6 +22,7 @@ import {
   Sheet,
 } from '@/components/ui';
 import { ConnectionBanner, useOnlineStatus } from '@/components/layout/ConnectionBanner';
+import { LinkIcon, PlayIcon, RobotIcon, UsersIcon } from '@/components/ui/Icons';
 import { RulesSheet } from '@/components/layout/RulesSheet';
 
 export function HomeScreen() {
@@ -167,7 +168,7 @@ export function HomeScreen() {
             <h2 className="font-display text-[20px] font-extrabold text-[var(--color-navy)]">
               {he.home.createCardTitle}
             </h2>
-            <Badge tone="brand" size="sm">
+            <Badge tone="brand" size="sm" icon={<UsersIcon size={12} />}>
               {config.minPlayers}–{config.maxPlayers} {he.common.players}
             </Badge>
           </div>
@@ -246,7 +247,8 @@ export function HomeScreen() {
           <div className="mt-4 rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] p-3">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[14px] font-bold text-[var(--color-navy)]">
+                <p className="flex items-center gap-1.5 text-[14px] font-bold text-[var(--color-navy)]">
+                  <RobotIcon size={16} className="text-[var(--color-blue-700)]" />
                   {he.bots.homeTitle}
                 </p>
                 <p className="mt-0.5 text-[12px] leading-snug text-[var(--color-text-secondary)]">
@@ -288,6 +290,7 @@ export function HomeScreen() {
           <Button
             className="mt-5"
             size="lg"
+            leadingIcon={<PlayIcon size={18} />}
             loading={creating}
             disabled={!online || creating || joining}
             onClick={handleCreate}
@@ -345,6 +348,7 @@ export function HomeScreen() {
             className="mt-4"
             variant="secondary"
             size="md"
+            leadingIcon={<LinkIcon size={17} />}
             loading={joining}
             disabled={!online || joining || creating || !codeValid || !nameValid}
             onClick={handleJoin}

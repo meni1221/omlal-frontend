@@ -15,6 +15,7 @@ import {
   ShareIcon,
   UsersIcon,
 } from '@/components/ui';
+import { PlayIcon, PlusIcon, RobotIcon, TrashIcon } from '@/components/ui/Icons';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
 import { LeaveSheet } from '@/components/layout/LeaveSheet';
@@ -213,7 +214,10 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
           <Card variant="plain" padding="compact">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[14px] font-bold text-[var(--color-navy)]">{he.bots.title}</p>
+                <p className="flex items-center gap-1.5 text-[14px] font-bold text-[var(--color-navy)]">
+                  <RobotIcon size={16} className="text-[var(--color-blue-700)]" />
+                  {he.bots.title}
+                </p>
                 <p className="mt-0.5 text-[12px] leading-snug text-[var(--color-text-secondary)]">
                   {he.bots.hint}
                 </p>
@@ -226,6 +230,7 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
               <Button
                 variant="secondary"
                 size="sm"
+                leadingIcon={<PlusIcon size={15} />}
                 loading={botBusy}
                 disabled={!connected || full || botBusy}
                 onClick={() => void handleAddBot()}
@@ -235,6 +240,7 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
               <Button
                 variant="ghost"
                 size="sm"
+                leadingIcon={<TrashIcon size={14} />}
                 disabled={!connected || bots.length === 0 || botBusy}
                 onClick={() => void handleRemoveBot()}
               >
@@ -272,6 +278,7 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
           <>
             <Button
               size="lg"
+              leadingIcon={<PlayIcon size={18} />}
               loading={starting || busy === 'start'}
               disabled={!canStart}
               onClick={handleStart}

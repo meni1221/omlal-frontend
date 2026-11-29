@@ -1,19 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { he } from '@/i18n/he';
 import type { GameStateView, Session } from '@/api/types';
-import { connectedPendingGuessers, readerOf } from '@/api/types';
+import { turnPlayerOf } from '@/api/types';
 import { useGameStore } from '@/store/gameStore';
-import {
-  Button,
-  Card,
-  LockIcon,
-  Sheet,
-} from '@/components/ui';
+import { Button, LockIcon, Sheet } from '@/components/ui';
+import { CardIcon, ClockIcon, InfoIcon, PlayIcon, TargetIcon, TrophyIcon } from '@/components/ui/Icons';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
 import { LeaveSheet } from '@/components/layout/LeaveSheet';
 import { RulesSheet } from '@/components/layout/RulesSheet';
 import {
+  GameTable,
   MiseryScale,
   ProgressDots,
   RevealOverlay,
@@ -38,76 +35,52 @@ export function GameScreen({ state, session }: GameScreenProps) {
   const requestReveal = useGameStore((s) => s.requestReveal);
   const leave = useGameStore((s) => s.leave);
 
-  const [guess, setGuess] = useState(50);
+  const [guess, setGuess] = useState(1);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [scoreboardOpen, setScoreboardOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const requestedReveal = useRef<number | null>(null);
 
   const round = state.round;
   const roundIndex = round?.index ?? 0;
   const myGuess = round?.myGuess ?? null;
   const locked = myGuess !== null;
-  const reader = readerOf(state);
-  const isReader = reader?.id === session.playerId;
+  const turnPlayer = turnPlayerOf(state);
+  const isMyTurn = turnPlayer?.id === session.playerId;
   const isHost = state.hostId === session.playerId;
   const connected = connection === 'connected';
-  const pending = connectedPendingGuessers(state);
-  const submitted = round?.submittedCount ?? 0;
-  const total = round?.totalGuessers ?? state.players.filter((p) => p.connected).length;
   const card = round?.card ?? round?.revealedCard ?? null;
+  const rangeLow = turnPlayer?.rangeLow ?? 1;
+  const rangeHigh = turnPlayer?.rangeHigh ?? 100;
   const expired = Boolean(
     round?.deadlineAt && Date.parse(round.deadlineAt) <= Date.now() && !locked,
   );
 
   useEffect(() => {
-    setGuess(round?.myGuess ?? 50);
-  }, [roundIndex, round?.myGuess]);
-
-  useEffect(() => {
-    if (!round || state.phase !== 'guessing') return;
-    const allIn = connectedPendingGuessers(state).length === 0;
-    const timeUp = round.deadlineAt
-      ? Date.parse(round.deadlineAt) <= Date.now()
-      : false;
-    if ((allIn || timeUp) && requestedReveal.current !== round.index) {
-      requestedReveal.current = round.index;
-      requestReveal();
-    }
-  }, [state, round, requestReveal]);
+    setGuess(round?.myGuess ?? turnPlayer?.rangeLow ?? 1);
+  }, [roundIndex, round?.myGuess, turnPlayer?.rangeLow]);
 
   if (state.phase === 'game_over') {
     return <ResultsScreen state={state} session={session} />;
   }
 
   const handleSubmit = async () => {
-    if (locked) return;
+    if (locked || !isMyTurn) return;
     setSubmitting(true);
     await submitGuess(guess);
     setSubmitting(false);
   };
 
-  const pendingCount = pending.filter((p) => p.id !== session.playerId).length;
-  const waitingCopy =
-    pending.length === 0
-      ? he.game.allIn
-      : expired
-        ? he.game.timeUpRevealing
-        : pendingCount === 1
-          ? he.game.waitingForOne
-          : he.game.waitingFor(pendingCount);
-
-  const canSubmit =
-    connected &&
-    !locked &&
-    !submitting &&
-    !expired &&
-    Boolean(card) &&
-    Boolean(round?.deadlineAt);
+  const inRange = guess >= rangeLow && guess <= rangeHigh;
+  const canSubmit = connected && isMyTurn && !locked && !submitting && inRange && !expired;
+  const waitingCopy = isMyTurn
+    ? locked
+      ? he.game.locked
+      : he.game.meterHint
+    : he.game.readerIs(turnPlayer?.name ?? '');
 
   return (
-    <div className="app-shell flex min-h-[100dvh] flex-col">
+    <div className="app-shell game-screen flex h-[100dvh] flex-col overflow-hidden">
       <AppHeader
         title={he.game.round(roundIndex)}
         onBack={() => setLeaveOpen(true)}
@@ -120,103 +93,113 @@ export function GameScreen({ state, session }: GameScreenProps) {
               active={state.phase === 'guessing'}
               totalMs={config.roundSeconds * 1000}
               size="md"
-              onExpire={() => {
-                if (round && requestedReveal.current !== round.index) {
-                  requestedReveal.current = round.index;
-                  requestReveal();
-                }
-              }}
+              onExpire={() => requestReveal()}
             />
             <button
               type="button"
               onClick={() => setRulesOpen(true)}
               aria-label={he.common.rules}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-secondary)]"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
-              <span className="text-[14px] font-bold text-[var(--color-blue-700)]">?</span>
+              <InfoIcon size={20} />
             </button>
           </>
         }
       />
       <ConnectionBanner />
 
-      <main className="flex flex-1 flex-col gap-3 px-4 pb-[160px] pt-1">
-        <div className="flex min-h-[44px] items-center justify-between gap-2">
-          <ProgressDots submitted={submitted} total={total} />
-          <button
-            type="button"
-            onClick={() => setScoreboardOpen(true)}
-            className="min-h-[44px] rounded-full px-3 text-[13px] font-bold text-[var(--color-blue-700)]"
-          >
-            {he.game.scoreboardShort}
-          </button>
-        </div>
+      <main className="flex min-h-0 flex-1 flex-col gap-2 px-3 pb-1">
+        <div className="game-stage flex min-h-0 flex-1 flex-col gap-2 p-2">
+          <div className="flex min-h-[36px] shrink-0 items-center justify-between gap-2">
+            <ProgressDots
+              submitted={round?.submittedCount ?? 0}
+              total={round?.totalGuessers ?? 1}
+            />
+            <button
+              type="button"
+              onClick={() => setScoreboardOpen(true)}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-[var(--color-blue-700)]"
+            >
+              <TrophyIcon size={15} />
+              {he.game.scoreboardShort}
+            </button>
+          </div>
 
-        {reader && (
-          <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--color-text-secondary)]">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-orange-100)] text-[11px] font-bold text-[#8a4208]">
-              {reader.name.charAt(0)}
-            </span>
-            {isReader ? he.game.readerIsMe : he.game.readerIs(reader.name)}
+          <p className="flex shrink-0 items-center justify-center gap-1.5 text-[12px] font-bold text-[var(--color-navy)]">
+            {isMyTurn ? he.game.readerIsMe : he.game.readerIs(turnPlayer?.name ?? '')}
           </p>
-        )}
 
-        <ScenarioCard card={card} loading={!card} locked={locked} />
+          <GameTable
+            players={state.players}
+            meId={session.playerId}
+            round={round}
+            phase={state.phase}
+            targetCards={state.targetCards}
+            className="shrink-0"
+          />
 
-        <MiseryScale
-          value={locked ? (myGuess as number) : guess}
-          onChange={setGuess}
-          locked={locked}
-          disabled={!connected || submitting || !card}
-          helperId="guess-helper"
-        />
-
-        {locked && (
-          <Card variant="plain" padding="compact" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-success-soft)] text-[var(--color-success-700)]">
-              <LockIcon size={20} />
+          <div className="flex shrink-0 items-center justify-center gap-2">
+            <span className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-text-secondary)]">
+              <CardIcon size={14} className="text-[var(--color-orange-600)]" />
+              {he.game.rangeTitle}
+              <TargetIcon size={13} className="text-[var(--color-blue-700)]" />
             </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-bold text-[var(--color-navy)]">{he.game.locked}</p>
-              <p className="text-[12px] text-[var(--color-text-secondary)]">
-                {he.game.lockedValue(myGuess as number)} · {waitingCopy}
-              </p>
-            </div>
-          </Card>
-        )}
+            {[rangeLow, rangeHigh].map((value, index) => (
+              <span
+                key={index}
+                className="flex min-h-[34px] min-w-[54px] items-center justify-center rounded-[10px] border-2 border-[var(--color-orange-400)] bg-[var(--color-cream)] px-2 font-numeric text-[17px] font-black text-[var(--color-navy)] shadow-[var(--shadow-sm)]"
+              >
+                {value}
+              </span>
+            ))}
+          </div>
+
+          <ScenarioCard
+            card={card}
+            loading={!card}
+            locked={locked || !isMyTurn}
+            compact
+          />
+
+          <MiseryScale
+            value={isMyTurn ? guess : rangeLow}
+            onChange={setGuess}
+            min={rangeLow}
+            max={rangeHigh}
+            locked={locked || !isMyTurn}
+            disabled={!connected || submitting || !card}
+            compact
+            helper={he.game.rangeHint}
+          />
+        </div>
       </main>
 
       <div
-        className="dock-fade fixed inset-x-0 bottom-0 mx-auto w-full max-w-[var(--app-max-width)] px-4 pt-3"
+        className="dock-fade fixed inset-x-0 bottom-0 mx-auto w-full max-w-[var(--app-max-width)] px-3 pt-2"
         style={{ zIndex: 'var(--z-dock)', paddingBottom: 'var(--safe-dock-padding)' }}
       >
-        {locked ? (
-          <div className="flex min-h-[56px] items-center justify-center gap-2 rounded-[20px] bg-white px-4 shadow-[var(--shadow-sm)]">
-            <span className="animate-dot h-2 w-2 rounded-full bg-[var(--color-success-500)]" />
+        {isMyTurn && !locked ? (
+          <Button
+            size="lg"
+            leadingIcon={<PlayIcon size={18} />}
+            loading={submitting || busy === 'guess'}
+            disabled={!canSubmit}
+            onClick={handleSubmit}
+          >
+            {expired ? he.game.timeUp : he.game.submit}
+          </Button>
+        ) : (
+          <div className="flex min-h-[52px] items-center justify-center gap-2 rounded-[20px] bg-white px-4 shadow-[var(--shadow-sm)]">
+            {locked && (
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-success-soft)] text-[var(--color-success-700)]">
+                <LockIcon size={18} />
+              </span>
+            )}
+            <ClockIcon size={17} className="text-[var(--color-blue-700)]" />
             <span className="text-[14px] font-semibold text-[var(--color-text-secondary)]">
               {waitingCopy}
             </span>
           </div>
-        ) : (
-          <>
-            <Button
-              size="lg"
-              loading={submitting || busy === 'guess'}
-              disabled={!canSubmit}
-              onClick={handleSubmit}
-            >
-              {expired
-                ? he.game.timeUp
-                : submitting || busy === 'guess'
-                  ? he.game.submitting
-                  : he.game.submit}
-            </Button>
-            {!connected && (
-              <p className="mt-2 text-center text-[12px] font-medium text-[var(--color-text-secondary)]">
-                {he.game.connectionLost}
-              </p>
-            )}
-          </>
         )}
       </div>
 
@@ -225,7 +208,6 @@ export function GameScreen({ state, session }: GameScreenProps) {
         onClose={() => setScoreboardOpen(false)}
         title={he.scoreboard.title}
         variant="bottom"
-        zIndex={state.phase === 'reveal' ? 'var(--z-toast)' : undefined}
       >
         <ScoreBoard
           players={state.players}

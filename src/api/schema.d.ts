@@ -290,6 +290,16 @@ export interface components {
             isBot: boolean;
             connected: boolean;
             hasGuessed: boolean;
+            /**
+             * @description Lower card of the player's personal guessing range.
+             * @example 34
+             */
+            rangeLow: number;
+            /**
+             * @description Upper card of the player's personal guessing range.
+             * @example 58
+             */
+            rangeHigh: number;
         };
         /** @enum {string} */
         GuessOutcome: "perfect" | "close" | "miss" | "timeout";
@@ -303,15 +313,20 @@ export interface components {
             /** @enum {integer} */
             awarded: 0 | 1 | 2;
             outcome: components["schemas"]["GuessOutcome"];
+            /** @description True when the true score fell inside the player's two starting cards. */
+            inRange: boolean;
         };
         RoundView: {
             /**
-             * @description 1-based round index.
+             * @description 1-based turn number; every turn uses a different card.
              * @example 1
              */
             index: number;
-            /** @example p_7f3a91 */
-            readerId: string;
+            /**
+             * @description The single player whose turn it is.
+             * @example p_7f3a91
+             */
+            playerId: string;
             /** @description Public card; null before draw. */
             card: components["schemas"]["PublicCard"] | null;
             /** @description Non-null only in `reveal` / `game_over`. */
