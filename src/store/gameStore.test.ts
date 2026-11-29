@@ -55,6 +55,7 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
     },
     targetCards: 10,
     winnerIds: [],
+    history: [],
     version,
     updatedAt: '2026-11-29T09:59:00.000Z',
     serverTime: '2026-11-29T09:59:00.000Z',

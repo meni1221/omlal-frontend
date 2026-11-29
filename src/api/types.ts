@@ -11,6 +11,7 @@ export type PublicCard = Schemas['PublicCard'];
 export type RevealedCard = Schemas['RevealedCard'];
 export type GuessResult = Schemas['GuessResult'];
 export type GuessOutcome = Schemas['GuessOutcome'];
+export type TurnRecord = Schemas['TurnRecord'];
 export type SessionResponse = Schemas['SessionResponse'];
 export type AppConfig = Schemas['AppConfig'];
 export type ErrorCode = Schemas['ErrorCode'];

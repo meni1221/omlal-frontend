@@ -316,6 +316,10 @@ export interface components {
             /** @description True when the true score fell inside the player's two starting cards. */
             inRange: boolean;
         };
+        TurnRecord: {
+            index: number;
+            result: components["schemas"]["GuessResult"];
+        };
         RoundView: {
             /**
              * @description 1-based turn number; every turn uses a different card.
@@ -358,6 +362,8 @@ export interface components {
             targetCards: number;
             /** @description Empty until `game_over`; ties are shared victories. */
             winnerIds: string[];
+            /** @description Every revealed turn, so clients can keep guesses on the scale. */
+            history: components["schemas"]["TurnRecord"][];
             /**
              * Format: int64
              * @description Monotonic per room. Clients ignore stale versions.
