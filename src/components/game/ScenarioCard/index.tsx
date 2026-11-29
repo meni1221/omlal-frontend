@@ -25,6 +25,14 @@ function textClass(length: number): string {
   return 'text-[15px] leading-[21px] font-bold';
 }
 
+/** Compact cards still show the whole scenario: smaller text, more lines. */
+function compactTextClass(length: number): string {
+  if (length <= 60) return 'text-[18px] leading-[23px] font-extrabold';
+  if (length <= 110) return 'text-[15px] leading-[20px] font-bold';
+  if (length <= 180) return 'text-[13px] leading-[18px] font-bold';
+  return 'text-[12px] leading-[16px] font-bold';
+}
+
 /** Corner rank/suit mark, mirrored at the bottom like a real playing card. */
 function Corner({ value, flipped = false }: { value: number; flipped?: boolean }) {
   return (
@@ -84,7 +92,7 @@ export function ScenarioCard({
   }
 
   const length = Array.from(card.text).length;
-  const long = length > 180;
+  const long = length > (compact ? 90 : 180);
 
   return (
     <motion.article
@@ -112,8 +120,8 @@ export function ScenarioCard({
       <p
         className={clsx(
           'flex flex-1 items-center justify-center px-1 text-center text-[var(--color-cream)]',
-          compact ? 'text-[16px] leading-[22px] font-bold' : textClass(length),
-          long && !expanded && 'line-clamp-5',
+          compact ? compactTextClass(length) : textClass(length),
+          (compact || long) && !expanded && 'line-clamp-6',
         )}
       >
         {card.text}

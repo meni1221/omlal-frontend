@@ -302,6 +302,10 @@ body::after {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+.misery-scale {
+  padding: 8px 12px;
+}
+
 /* Room code as a game ticket: perforated edge, chunky character cells. */
 .room-ticket {
   position: relative;
@@ -536,7 +540,7 @@ body::after {
 /* Paper grain + a real stack edge make scenario cards feel physical. */
 /* A real playing-card silhouette: 63:88 proportions, rounded corners, stacked edge. */
 .playing-card {
-  height: clamp(132px, 27dvh, 232px);
+  height: clamp(130px, 19dvh, 180px);
   aspect-ratio: 63 / 88;
   width: auto;
   max-width: 100%;
@@ -689,7 +693,7 @@ body::after {
   }
 
   .game-screen .playing-card {
-    height: clamp(180px, 30dvh, 300px);
+    height: clamp(170px, 26dvh, 260px);
   }
 
   .game-screen .misery-scale {
@@ -714,9 +718,21 @@ body::after {
   padding: 4px 6px;
 }
 
-@media (max-height: 620px) {
+@media (max-height: 700px) {
   .guess-history > div:first-child {
     display: none;
+  }
+
+  .game-screen .misery-scale > div:last-child {
+    display: none;
+  }
+
+  .game-screen .guess-history {
+    display: none;
+  }
+
+  .game-screen .game-table {
+    height: clamp(90px, 16dvh, 150px);
   }
 }
 
@@ -931,6 +947,10 @@ body::after {
   }
 
   .range-label {
+    display: none;
+  }
+
+  .guess-history > div:first-child {
     display: none;
   }
 
