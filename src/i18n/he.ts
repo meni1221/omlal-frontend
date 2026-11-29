@@ -155,6 +155,7 @@ export const he = {
 
   game: {
     round: (n: number) => `תור ${n}`,
+    cardLabel: (n: number) => `קלף תרחיש מספר ${n}`,
     readerIs: (name: string) => `התור של ${name}`,
     readerIsMe: 'התור שלכם — הניחוש שלכם',
     rangeTitle: 'הקלפים שלכם על השולחן',

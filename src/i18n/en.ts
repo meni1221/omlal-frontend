@@ -151,6 +151,7 @@ export const en = {
 
   game: {
     round: (n: number) => `Turn ${n}`,
+    cardLabel: (n: number) => `Scenario card ${n}`,
     readerIs: (name: string) => `${name}'s turn`,
     readerIsMe: "It's your turn — make your guess",
     rangeTitle: 'Your cards on the table',

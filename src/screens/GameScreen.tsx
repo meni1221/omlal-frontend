@@ -223,6 +223,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
               card={card}
               loading={!card}
               locked={locked || !isMyTurn}
+              index={roundIndex}
               compact
             />
 

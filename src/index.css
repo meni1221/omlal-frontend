@@ -380,6 +380,19 @@ body::before {
 }
 
 /* Paper grain + a real stack edge make scenario cards feel physical. */
+/* A real playing-card silhouette: 63:88 proportions, rounded corners, stacked edge. */
+.playing-card {
+  height: clamp(132px, 27dvh, 232px);
+  aspect-ratio: 63 / 88;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-cream);
+  overflow: hidden;
+}
+
 .scenario-paper {
   background-image:
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 6px),

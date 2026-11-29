@@ -12,15 +12,34 @@ export interface ScenarioCardProps {
   locked?: boolean;
   revealed?: boolean;
   compact?: boolean;
+  /** Turn number, printed in the card corners like a playing-card rank. */
+  index?: number;
   className?: string;
   testId?: string;
 }
 
 function textClass(length: number): string {
-  if (length <= 60) return 'text-[28px] leading-[34px] font-extrabold';
-  if (length <= 110) return 'text-[24px] leading-[30px] font-extrabold';
-  if (length <= 180) return 'text-[20px] leading-[27px] font-bold';
-  return 'text-[18px] leading-[26px] font-bold';
+  if (length <= 60) return 'text-[24px] leading-[30px] font-extrabold';
+  if (length <= 110) return 'text-[20px] leading-[27px] font-extrabold';
+  if (length <= 180) return 'text-[17px] leading-[23px] font-bold';
+  return 'text-[15px] leading-[21px] font-bold';
+}
+
+/** Corner rank/suit mark, mirrored at the bottom like a real playing card. */
+function Corner({ value, flipped = false }: { value: number; flipped?: boolean }) {
+  return (
+    <span
+      dir="ltr"
+      aria-hidden="true"
+      className={clsx(
+        'flex flex-col items-center leading-none text-[var(--color-cream)]',
+        flipped && 'rotate-180',
+      )}
+    >
+      <span className="font-numeric text-[17px] font-black tabular-nums">{value}</span>
+      <span className="text-[9px] font-black tracking-tight">OMLAL</span>
+    </span>
+  );
 }
 
 export function ScenarioCard({
@@ -29,6 +48,7 @@ export function ScenarioCard({
   locked = false,
   revealed = false,
   compact = false,
+  index = 1,
   className,
   testId,
 }: ScenarioCardProps) {
@@ -44,20 +64,19 @@ export function ScenarioCard({
     return (
       <div
         className={clsx(
-          'flex w-full flex-col justify-center gap-4 rounded-[28px] border border-[var(--color-border-subtle)] bg-white p-6 shadow-[var(--shadow-card)]',
-          compact ? 'min-h-[140px]' : 'min-h-[220px]',
+          'playing-card scenario-paper flex flex-col items-center justify-center gap-3 p-4',
           className,
         )}
         aria-busy="true"
         data-testid={testId}
       >
-        <Skeleton className="h-6 w-20" rounded="full" />
-        <div className="space-y-3">
-          <Skeleton className="h-6 w-full" />
-          <Skeleton className="h-6 w-5/6" />
-          <Skeleton className="h-6 w-2/3" />
+        <Skeleton className="h-4 w-16" rounded="full" />
+        <div className="w-full space-y-2 px-2">
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-5/6" />
+          <Skeleton className="h-4 w-2/3" />
         </div>
-        <p className="text-center text-[13px] font-medium text-[var(--color-text-secondary)]">
+        <p className="px-2 text-center text-[11px] font-medium text-[var(--color-cream)]/80">
           {he.game.shuffling}
         </p>
       </div>
@@ -70,38 +89,31 @@ export function ScenarioCard({
   return (
     <motion.article
       key={card.id}
-      aria-label="קלף תרחיש"
-      initial={reduceMotion ? false : { opacity: 0, rotateY: -68, y: 20, rotate: tilt - 2 }}
+      aria-label={he.game.cardLabel(index)}
+      initial={reduceMotion ? false : { opacity: 0, rotateY: -68, y: 16, rotate: tilt - 2 }}
       animate={{ opacity: 1, rotateY: 0, y: 0, rotate: tilt }}
       transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
       className={clsx(
-        'scenario-paper relative flex w-full flex-col gap-3 rounded-[28px] border p-6',
-        compact ? 'min-h-[140px]' : 'min-h-[220px]',
+        'playing-card scenario-paper relative flex flex-col items-center p-3',
         locked && 'saturate-[.95]',
-        revealed
-          ? 'border-[3px] border-[color:var(--color-orange-300)]'
-          : 'border-[var(--color-border-subtle)]',
+        revealed ? 'ring-2 ring-[var(--color-orange-300)]' : 'ring-1 ring-white/25',
         className,
       )}
       data-testid={testId}
       style={{ transformStyle: 'preserve-3d' }}
     >
-      <div className="flex items-start justify-between gap-2">
-        <Badge tone="accent" size="md">
+      <div className="flex w-full items-start justify-between gap-1">
+        <Corner value={index} />
+        <Badge tone="accent" size="sm">
           {card.category}
         </Badge>
-        {revealed && (
-          <Badge tone="neutral" size="sm">
-            {he.reveal.title}
-          </Badge>
-        )}
       </div>
 
       <p
         className={clsx(
-          'flex-1 text-center text-[var(--color-navy)]',
-          compact ? 'text-[18px] leading-[26px] font-bold' : textClass(length),
-          long && !expanded && 'line-clamp-4',
+          'flex flex-1 items-center justify-center px-1 text-center text-[var(--color-cream)]',
+          compact ? 'text-[16px] leading-[22px] font-bold' : textClass(length),
+          long && !expanded && 'line-clamp-5',
         )}
       >
         {card.text}
@@ -112,19 +124,22 @@ export function ScenarioCard({
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="mx-auto min-h-[44px] rounded-full px-4 text-[13px] font-bold text-[var(--color-blue-700)]"
+          className="min-h-[36px] rounded-full px-3 text-[11px] font-bold text-[var(--color-cream)] underline"
         >
-          {expanded ? he.common.less : 'קראו עוד'}
+          {expanded ? he.common.less : he.common.more}
         </button>
       )}
 
-      <img
-        src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        className="pointer-events-none absolute bottom-1.5 start-1/2 h-7 w-auto max-w-[46%] -translate-x-1/2 object-contain opacity-[0.14]"
-      />
+      <div className="flex w-full items-end justify-between gap-1">
+        <img
+          src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="pointer-events-none h-6 w-auto max-w-[52%] object-contain opacity-70"
+        />
+        <Corner value={index} flipped />
+      </div>
     </motion.article>
   );
 }

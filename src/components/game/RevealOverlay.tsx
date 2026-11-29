@@ -221,7 +221,7 @@ export function RevealOverlay({
           </div>
 
           <div className="reveal-card mt-3">
-            <ScenarioCard card={card} compact revealed />
+            <ScenarioCard card={card} compact revealed index={state.round?.index ?? 1} />
           </div>
 
           <div className="mt-3">
