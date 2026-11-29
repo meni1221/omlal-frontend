@@ -475,11 +475,11 @@ body::after {
 }
 
 .game-seat-name {
-  max-width: 58px;
+  max-width: 84px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--color-navy);
 }
@@ -868,9 +868,25 @@ body::after {
   }
 }
 
-/* Keep the whole play screen in view on shorter phones. */
-@media (max-height: 700px) {
+/* Keep the whole reveal visible — including the result row — without scrolling. */
+@media (max-height: 900px) {
   .reveal-card {
+    display: none;
+  }
+
+  .reveal-score {
+    padding: 10px 16px !important;
+  }
+
+  .reveal-score > p:first-child {
+    font-size: 46px !important;
+  }
+
+  .reveal-scale {
+    margin-top: 8px !important;
+  }
+
+  .range-label {
     display: none;
   }
 }

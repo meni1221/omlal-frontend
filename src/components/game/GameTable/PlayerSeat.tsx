@@ -2,7 +2,6 @@ import clsx from 'clsx';
 import { he } from '@/i18n';
 import type { PlayerView, RoundView } from '@/api/types';
 import { Avatar } from '@/components/ui';
-import { BoltIcon, TrophyIcon } from '@/components/ui/Icons';
 
 export interface PlayerSeatProps {
   player: PlayerView;
@@ -23,7 +22,9 @@ export function PlayerSeat({ player, meId, round, targetCards, left, top }: Play
         !player.connected && 'game-seat--away',
       )}
       style={{ left: `${left}%`, top: `${top}%` }}
+      title={he.table.seat(player.name, player.cards, targetCards)}
       aria-label={he.table.seat(player.name, player.cards, targetCards)}
+      data-guessed={round && player.hasGuessed ? 'true' : undefined}
     >
       <span className="game-seat-main">
         <Avatar
@@ -33,22 +34,8 @@ export function PlayerSeat({ player, meId, round, targetCards, left, top }: Play
           muted={!player.connected}
           decorative
         />
-        <span className="game-seat-name">
-          {player.name}
-          {player.isBot ? ` · ${he.bots.badge}` : ''}
-        </span>
-        {player.isReader && (
-          <BoltIcon size={13} className="text-[var(--color-orange-600)]" />
-        )}
-        <span className="game-seat-cards">
-          <TrophyIcon size={10} className="me-0.5 inline-block align-[-1px]" />
-          {player.cards}
-        </span>
-        {round && player.hasGuessed && (
-          <span className="game-seat-check" aria-label="✓">
-            ✓
-          </span>
-        )}
+        <span className="game-seat-name">{player.name}</span>
+        <span className="game-seat-cards">{player.cards}</span>
       </span>
       {player.cards > 0 && (
         <span className="game-seat-deck" aria-label={he.table.cardsWon(player.cards)}>

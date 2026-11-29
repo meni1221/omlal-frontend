@@ -205,7 +205,7 @@ export function RevealOverlay({
         </header>
 
         <div className="min-h-0 flex-1 overflow-hidden px-4 pb-2">
-          <div className="rounded-[24px] bg-white px-4 py-5 text-center shadow-[var(--shadow-sm)]">
+          <div className="reveal-score rounded-[24px] bg-white px-4 py-5 text-center shadow-[var(--shadow-sm)]">
             <p className="font-numeric text-[64px] font-black leading-none tabular-nums text-[var(--color-navy)]">
               {shown}
             </p>
@@ -224,7 +224,7 @@ export function RevealOverlay({
             <ScenarioCard card={card} compact revealed index={state.round?.index ?? 1} />
           </div>
 
-          <div className="mt-3">
+          <div className="reveal-scale mt-3">
             <MiseryScale
               value={card.misery}
               reveal={{ misery: card.misery, results, players: state.players }}
