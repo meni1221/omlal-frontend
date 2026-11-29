@@ -14,3 +14,5 @@ export { ProgressDots } from './ProgressDots';
 export type { ProgressDotsProps } from './ProgressDots';
 export { GameTable } from './GameTable';
 export type { GameTableProps } from './GameTable';
+export { CardBack } from './CardBack';
+export type { CardBackProps } from './CardBack';

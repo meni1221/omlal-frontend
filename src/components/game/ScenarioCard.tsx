@@ -75,7 +75,7 @@ export function ScenarioCard({
       animate={{ opacity: 1, rotateY: 0, y: 0, rotate: tilt }}
       transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
       className={clsx(
-        'relative flex w-full flex-col gap-3 rounded-[28px] border bg-white p-6 shadow-[var(--shadow-card)]',
+        'scenario-paper relative flex w-full flex-col gap-3 rounded-[28px] border p-6',
         compact ? 'min-h-[140px]' : 'min-h-[220px]',
         locked && 'saturate-[.95]',
         revealed
@@ -118,12 +118,13 @@ export function ScenarioCard({
         </button>
       )}
 
-      <span
+      <img
+        src="/logo.webp"
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 start-1/2 -translate-x-1/2 font-display text-[13px] font-black tracking-[0.3em] text-[rgba(20,33,61,0.06)]"
-      >
-        אומלל
-      </span>
+        draggable={false}
+        className="pointer-events-none absolute bottom-1.5 start-1/2 h-7 w-auto max-w-[46%] -translate-x-1/2 object-contain opacity-[0.14]"
+      />
     </motion.article>
   );
 }

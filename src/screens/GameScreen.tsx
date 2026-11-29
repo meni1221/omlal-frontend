@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { he } from '@/i18n/he';
 import type { GameStateView, Session } from '@/api/types';
 import { turnPlayerOf } from '@/api/types';
 import { useGameStore } from '@/store/gameStore';
 import { useSettingsStore } from '@/store/settingsStore';
+import { sfx } from '@/lib/sfx';
+import { music } from '@/lib/music';
 import { SettingsSheet } from '@/components/layout/SettingsSheet';
 import { Button, LockIcon, Sheet } from '@/components/ui';
 import {
@@ -52,6 +54,8 @@ export function GameScreen({ state, session }: GameScreenProps) {
   const [guess, setGuess] = useState(1);
   const [showResults, setShowResults] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const playedResult = useRef<number | null>(null);
+  const playedDraw = useRef<number | null>(null);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [scoreboardOpen, setScoreboardOpen] = useState(false);
@@ -73,8 +77,28 @@ export function GameScreen({ state, session }: GameScreenProps) {
   );
 
   useEffect(() => {
-    setGuess(round?.myGuess ?? turnPlayer?.rangeLow ?? 1);
+    setGuess(round?.myGuess ?? 50);
   }, [roundIndex, round?.myGuess, turnPlayer?.rangeLow]);
+
+  // Sound cues: a card is pulled on each new turn; success/failure on reveal.
+  useEffect(() => {
+    if (!round) return;
+    if (state.phase === 'guessing' && playedDraw.current !== round.index) {
+      playedDraw.current = round.index;
+      sfx.cardDraw();
+    }
+    const result = round.results?.[0];
+    if (result && playedResult.current !== round.index) {
+      playedResult.current = round.index;
+      if (result.awarded > 0) {
+        sfx.success();
+        navigator.vibrate?.([10, 40, 12]);
+      } else {
+        sfx.failure();
+        navigator.vibrate?.(18);
+      }
+    }
+  }, [round, state.phase]);
 
   if (state.phase === 'game_over' && showResults) {
     return <ResultsScreen state={state} session={session} />;
@@ -87,8 +111,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
     setSubmitting(false);
   };
 
-  const inRange = guess >= rangeLow && guess <= rangeHigh;
-  const canSubmit = connected && isMyTurn && !locked && !submitting && inRange && !expired;
+  const canSubmit = connected && isMyTurn && !locked && !submitting && !expired;
   const waitingCopy = isMyTurn
     ? locked
       ? he.game.locked
@@ -121,7 +144,11 @@ export function GameScreen({ state, session }: GameScreenProps) {
             </button>
             <button
               type="button"
-              onClick={() => setMusicEnabled(!musicEnabled)}
+              onClick={() => {
+                const next = !musicEnabled;
+                setMusicEnabled(next);
+                if (next) void music.unlock();
+              }}
               aria-label={musicEnabled ? he.settings.musicOn : he.settings.musicOff}
               className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
@@ -194,10 +221,12 @@ export function GameScreen({ state, session }: GameScreenProps) {
           />
 
           <MiseryScale
-            value={isMyTurn ? guess : rangeLow}
+            value={isMyTurn ? guess : 50}
             onChange={setGuess}
-            min={rangeLow}
-            max={rangeHigh}
+            min={1}
+            max={100}
+            rangeLow={rangeLow}
+            rangeHigh={rangeHigh}
             locked={locked || !isMyTurn}
             disabled={!connected || submitting || !card}
             compact

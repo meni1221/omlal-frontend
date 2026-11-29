@@ -100,10 +100,17 @@
   /* Layout */
   --app-max-width: 460px;
   --header-height: 56px;
-  --z-base: 1;
+  /* Stacking order: content < header < dock < confetti < sheet < overlay < reveal < toast.
+     Portals (sheet, reveal, toast) live on body, above the #root stacking context. */
+  --z-base: 0;
+  --z-content: 1;
   --z-header: 20;
-  --z-overlay: 40;
-  --z-toast: 60;
+  --z-dock: 30;
+  --z-confetti: 35;
+  --z-overlay: 45;
+  --z-sheet: 50;
+  --z-reveal: 70;
+  --z-toast: 90;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,17 +3,28 @@ import { SETTINGS_KEY, useSettingsStore } from './settingsStore';
 
 beforeEach(() => {
   window.localStorage.clear();
-  useSettingsStore.setState({ musicEnabled: true, volume: 0.28, botsCount: 1 });
+  useSettingsStore.setState({
+    musicEnabled: true,
+    sfxEnabled: true,
+    volume: 0.28,
+    botsCount: 1,
+  });
 });
 
 describe('settings store', () => {
   it('persists music, volume and bot count to localStorage', () => {
     const store = useSettingsStore.getState();
     store.setMusicEnabled(false);
+    store.setSfxEnabled(false);
     store.setVolume(0.6);
     store.setBotsCount(3);
     const saved = JSON.parse(window.localStorage.getItem(SETTINGS_KEY) ?? '{}');
-    expect(saved).toMatchObject({ musicEnabled: false, volume: 0.6, botsCount: 3 });
+    expect(saved).toMatchObject({
+      musicEnabled: false,
+      sfxEnabled: false,
+      volume: 0.6,
+      botsCount: 3,
+    });
   });
 
   it('clamps out-of-range values', () => {

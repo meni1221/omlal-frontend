@@ -29,9 +29,11 @@ export interface MiseryScaleProps {
   helperId?: string;
   className?: string;
   testId?: string;
-  /** The two starting cards bound the guessable range. */
   min?: number;
   max?: number;
+  /** Position markers for the player's two starting cards (not hard bounds). */
+  rangeLow?: number;
+  rangeHigh?: number;
 }
 
 const OUTCOME_RING: Record<GuessResult['outcome'], string> = {
@@ -58,6 +60,8 @@ export function MiseryScale({
   testId,
   min = 1,
   max = 100,
+  rangeLow,
+  rangeHigh,
 }: MiseryScaleProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -271,6 +275,20 @@ export function MiseryScale({
                 </span>
                 <span className="h-3 w-0.5 bg-[var(--color-navy)]" />
               </span>
+            </div>
+          )}
+
+          {/* The two starting cards are markers on the scale, not walls. */}
+          {!reveal && rangeLow !== undefined && rangeHigh !== undefined && (
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <span
+                className="scale-range-marker"
+                style={{ insetInlineStart: `${percentOf(rangeLow, min, max)}%` }}
+              />
+              <span
+                className="scale-range-marker scale-range-marker--high"
+                style={{ insetInlineStart: `${percentOf(rangeHigh, min, max)}%` }}
+              />
             </div>
           )}
 

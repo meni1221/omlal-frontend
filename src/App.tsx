@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useGameStore } from '@/store/gameStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { music } from '@/lib/music';
+import { sfx } from '@/lib/sfx';
 import { Toaster } from '@/components/ui';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { RoomScreen } from '@/screens/RoomScreen';
@@ -11,6 +12,7 @@ export default function App() {
   const loadConfig = useGameStore((s) => s.loadConfig);
   const wire = useGameStore((s) => s.wire);
   const musicEnabled = useSettingsStore((s) => s.musicEnabled);
+  const sfxEnabled = useSettingsStore((s) => s.sfxEnabled);
   const volume = useSettingsStore((s) => s.volume);
 
   useEffect(() => {
@@ -20,7 +22,8 @@ export default function App() {
 
   useEffect(() => {
     music.setEnabled(musicEnabled, volume);
-  }, [musicEnabled, volume]);
+    sfx.setEnabled(sfxEnabled);
+  }, [musicEnabled, sfxEnabled, volume]);
 
   useEffect(() => {
     if (!musicEnabled) return;

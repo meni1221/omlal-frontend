@@ -4,12 +4,14 @@ export const SETTINGS_KEY = 'omlal.settings.v1';
 
 export interface Settings {
   musicEnabled: boolean;
+  sfxEnabled: boolean;
   volume: number; // 0..1
   botsCount: number; // 0..7, used by the "play with bot" button
 }
 
 const DEFAULTS: Settings = {
   musicEnabled: true,
+  sfxEnabled: true,
   volume: 0.28,
   botsCount: 1,
 };
@@ -23,6 +25,8 @@ function load(): Settings {
     return {
       musicEnabled:
         typeof value.musicEnabled === 'boolean' ? value.musicEnabled : DEFAULTS.musicEnabled,
+      sfxEnabled:
+        typeof value.sfxEnabled === 'boolean' ? value.sfxEnabled : DEFAULTS.sfxEnabled,
       volume:
         typeof value.volume === 'number' && value.volume >= 0 && value.volume <= 1
           ? value.volume
@@ -47,6 +51,7 @@ function persist(settings: Settings): void {
 
 interface SettingsStore extends Settings {
   setMusicEnabled: (enabled: boolean) => void;
+  setSfxEnabled: (enabled: boolean) => void;
   setVolume: (volume: number) => void;
   setBotsCount: (count: number) => void;
 }
@@ -58,6 +63,12 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
       const next = { ...state, musicEnabled };
       persist(next);
       return { musicEnabled };
+    }),
+  setSfxEnabled: (sfxEnabled) =>
+    set((state) => {
+      const next = { ...state, sfxEnabled };
+      persist(next);
+      return { sfxEnabled };
     }),
   setVolume: (volume) =>
     set((state) => {

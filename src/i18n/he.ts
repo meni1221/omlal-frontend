@@ -45,6 +45,10 @@ export const he = {
     musicHint: 'מנגינה קצרה ומקורית שמתחילה בלחיצה הראשונה במסך',
     musicOn: 'מוזיקה פועלת',
     musicOff: 'מוזיקה כבויה',
+    sfx: 'צלילי משחק',
+    sfxHint: 'צליל הצלחה, כישלון ושליפת קלף',
+    sfxOn: 'צלילים פועלים',
+    sfxOff: 'צלילים כבויים',
     volume: 'עוצמת מוזיקה',
     bots: 'משחק מול בוטים',
     botsHint: 'כמה בוטים יצטרפו בלחצן "שחקו מול בוט" בדף הבית',
@@ -143,6 +147,7 @@ export const he = {
     revealHint: 'הקלף נחשף על השולחן',
     seat: (name: string, cards: number, target: number) =>
       `${name}, ${cards} מתוך ${target} קלפים`,
+    cardsWon: (n: number) => `${n} קלפים שנצברו`,
   },
 
   game: {
@@ -151,7 +156,7 @@ export const he = {
     readerIsMe: 'התור שלכם — הניחוש שלכם',
     rangeTitle: 'קלפי הטווח שלכם',
     rangeValue: (low: number, high: number) => `${low} – ${high}`,
-    rangeHint: 'שני הקלפים שלכם קובעים את טווח הניחוש. הניחוש חייב להיות ביניהם.',
+    rangeHint: 'אפשר לשים את הניחוש לפני הטווח, בתוכו או אחריו — הקלפים רק מסמנים את המקום.',
     meterHint: 'המד יקפוץ מיד אחרי הניחוש',
     prompt: 'כמה אומלל המצב?',
     helper: 'גררו או הקלידו מספר בין 1 ל-100',

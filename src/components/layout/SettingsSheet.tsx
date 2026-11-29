@@ -1,8 +1,10 @@
 import clsx from 'clsx';
 import { he } from '@/i18n/he';
 import { useSettingsStore } from '@/store/settingsStore';
+import { music } from '@/lib/music';
 import { Button, Card, Sheet } from '@/components/ui';
 import {
+  BoltIcon,
   MuteIcon,
   MusicIcon,
   PlusIcon,
@@ -17,9 +19,11 @@ export interface SettingsSheetProps {
 
 export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
   const musicEnabled = useSettingsStore((s) => s.musicEnabled);
+  const sfxEnabled = useSettingsStore((s) => s.sfxEnabled);
   const volume = useSettingsStore((s) => s.volume);
   const botsCount = useSettingsStore((s) => s.botsCount);
   const setMusicEnabled = useSettingsStore((s) => s.setMusicEnabled);
+  const setSfxEnabled = useSettingsStore((s) => s.setSfxEnabled);
   const setVolume = useSettingsStore((s) => s.setVolume);
   const setBotsCount = useSettingsStore((s) => s.setBotsCount);
 
@@ -48,7 +52,11 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
               size="sm"
               variant={musicEnabled ? 'primary' : 'secondary'}
               leadingIcon={musicEnabled ? <MusicIcon size={15} /> : <MuteIcon size={15} />}
-              onClick={() => setMusicEnabled(!musicEnabled)}
+              onClick={() => {
+                const next = !musicEnabled;
+                setMusicEnabled(next);
+                if (next) void music.unlock();
+              }}
             >
               {musicEnabled ? he.settings.musicOn : he.settings.musicOff}
             </Button>
@@ -76,6 +84,34 @@ export function SettingsSheet({ open, onClose }: SettingsSheetProps) {
               />
             </span>
           </label>
+        </Card>
+
+        <Card variant="plain" padding="default">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <BoltIcon
+                size={20}
+                className={clsx(
+                  sfxEnabled ? 'text-[var(--color-orange-500)]' : 'text-[var(--color-text-secondary)]',
+                )}
+              />
+              <div className="min-w-0">
+                <p className="text-[15px] font-bold text-[var(--color-navy)]">
+                  {he.settings.sfx}
+                </p>
+                <p className="text-[12px] leading-snug text-[var(--color-text-secondary)]">
+                  {he.settings.sfxHint}
+                </p>
+              </div>
+            </div>
+            <Button
+              size="sm"
+              variant={sfxEnabled ? 'primary' : 'secondary'}
+              onClick={() => setSfxEnabled(!sfxEnabled)}
+            >
+              {sfxEnabled ? he.settings.sfxOn : he.settings.sfxOff}
+            </Button>
+          </div>
         </Card>
 
         <Card variant="plain" padding="default">

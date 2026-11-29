@@ -1,0 +1,28 @@
+import clsx from 'clsx';
+import { he } from '@/i18n/he';
+
+export interface CardBackProps {
+  className?: string;
+  decorative?: boolean;
+}
+
+/**
+ * Face-down OMLAL card. Every back carries the official game logo.
+ */
+export function CardBack({ className, decorative = true }: CardBackProps) {
+  return (
+    <div
+      className={clsx('card-back-face', className)}
+      aria-hidden={decorative || undefined}
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : he.brandAlt}
+    >
+      <img
+        src="/logo.webp"
+        alt={decorative ? '' : he.brandAlt}
+        draggable={false}
+        className="card-back-logo"
+      />
+    </div>
+  );
+}

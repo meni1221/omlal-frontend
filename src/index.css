@@ -146,6 +146,30 @@ body {
   overflow-x: hidden;
 }
 
+/* Game UI is not a document: no text selection or iOS long-press callout.
+   Copyable values are exposed only through explicit copy buttons. */
+html,
+body,
+#root {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable='true'],
+[data-selectable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 /* Fixed brand backdrop — present on every screen, subtle behind the UI. */
 body::before {
   content: '';
@@ -163,6 +187,11 @@ body::before {
   position: relative;
   z-index: 1;
   min-height: 100dvh;
+}
+
+/* Reserve room for the fixed action dock so nothing hides behind it. */
+.game-screen > main {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
 /* The play area keeps the artwork visible but readable. */
@@ -206,30 +235,68 @@ body::before {
 .game-table {
   position: relative;
   width: 100%;
-  height: clamp(140px, 22dvh, 260px);
+  height: clamp(120px, 20dvh, 250px);
   border-radius: 32px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.6);
+  border: 6px solid rgba(255, 255, 255, 0.55);
   background-image:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.16) 0%, transparent 58%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px),
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.15) 0%, transparent 58%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(5, 16, 42, 0.07) 0 1px, transparent 1px 6px),
     linear-gradient(150deg, #0b2a6f 0%, #1746c8 52%, #2463eb 100%);
   box-shadow:
-    inset 0 0 0 6px rgba(255, 255, 255, 0.09),
-    0 18px 40px -22px rgba(20, 33, 61, 0.75);
+    inset 0 0 0 4px rgba(5, 16, 42, 0.22),
+    inset 0 2px 12px rgba(255, 255, 255, 0.12),
+    0 20px 42px -20px rgba(20, 33, 61, 0.8);
+}
+
+/* Stitched inner rim — the felt playing surface of a physical box game. */
+.game-table::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 0;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 22px;
+  pointer-events: none;
 }
 
 .game-seat {
   position: absolute;
   transform: translate(-50%, -50%);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 2px;
   max-width: 116px;
-  padding: 4px 7px 4px 4px;
-  border-radius: 999px;
+  padding: 4px 6px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 4px 12px rgba(8, 20, 48, 0.28);
+}
+
+.game-seat-main {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.game-seat-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  max-width: 104px;
+}
+
+.won-card {
+  width: 6px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #ffad4d, #f58220);
+  box-shadow: 0 1px 2px rgba(6, 16, 40, 0.28);
 }
 
 .game-seat--me {
@@ -284,19 +351,54 @@ body::before {
   pointer-events: none;
 }
 
+@keyframes omlal-deal {
+  from {
+    transform: translateY(-12px) rotate(-7deg) scale(0.92);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
 .card-back-stack {
   position: relative;
   width: 52px;
   height: 74px;
   filter: drop-shadow(0 8px 12px rgba(6, 16, 40, 0.4));
+  animation: omlal-deal 380ms var(--ease-spring) both;
 }
 
-.card-back {
+/* Paper grain + a real stack edge make scenario cards feel physical. */
+.scenario-paper {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(20, 33, 61, 0.018) 0 1px, transparent 1px 5px),
+    linear-gradient(160deg, #ffffff 0%, #fbfaff 100%);
+  box-shadow:
+    0 2px 0 rgba(20, 33, 61, 0.12),
+    0 14px 28px -14px rgba(20, 33, 61, 0.55);
+}
+
+.card-back-face {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
   border-radius: 9px;
   border: 2px solid rgba(255, 255, 255, 0.95);
-  background: linear-gradient(145deg, #ffad4d, #f58220);
+  background: linear-gradient(150deg, #14213d 0%, #0b2a6f 58%, #1746c8 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 173, 77, 0.45);
+}
+
+.card-back-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
 }
 
 .card-back--1 {
@@ -310,28 +412,9 @@ body::before {
 }
 
 .card-back--top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  background: linear-gradient(150deg, #14213d, #0b2a6f);
-}
-
-.card-back-pattern {
-  width: 25px;
-  height: 25px;
-  border: 2px solid var(--color-orange-300);
-  border-radius: 5px;
-  transform: rotate(45deg);
-}
-
-.card-back-mark {
-  font-family: var(--font-display);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0;
-  color: var(--color-cream);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 173, 77, 0.55),
+    0 6px 14px rgba(6, 16, 40, 0.45);
 }
 
 .game-table-center-label {
@@ -379,6 +462,10 @@ body::before {
     max-width: 160px;
   }
 
+  .game-seat-deck {
+    max-width: 148px;
+  }
+
   .game-seat-name {
     max-width: 92px;
     font-size: 12px;
@@ -389,6 +476,22 @@ body::before {
   :root {
     --app-max-width: 680px;
   }
+}
+
+.scale-range-marker {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: var(--color-orange-500);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.88);
+  opacity: 0.92;
+}
+
+.scale-range-marker--high {
+  background: var(--color-blue-700);
 }
 
 /* Keep the whole play screen in view on shorter phones. */

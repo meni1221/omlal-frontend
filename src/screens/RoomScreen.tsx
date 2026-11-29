@@ -25,8 +25,9 @@ export function RoomScreen() {
 
   useEffect(() => {
     if (!session || !matches) return;
-    if (requested.current === normalized) return;
-    requested.current = normalized;
+    const key = `${normalized}:${session.playerId}`;
+    if (requested.current === key) return;
+    requested.current = key;
     void subscribe();
   }, [session, matches, normalized, subscribe]);
 
