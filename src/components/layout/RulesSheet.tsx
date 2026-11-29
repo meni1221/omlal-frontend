@@ -1,11 +1,35 @@
+import type { ReactNode } from 'react';
 import { he } from '@/i18n';
 import type { AppConfig } from '@/api/types';
-import { Button, Sheet } from '@/components/ui';
+import { AssetIcon, Button, Sheet } from '@/components/ui';
 
 export interface RulesSheetProps {
   open: boolean;
   onClose: () => void;
   config: AppConfig;
+}
+
+interface RuleCardProps {
+  icon: string;
+  tone?: 'blue' | 'orange';
+  title: string;
+  children: ReactNode;
+}
+
+function RuleCard({ icon, tone = 'blue', title, children }: RuleCardProps) {
+  return (
+    <section className="rules-card">
+      <div className="flex items-center gap-2">
+        <AssetIcon name={icon} size={26} tone={tone} />
+        <h3 className="font-display text-[17px] leading-tight text-[var(--color-navy)]">
+          {title}
+        </h3>
+      </div>
+      <p className="mt-1.5 text-[14px] leading-6 text-[var(--color-text-primary)]">
+        {children}
+      </p>
+    </section>
+  );
 }
 
 export function RulesSheet({ open, onClose, config }: RulesSheetProps) {
@@ -21,93 +45,76 @@ export function RulesSheet({ open, onClose, config }: RulesSheetProps) {
         </Button>
       }
     >
-      <div className="space-y-5 pb-2 text-[15px] leading-6 text-[var(--color-text-primary)]">
-        <div className="flex justify-center gap-2 py-2" aria-hidden="true">
-          <span className="h-16 w-12 -rotate-6 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-blue-100)]" />
-          <span className="h-16 w-12 rotate-3 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-orange-100)]" />
-          <span className="h-16 w-12 -rotate-2 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-cream)]" />
+      <div className="space-y-3 pb-3">
+        <div className="flex justify-center gap-2 py-1" aria-hidden="true">
+          <span className="rules-mini-card -rotate-6" />
+          <span className="rules-mini-card rules-mini-card--orange rotate-3" />
+          <span className="rules-mini-card rules-mini-card--cream -rotate-2" />
         </div>
 
-        <section>
-          <h3 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
-            {he.rules.goalTitle}
-          </h3>
-          <p className="mt-1">{he.rules.goal(config.targetCards)}</p>
-        </section>
+        <RuleCard icon="Trophy" tone="orange" title={he.rules.goalTitle}>
+          {he.rules.goal(config.targetCards)}
+        </RuleCard>
 
-        <section>
-          <h3 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
-            {he.rules.roundTitle}
-          </h3>
-          <p className="mt-1">{he.rules.round(config.roundSeconds)}</p>
-        </section>
+        <RuleCard icon="Game" title={he.rules.roundTitle}>
+          {he.rules.round(config.roundSeconds)}
+        </RuleCard>
 
-        <section>
-          <h3 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
-            {he.rules.scoreTitle}
-          </h3>
-          <table className="mt-2 w-full border-collapse overflow-hidden rounded-[12px] text-center text-[14px]">
+        <div className="rules-card">
+          <div className="flex items-center gap-2">
+            <AssetIcon name="Target" size={26} tone="orange" />
+            <h3 className="font-display text-[17px] leading-tight text-[var(--color-navy)]">
+              {he.rules.scoreTitle}
+            </h3>
+          </div>
+          <table className="mt-2 w-full overflow-hidden rounded-[10px] border-2 border-[var(--color-navy)] text-center text-[13px]">
             <caption className="sr-only">{he.rules.scoreTableCaption}</caption>
             <thead>
               <tr className="bg-[var(--color-blue-100)] text-[var(--color-blue-800)]">
-                <th scope="col" className="px-3 py-2 font-bold">
+                <th scope="col" className="px-2 py-1.5 font-bold">
                   {he.rules.scoreDistance}
                 </th>
-                <th scope="col" className="px-3 py-2 font-bold">
+                <th scope="col" className="px-2 py-1.5 font-bold">
                   {he.rules.scoreCards}
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-[var(--color-surface-muted)]">
-              <tr className="border-t border-[var(--color-border-subtle)]">
-                <td className="px-3 py-2 font-numeric" dir="ltr">
-                  {he.rules.scorePerfect}
-                </td>
-                <td className="px-3 py-2 font-bold">{config.perfectAward}</td>
+            <tbody className="bg-[var(--color-surface)]">
+              <tr className="border-t-2 border-[var(--color-navy)]">
+                <td className="px-2 py-1.5">{he.rules.scorePerfect}</td>
+                <td className="px-2 py-1.5 font-numeric font-black">1</td>
               </tr>
               <tr className="border-t border-[var(--color-border-subtle)]">
-                <td className="px-3 py-2 font-numeric" dir="ltr">
-                  {he.rules.scoreClose}
-                </td>
-                <td className="px-3 py-2 font-bold">{config.closeAward}</td>
-              </tr>
-              <tr className="border-t border-[var(--color-border-subtle)]">
-                <td className="px-3 py-2 font-numeric" dir="ltr">
-                  {he.rules.scoreMiss}
-                </td>
-                <td className="px-3 py-2 font-bold">0</td>
+                <td className="px-2 py-1.5">{he.rules.scoreMiss}</td>
+                <td className="px-2 py-1.5 font-numeric font-black">0</td>
               </tr>
             </tbody>
           </table>
-        </section>
+        </div>
 
-        <section>
-          <h3 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
-            {he.rules.readerTitle}
-          </h3>
-          <p className="mt-1">{he.rules.reader}</p>
-        </section>
+        <RuleCard icon="User" title={he.rules.readerTitle}>
+          {he.rules.reader}
+        </RuleCard>
 
-        <section>
-          <h3 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
-            {he.rules.revealTitle}
-          </h3>
-          <p className="mt-1">{he.rules.reveal}</p>
-        </section>
+        <RuleCard icon="Ranking" tone="orange" title={he.rules.revealTitle}>
+          {he.rules.reveal}
+        </RuleCard>
 
-        <section>
-          <h3 className="font-display text-[19px] font-extrabold text-[var(--color-navy)]">
-            {he.rules.winTitle}
-          </h3>
-          <p className="mt-1">{he.rules.win(config.targetCards)}</p>
-        </section>
+        <RuleCard icon="Crown" title={he.rules.winTitle}>
+          {he.rules.win(config.targetCards)}
+        </RuleCard>
 
-        <section className="rounded-[16px] bg-[var(--color-surface-accent-soft)] p-3">
-          <h3 className="font-display text-[17px] font-extrabold text-[#8a4208]">
-            {he.rules.tipTitle}
-          </h3>
-          <p className="mt-1 text-[14px] text-[#8a4208]">{he.rules.tip}</p>
-        </section>
+        <RuleCard icon="Time" title={he.rules.pauseTitle}>
+          {he.rules.pause}
+        </RuleCard>
+
+        <RuleCard icon="Joystick" tone="orange" title={he.rules.botsTitle}>
+          {he.rules.bots}
+        </RuleCard>
+
+        <div className="rules-card rules-card--tip">
+          <p className="text-[14px] leading-6 text-[#8a4208]">{he.rules.tip}</p>
+        </div>
       </div>
     </Sheet>
   );
