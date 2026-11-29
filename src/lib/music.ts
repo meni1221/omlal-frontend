@@ -1,7 +1,7 @@
 /**
- * OMLAL background music — an original, procedurally generated board-game tune.
- * Four chord pads (Am–F–C–G), a soft bass pulse, a plucked arpeggio and a light
- * shaker. No audio files, no licences, works offline. Starts only after a tap.
+ * OMLAL background music — a punchy, original party groove generated with Web Audio.
+ * Driving kick/snare, chord stabs, bass and an arpeggio. No audio files, no licences.
+ * Starts only after a user gesture, as browsers require.
  */
 
 type AudioConstructor = typeof AudioContext;
@@ -22,7 +22,7 @@ const PROGRESSION: Chord[] = [
   { notes: [55, 59, 62], bass: 43 }, // G
 ];
 
-const STEP_MS = 260;
+const STEP_MS = 200;
 const BEATS_PER_BAR = 8;
 
 function frequency(midi: number): number {
@@ -36,7 +36,7 @@ class BackgroundMusic {
   private timer: number | null = null;
   private step = 0;
   private enabled = false;
-  private volume = 0.28;
+  private volume = 0.45;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -46,15 +46,21 @@ class BackgroundMusic {
     if (!Ctor) return null;
     try {
       const ctx = new Ctor();
-      const master = ctx.createGain();
-      master.gain.value = this.volume * 0.42;
-      master.connect(ctx.destination);
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -14;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 5;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.18;
 
-      const noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.05), ctx.sampleRate);
+      const master = ctx.createGain();
+      master.gain.value = this.volume * 0.6;
+      master.connect(compressor);
+      compressor.connect(ctx.destination);
+
+      const noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.25), ctx.sampleRate);
       const data = noise.getChannelData(0);
-      for (let i = 0; i < data.length; i += 1) {
-        data[i] = Math.random() * 2 - 1;
-      }
+      for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
 
       this.ctx = ctx;
       this.master = master;
@@ -84,7 +90,7 @@ class BackgroundMusic {
     this.enabled = enabled;
     this.volume = volume;
     if (this.master && this.ctx) {
-      this.master.gain.setTargetAtTime(volume * 0.42, this.ctx.currentTime, 0.08);
+      this.master.gain.setTargetAtTime(volume * 0.6, this.ctx.currentTime, 0.06);
     }
     if (!enabled) this.stop();
   }
@@ -114,15 +120,32 @@ class BackgroundMusic {
     oscillator.type = type;
     oscillator.frequency.setValueAtTime(frequency(midi), start);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(peak, start + Math.min(0.12, duration * 0.25));
+    gain.gain.exponentialRampToValueAtTime(peak, start + 0.008);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     oscillator.connect(gain);
     gain.connect(this.master);
     oscillator.start(start);
-    oscillator.stop(start + duration + 0.03);
+    oscillator.stop(start + duration + 0.02);
   }
 
-  private shaker(offset: number): void {
+  private kick(offset: number): void {
+    if (!this.ctx || !this.master) return;
+    const ctx = this.ctx;
+    const start = ctx.currentTime + offset;
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(150, start);
+    oscillator.frequency.exponentialRampToValueAtTime(48, start + 0.14);
+    gain.gain.setValueAtTime(0.85, start);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
+    oscillator.connect(gain);
+    gain.connect(this.master);
+    oscillator.start(start);
+    oscillator.stop(start + 0.22);
+  }
+
+  private noiseHit(offset: number, duration: number, frequencyHz: number, peak: number): void {
     if (!this.ctx || !this.master || !this.noise) return;
     const ctx = this.ctx;
     const start = ctx.currentTime + offset;
@@ -131,14 +154,14 @@ class BackgroundMusic {
     const gain = ctx.createGain();
     source.buffer = this.noise;
     filter.type = 'highpass';
-    filter.frequency.value = 5200;
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.16, start + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.045);
+    filter.frequency.value = frequencyHz;
+    gain.gain.setValueAtTime(peak, start);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     source.connect(filter);
     filter.connect(gain);
     gain.connect(this.master);
     source.start(start);
+    source.stop(start + duration + 0.01);
   }
 
   private tick(): void {
@@ -146,23 +169,22 @@ class BackgroundMusic {
     const barIndex = Math.floor(this.step / BEATS_PER_BAR) % PROGRESSION.length;
     const beat = this.step % BEATS_PER_BAR;
     const chord = PROGRESSION[barIndex]!;
-    const barSeconds = (BEATS_PER_BAR * STEP_MS) / 1000;
 
-    if (beat === 0) {
-      for (const note of chord.notes) {
-        this.tone(note, 0, barSeconds * 0.92, 'sine', 0.1);
-      }
-    }
+    // Rhythm section.
+    if (beat === 0 || beat === 4) this.kick(0);
+    if (beat === 2 || beat === 6) this.noiseHit(0, 0.14, 1400, 0.42);
+    this.noiseHit(0, 0.035, 6500, beat % 2 === 0 ? 0.14 : 0.24);
+
+    // Bass and chord stabs.
+    if (beat % 2 === 0) this.tone(chord.bass, 0, 0.34, 'triangle', 0.36);
     if (beat === 0 || beat === 4) {
-      this.tone(chord.bass, 0, 0.55, 'triangle', 0.22);
+      for (const note of chord.notes) this.tone(note, 0, 0.3, 'sawtooth', 0.09);
     }
-    if (beat % 2 === 0) {
-      const arpIndex = [0, 1, 2, 1][beat / 2] ?? 0;
-      this.tone(chord.notes[arpIndex]! + 12, 0, 0.24, 'triangle', 0.11);
-    }
-    if (beat % 2 === 1) {
-      this.shaker(0);
-    }
+
+    // Bright arpeggio on every step.
+    const arpIndex = [0, 1, 2, 1, 0, 2, 1, 2][beat] ?? 0;
+    this.tone(chord.notes[arpIndex]! + 12, 0, 0.18, 'triangle', 0.2);
+
     this.step += 1;
   }
 }
