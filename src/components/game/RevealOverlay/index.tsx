@@ -5,7 +5,7 @@ import { he } from '@/i18n';
 import type { GameStateView, RevealPayload } from '@/api/types';
 import { orderedResults } from '@/api/types';
 import { joinNames, miseryBand } from '@/lib/format';
-import { Avatar, Badge, Button, XIcon } from '@/components/ui';
+import { Avatar, Badge, Button } from '@/components/ui';
 import { ScenarioCard } from '@/components/game/ScenarioCard';
 import { MiseryScale } from '@/components/game/MiseryScale';
 
@@ -186,21 +186,6 @@ export function RevealOverlay({
                 {he.reveal.yourTurn}
               </Badge>
             )}
-            <button
-              type="button"
-              onClick={() => setSkipped(true)}
-              className="min-h-[44px] rounded-full px-3 text-[14px] font-bold text-[var(--color-blue-700)]"
-            >
-              {he.common.skip}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSkipped(true)}
-              aria-label={he.common.close}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-muted)]"
-            >
-              <XIcon size={20} />
-            </button>
           </div>
         </header>
 
