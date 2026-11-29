@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { formatClock, serverOffset } from '@/lib/format';
 
 export interface RoundTimerProps {

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { api, ApiError, isApiError } from '@/api/client';
 import * as socketApi from '@/api/socket';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import {
   DEFAULT_CONFIG,
   type AppConfig,

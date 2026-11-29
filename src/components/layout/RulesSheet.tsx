@@ -1,4 +1,4 @@
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import type { AppConfig } from '@/api/types';
 import { Button, Sheet } from '@/components/ui';
 

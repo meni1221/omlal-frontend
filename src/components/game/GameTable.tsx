@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import type { GamePhase, PlayerView, RoundView } from '@/api/types';
 import { Avatar } from '@/components/ui';
 import { BoltIcon, TrophyIcon } from '@/components/ui/Icons';

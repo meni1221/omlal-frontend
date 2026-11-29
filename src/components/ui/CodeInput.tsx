@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { CODE_LENGTH, normalizeCode } from '@/lib/validation';
 
 export interface CodeInputProps {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, api } from './client';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return {

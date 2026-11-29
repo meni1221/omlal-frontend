@@ -1,5 +1,5 @@
 import { io, type Socket } from 'socket.io-client';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import type {
   Ack,
   ConnectionStatus,

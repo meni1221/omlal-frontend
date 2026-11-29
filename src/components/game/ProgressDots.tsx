@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 
 export interface ProgressDotsProps {
   submitted: number;

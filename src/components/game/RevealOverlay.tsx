@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import type { GameStateView, RevealPayload } from '@/api/types';
 import { orderedResults } from '@/api/types';
 import { joinNames, miseryBand } from '@/lib/format';

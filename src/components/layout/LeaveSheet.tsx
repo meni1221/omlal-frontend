@@ -1,4 +1,4 @@
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { Button, Sheet } from '@/components/ui';
 
 export interface LeaveSheetProps {

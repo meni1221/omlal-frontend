@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { useGameStore } from '@/store/gameStore';
 import { WifiOffIcon } from '@/components/ui';
 

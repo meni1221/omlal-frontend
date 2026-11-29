@@ -1,4 +1,4 @@
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 20;

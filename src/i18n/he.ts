@@ -41,6 +41,8 @@ export const he = {
 
   settings: {
     title: 'הגדרות המשחק',
+    language: 'שפה',
+    languageHint: 'שפת הממשק. השינוי חל מיד.',
     music: 'מוזיקת רקע',
     musicHint: 'מנגינה קצרה ומקורית שמתחילה בלחיצה הראשונה במסך',
     musicOn: 'מוזיקה פועלת',

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { he } from '@/i18n/he';
+import { he } from '@/i18n';
 import { useGameStore } from '@/store/gameStore';
 import { Button, Card, EmptyState, Loader } from '@/components/ui';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
