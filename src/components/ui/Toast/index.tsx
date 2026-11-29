@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import clsx from 'clsx';
 import { he } from '@/i18n';
 import { useToastStore, type ToastItem } from '@/store/toastStore';
-import { AlertIcon, CheckIcon, InfoIcon, XIcon } from './Icons';
+import { AlertIcon, CheckIcon, InfoIcon, XIcon } from '@/components/ui/Icons';
 
 function ToastRow({ item }: { item: ToastItem }) {
   const dismiss = useToastStore((s) => s.dismiss);

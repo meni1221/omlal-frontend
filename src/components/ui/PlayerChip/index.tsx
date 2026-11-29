@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import { he } from '@/i18n';
 import type { PlayerView } from '@/api/types';
-import { Avatar } from './Avatar';
-import { Badge } from './Badge';
-import { CheckIcon, CrownIcon, PlusIcon } from './Icons';
+import { Avatar } from '@/components/ui/Avatar';
+import { Badge } from '@/components/ui/Badge';
+import { CheckIcon, CrownIcon, PlusIcon } from '@/components/ui/Icons';
 
 export interface PlayerChipProps {
   player: PlayerView;

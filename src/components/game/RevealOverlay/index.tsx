@@ -6,8 +6,8 @@ import type { GameStateView, RevealPayload } from '@/api/types';
 import { orderedResults } from '@/api/types';
 import { joinNames, miseryBand } from '@/lib/format';
 import { Avatar, Badge, Button, XIcon } from '@/components/ui';
-import { ScenarioCard } from './ScenarioCard';
-import { MiseryScale } from './MiseryScale';
+import { ScenarioCard } from '@/components/game/ScenarioCard';
+import { MiseryScale } from '@/components/game/MiseryScale';
 
 export interface RevealOverlayProps {
   state: GameStateView;

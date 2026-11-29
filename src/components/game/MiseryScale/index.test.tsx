@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { MiseryScale } from './MiseryScale';
+import { MiseryScale } from '@/components/game/MiseryScale';
 
 describe('MiseryScale', () => {
   it('exposes the current value and band to assistive tech', () => {
