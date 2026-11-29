@@ -72,8 +72,9 @@
 
 @layer components {
   .app-shell {
-    width: 100%;
-    max-width: var(--app-max-width);
+    width: min(100vw, var(--app-max-width));
+    max-width: none;
+    box-sizing: border-box;
     margin-inline: auto;
     height: 100dvh;
     min-height: 0;
@@ -526,7 +527,23 @@ body::before {
 }
 
 /* No page ever needs to scroll: compact everything on short screens. */
-@media (max-height: 760px) {
+@media (max-height: 900px) {
+  .app-shell:not(.game-screen) main {
+    padding-bottom: 12px !important;
+  }
+
+  .app-shell:not(.game-screen) h1 {
+    font-size: 22px !important;
+  }
+
+  .app-shell:not(.game-screen) > header {
+    padding-top: 2px !important;
+  }
+
+  .app-shell:not(.game-screen) > header > div {
+    min-height: 46px !important;
+  }
+
   .home-logo img {
     height: clamp(62px, 11dvh, 100px) !important;
     width: auto !important;
@@ -581,7 +598,14 @@ body::before {
   }
 }
 
-@media (max-height: 620px) {
+@media (max-height: 700px) {
+  /* Very short phones: scale the page down instead of hiding actions. */
+  .app-shell:not(.game-screen) main {
+    zoom: 0.88;
+  }
+}
+
+@media (max-height: 760px) {
   .results-hero {
     min-height: 150px !important;
     padding-top: 16px !important;
@@ -595,6 +619,7 @@ body::before {
 
 @media (orientation: landscape) and (max-height: 560px) {
   .app-shell:not(.game-screen) main {
+    zoom: 0.5;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: start;

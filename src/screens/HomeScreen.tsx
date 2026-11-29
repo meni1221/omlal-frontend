@@ -212,7 +212,11 @@ export function HomeScreen() {
         </section>
 
         {session && (
-          <Card variant="raised" padding="compact" className="border-[var(--color-blue-200)]">
+          <Card
+            variant="raised"
+            padding="compact"
+            className="home-compact-hide border-[var(--color-blue-200)]"
+          >
             <div className="flex items-center gap-3">
               <Avatar id={session.avatar} name={session.name} size="md" decorative />
               <div className="min-w-0 flex-1">
