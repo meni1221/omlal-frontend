@@ -26,6 +26,7 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
         connected: true,
         hasGuessed: false,
         cardValues: [20, 50],
+        guessedCards: [],
       },
       {
         id: 'p_2',
@@ -38,6 +39,7 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
         connected: true,
         hasGuessed: false,
         cardValues: [20, 50],
+        guessedCards: [],
       },
     ],
     round: {
@@ -54,6 +56,8 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
     targetCards: 10,
     winnerIds: [],
     history: [],
+    paused: false,
+    pausedRemainingMs: null,
     version,
     updatedAt: '2026-11-29T09:59:00.000Z',
     serverTime: '2026-11-29T09:59:00.000Z',

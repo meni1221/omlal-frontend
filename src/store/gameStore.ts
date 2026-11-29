@@ -123,6 +123,7 @@ interface GameStore {
   submitGuess: (value: number) => Promise<boolean>;
   requestReveal: () => void;
   restart: () => Promise<boolean>;
+  togglePause: (paused: boolean) => Promise<boolean>;
   leave: () => Promise<void>;
   reset: () => void;
 }
@@ -464,6 +465,21 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const message = errorMessage(ack.error.code, ack.error.message);
     set({ busy: null, error: message });
     toast.error(message);
+    return false;
+  },
+
+  togglePause: async (paused) => {
+    const session = get().session;
+    if (!session) return false;
+    const ack = await socketApi.emitAck<StateAck>('game:pause', {
+      roomCode: session.roomCode,
+      paused,
+    });
+    if (ack.ok) {
+      get().applyState(ack.state);
+      return true;
+    }
+    toast.error(errorMessage(ack.error.code, ack.error.message));
     return false;
   },
 

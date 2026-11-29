@@ -290,6 +290,8 @@ export interface components {
             isBot: boolean;
             connected: boolean;
             hasGuessed: boolean;
+            /** @description Public texts of every scenario this player has guessed. */
+            guessedCards: components["schemas"]["PublicCard"][];
             /**
              * @description Sorted ratings of the player's collected cards (gaps decide scoring).
              * @example [
@@ -362,6 +364,10 @@ export interface components {
             winnerIds: string[];
             /** @description Every revealed turn, so clients can keep guesses on the scale. */
             history: components["schemas"]["TurnRecord"][];
+            /** @description Host has paused the game; guesses and timers are frozen. */
+            paused: boolean;
+            /** @description Round time left when the pause started. */
+            pausedRemainingMs: number | null;
             /**
              * Format: int64
              * @description Monotonic per room. Clients ignore stale versions.
