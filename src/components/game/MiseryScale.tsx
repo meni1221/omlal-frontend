@@ -7,8 +7,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import clsx from 'clsx';
-import { he } from '@/i18n/he';
-import type { GuessResult, PlayerView } from '@/api/types';
+import { he } from '@/i18n';
+import type { GuessResult, PlayerView, TurnRecord } from '@/api/types';
 import { clamp, miseryBand } from '@/lib/format';
 import { Avatar } from '@/components/ui';
 
@@ -34,7 +34,21 @@ export interface MiseryScaleProps {
   /** Position markers for the player's two starting cards (not hard bounds). */
   rangeLow?: number;
   rangeHigh?: number;
+  /** Every revealed turn, drawn as persistent tokens on the scale. */
+  history?: TurnRecord[];
+  players?: PlayerView[];
 }
+
+const HISTORY_COLORS = [
+  '#1746C8',
+  '#F58220',
+  '#1FA971',
+  '#7C4DFF',
+  '#E5484D',
+  '#0E3FA6',
+  '#D97706',
+  '#DB2777',
+];
 
 const OUTCOME_RING: Record<GuessResult['outcome'], string> = {
   perfect: 'var(--color-success-500)',
@@ -62,6 +76,8 @@ export function MiseryScale({
   max = 100,
   rangeLow,
   rangeHigh,
+  history,
+  players,
 }: MiseryScaleProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -160,6 +176,26 @@ export function MiseryScale({
         };
       });
   }, [reveal]);
+
+  const historyTokens = useMemo(() => {
+    if (!history || !players) return [];
+    const lanes = new Map<number, number>();
+    return history
+      .slice(-18)
+      .map((entry) => {
+        const value = entry.result.value;
+        if (value === null) return null;
+        const lane = lanes.get(value) ?? 0;
+        lanes.set(value, lane + 1);
+        const playerIndex = players.findIndex((p) => p.id === entry.result.playerId);
+        return {
+          value,
+          lane: lane % 3,
+          color: HISTORY_COLORS[playerIndex % HISTORY_COLORS.length] ?? '#1746C8',
+        };
+      })
+      .filter((token): token is { value: number; lane: number; color: string } => token !== null);
+  }, [history, players]);
 
   return (
     <div
@@ -275,6 +311,23 @@ export function MiseryScale({
                 </span>
                 <span className="h-3 w-0.5 bg-[var(--color-navy)]" />
               </span>
+            </div>
+          )}
+
+          {/* Every previously guessed card stays on the scale as a token. */}
+          {!reveal && historyTokens.length > 0 && (
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              {historyTokens.map((token, index) => (
+                <span
+                  key={`${token.value}-${index}`}
+                  className="history-token"
+                  style={{
+                    insetInlineStart: `${percentOf(token.value, min, max)}%`,
+                    bottom: `calc(100% + ${5 + token.lane * 11}px)`,
+                    borderColor: token.color,
+                  }}
+                />
+              ))}
             </div>
           )}
 

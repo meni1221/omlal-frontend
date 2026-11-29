@@ -16,3 +16,5 @@ export { GameTable } from './GameTable';
 export type { GameTableProps } from './GameTable';
 export { CardBack } from './CardBack';
 export type { CardBackProps } from './CardBack';
+export { GuessHistory } from './GuessHistory';
+export type { GuessHistoryProps } from './GuessHistory';

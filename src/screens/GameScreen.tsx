@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { he } from '@/i18n/he';
+import { useNavigate } from 'react-router-dom';
+import { he } from '@/i18n';
 import type { GameStateView, Session } from '@/api/types';
 import { turnPlayerOf } from '@/api/types';
 import { useGameStore } from '@/store/gameStore';
@@ -11,7 +12,7 @@ import { Button, LockIcon, Sheet } from '@/components/ui';
 import {
   CardIcon,
   ClockIcon,
-  InfoIcon,
+  HelpIcon,
   MuteIcon,
   MusicIcon,
   PlayIcon,
@@ -25,6 +26,7 @@ import { LeaveSheet } from '@/components/layout/LeaveSheet';
 import { RulesSheet } from '@/components/layout/RulesSheet';
 import {
   GameTable,
+  GuessHistory,
   MiseryScale,
   ProgressDots,
   RevealOverlay,
@@ -40,6 +42,7 @@ export interface GameScreenProps {
 }
 
 export function GameScreen({ state, session }: GameScreenProps) {
+  const navigate = useNavigate();
   const busy = useGameStore((s) => s.busy);
   const connection = useGameStore((s) => s.connection);
   const config = useGameStore((s) => s.config);
@@ -140,7 +143,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
               aria-label={he.common.rules}
               className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
-              <InfoIcon size={20} />
+              <HelpIcon size={20} />
             </button>
             <button
               type="button"
@@ -188,50 +191,63 @@ export function GameScreen({ state, session }: GameScreenProps) {
             {isMyTurn ? he.game.readerIsMe : he.game.readerIs(turnPlayer?.name ?? '')}
           </p>
 
-          <GameTable
-            players={state.players}
-            meId={session.playerId}
-            round={round}
-            phase={state.phase}
-            targetCards={state.targetCards}
-            className="shrink-0"
-          />
+          <div className="game-table-column flex min-h-0 shrink-0 flex-col gap-2">
+            <GameTable
+              players={state.players}
+              meId={session.playerId}
+              round={round}
+              phase={state.phase}
+              targetCards={state.targetCards}
+              className="shrink-0"
+            />
 
-          <div className="flex shrink-0 items-center justify-center gap-2">
-            <span className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-text-secondary)]">
-              <CardIcon size={14} className="text-[var(--color-orange-600)]" />
-              {he.game.rangeTitle}
-              <TargetIcon size={13} className="text-[var(--color-blue-700)]" />
-            </span>
-            {[rangeLow, rangeHigh].map((value, index) => (
-              <span
-                key={index}
-                className="flex min-h-[34px] min-w-[54px] items-center justify-center rounded-[10px] border-2 border-[var(--color-orange-400)] bg-[var(--color-cream)] px-2 font-numeric text-[17px] font-black text-[var(--color-navy)] shadow-[var(--shadow-sm)]"
-              >
-                {value}
+            <div className="flex shrink-0 items-center justify-center gap-2">
+              <span className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-text-secondary)]">
+                <CardIcon size={14} className="text-[var(--color-orange-600)]" />
+                {he.game.rangeTitle}
+                <TargetIcon size={13} className="text-[var(--color-blue-700)]" />
               </span>
-            ))}
+              {[rangeLow, rangeHigh].map((value, index) => (
+                <span
+                  key={index}
+                  className="flex min-h-[34px] min-w-[54px] items-center justify-center rounded-[10px] border-2 border-[var(--color-orange-400)] bg-[var(--color-cream)] px-2 font-numeric text-[17px] font-black text-[var(--color-navy)] shadow-[var(--shadow-sm)]"
+                >
+                  {value}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <ScenarioCard
-            card={card}
-            loading={!card}
-            locked={locked || !isMyTurn}
-            compact
-          />
+          <div className="game-play-column flex min-h-0 flex-1 flex-col gap-2">
+            <ScenarioCard
+              card={card}
+              loading={!card}
+              locked={locked || !isMyTurn}
+              compact
+            />
 
-          <MiseryScale
-            value={isMyTurn ? guess : 50}
-            onChange={setGuess}
-            min={1}
-            max={100}
-            rangeLow={rangeLow}
-            rangeHigh={rangeHigh}
-            locked={locked || !isMyTurn}
-            disabled={!connected || submitting || !card}
-            compact
-            helper={he.game.rangeHint}
-          />
+            <MiseryScale
+              value={isMyTurn ? guess : 50}
+              onChange={setGuess}
+              min={1}
+              max={100}
+              rangeLow={rangeLow}
+              rangeHigh={rangeHigh}
+              history={state.history}
+              players={state.players}
+              locked={locked || !isMyTurn}
+              disabled={!connected || submitting || !card}
+              compact
+              helper={he.game.rangeHint}
+            />
+
+            <GuessHistory
+              history={state.history}
+              players={state.players}
+              meId={session.playerId}
+              className="guess-history shrink-0"
+            />
+          </div>
         </div>
       </main>
 
@@ -299,6 +315,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
         onLeave={async () => {
           await leave();
           setLeaveOpen(false);
+          navigate('/');
         }}
         isHost={isHost}
         busy={busy === 'leave'}
