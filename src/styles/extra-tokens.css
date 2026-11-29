@@ -2,8 +2,9 @@
    Names match DESIGN_SYSTEM.md; values are the frozen brand ramps. */
 :root {
   /* Semantic surfaces */
-  --color-surface: var(--color-white);
-  --color-surface-muted: #f6f8fc;
+  /* Brand surfaces: pale blue and logo cream instead of plain white. */
+  --color-surface: #e9f1ff;
+  --color-surface-muted: #dce9ff;
   --color-surface-sunken: #e9effa;
   --color-surface-inverse: var(--color-navy);
   --color-surface-accent-soft: #fff4e8;

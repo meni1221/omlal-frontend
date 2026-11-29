@@ -87,11 +87,11 @@ export function ScenarioCard({
       style={{ transformStyle: 'preserve-3d' }}
     >
       <div className="flex items-start justify-between gap-2">
-        <Badge tone="brand" size="md">
+        <Badge tone="accent" size="md">
           {card.category}
         </Badge>
         {revealed && (
-          <Badge tone="accent" size="sm">
+          <Badge tone="neutral" size="sm">
             {he.reveal.title}
           </Badge>
         )}

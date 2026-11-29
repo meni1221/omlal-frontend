@@ -211,9 +211,9 @@ body::before {
   background-image:
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.58) 0%,
-      rgba(243, 246, 252, 0.88) 58%,
-      rgba(243, 246, 252, 0.97) 100%
+      rgba(36, 99, 235, 0.5) 0%,
+      rgba(14, 63, 166, 0.74) 58%,
+      rgba(11, 42, 111, 0.84) 100%
     ),
     var(--game-bg-image);
   background-size: cover, cover;
@@ -374,11 +374,17 @@ body::before {
 /* Paper grain + a real stack edge make scenario cards feel physical. */
 .scenario-paper {
   background-image:
-    repeating-linear-gradient(0deg, rgba(20, 33, 61, 0.018) 0 1px, transparent 1px 5px),
-    linear-gradient(160deg, #ffffff 0%, #fbfaff 100%);
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 6px),
+    linear-gradient(150deg, #0e3fa6 0%, #1746c8 55%, #2463eb 100%);
+  border-color: var(--color-orange-400) !important;
+  color: var(--color-cream);
   box-shadow:
-    0 2px 0 rgba(20, 33, 61, 0.12),
-    0 14px 28px -14px rgba(20, 33, 61, 0.55);
+    0 2px 0 var(--color-orange-500),
+    0 14px 30px -14px rgba(20, 33, 61, 0.7);
+}
+
+.scenario-paper p {
+  color: var(--color-cream) !important;
 }
 
 .card-back-face {
