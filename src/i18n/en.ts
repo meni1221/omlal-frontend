@@ -85,6 +85,7 @@ export const en = {
       `${name}, ${cards} of ${target} cards`,
     cardsWon: (n: number) => `${n} cards collected`,
     guessedCards: 'Guessed cards',
+    myGuessedCards: 'Cards I already guessed',
   },
 
   home: {
@@ -158,6 +159,9 @@ export const en = {
     rangeValue: (low: number, high: number) => `${low} – ${high}`,
     rangeHint: 'Your guess and the true score must land in the same slot between your cards — exact numbers do not matter.',
     meterHint: 'The meter pops right after your guess',
+    pause: 'Pause game',
+    resume: 'Resume game',
+    pausedBanner: 'Game paused — waiting for the host',
     prompt: 'How miserable is it?',
     scaleLow: 'fine',
     scaleHigh: 'disaster',

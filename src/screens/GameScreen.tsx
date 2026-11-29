@@ -8,15 +8,12 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { sfx } from '@/lib/sfx';
 import { music } from '@/lib/music';
 import { SettingsSheet } from '@/components/layout/SettingsSheet';
-import { Button, LockIcon, Sheet } from '@/components/ui';
+import { AssetIcon, Button, LockIcon, Sheet } from '@/components/ui';
 import {
   CardIcon,
   ClockIcon,
-  HelpIcon,
-  MuteIcon,
-  MusicIcon,
+  PauseIcon,
   PlayIcon,
-  SettingsIcon,
   TargetIcon,
   TrophyIcon,
 } from '@/components/ui/Icons';
@@ -50,6 +47,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
   const submitGuess = useGameStore((s) => s.submitGuess);
   const nextRound = useGameStore((s) => s.nextRound);
   const requestReveal = useGameStore((s) => s.requestReveal);
+  const togglePause = useGameStore((s) => s.togglePause);
   const leave = useGameStore((s) => s.leave);
   const musicEnabled = useSettingsStore((s) => s.musicEnabled);
   const setMusicEnabled = useSettingsStore((s) => s.setMusicEnabled);
@@ -57,6 +55,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
   const [guess, setGuess] = useState(1);
   const [showResults, setShowResults] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [pausing, setPausing] = useState(false);
   const playedResult = useRef<number | null>(null);
   const playedDraw = useRef<number | null>(null);
   const [leaveOpen, setLeaveOpen] = useState(false);
@@ -113,7 +112,15 @@ export function GameScreen({ state, session }: GameScreenProps) {
     setSubmitting(false);
   };
 
-  const canSubmit = connected && isMyTurn && !locked && !submitting && !expired;
+  const handlePause = async () => {
+    if (!isHost || pausing) return;
+    setPausing(true);
+    await togglePause(!state.paused);
+    setPausing(false);
+  };
+
+  const canSubmit =
+    connected && isMyTurn && !locked && !submitting && !expired && !state.paused;
   const waitingCopy = isMyTurn
     ? locked
       ? he.game.locked
@@ -131,18 +138,29 @@ export function GameScreen({ state, session }: GameScreenProps) {
             <RoundTimer
               deadlineAt={round?.deadlineAt ?? null}
               serverTime={state.serverTime}
-              active={state.phase === 'guessing'}
+              active={state.phase === 'guessing' && !state.paused}
               totalMs={config.roundSeconds * 1000}
               size="md"
               onExpire={() => requestReveal()}
             />
+            {isHost && (
+              <button
+                type="button"
+                onClick={() => void handlePause()}
+                aria-label={state.paused ? he.game.resume : he.game.pause}
+                disabled={pausing}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)] disabled:opacity-50"
+              >
+                {state.paused ? <PlayIcon size={20} /> : <PauseIcon size={20} />}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setRulesOpen(true)}
               aria-label={he.common.rules}
               className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
-              <HelpIcon size={20} />
+              <AssetIcon name="Help" size={22} tone="orange" />
             </button>
             <button
               type="button"
@@ -154,7 +172,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
               aria-label={musicEnabled ? he.settings.musicOn : he.settings.musicOff}
               className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
-              {musicEnabled ? <MusicIcon size={18} /> : <MuteIcon size={18} />}
+              <AssetIcon name={musicEnabled ? 'Music' : 'Mute'} size={22} tone="orange" />
             </button>
             <button
               type="button"
@@ -162,12 +180,20 @@ export function GameScreen({ state, session }: GameScreenProps) {
               aria-label={he.common.settings}
               className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
-              <SettingsIcon size={19} />
+              <AssetIcon name="Gear" size={22} />
             </button>
           </>
         }
       />
       <ConnectionBanner />
+      {state.paused && (
+        <div
+          role="status"
+          className="mx-3 rounded-[12px] border-2 border-[var(--color-navy)] bg-[var(--color-orange-100)] px-3 py-1.5 text-center text-[12px] font-bold text-[var(--color-navy)]"
+        >
+          {he.game.pausedBanner}
+        </div>
+      )}
 
       <main className="flex min-h-0 flex-1 flex-col gap-2 px-3 pb-1">
         <div className="game-stage flex min-h-0 flex-1 flex-col gap-2 p-2">
@@ -302,7 +328,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
           reveal={reveal}
           meId={session.playerId}
           busy={busy === 'next'}
-          disabled={!connected}
+          disabled={!connected || state.paused}
           onNext={() => void nextRound()}
           onShowResults={() => setShowResults(true)}
           onOpenScoreboard={() => setScoreboardOpen(true)}

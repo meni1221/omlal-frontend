@@ -10,46 +10,44 @@ export interface GuessHistoryProps {
 }
 
 /**
- * Every guessed card stays on screen: a small logo-backed card with the number
- * that was placed on the scale and whose turn it was.
+ * The cards this player already guessed, with their original scenario texts.
+ * Kept compact so the play screen never needs to scroll.
  */
 export function GuessHistory({ history, players, meId, className }: GuessHistoryProps) {
-  const entries = history.slice(-6);
-  if (entries.length === 0) return null;
+  const me = players.find((player) => player.id === meId);
+  const cards = me?.guessedCards ?? [];
+  if (cards.length === 0) return null;
+
+  const guesses = history.filter((entry) => entry.result.playerId === meId);
+  const recent = cards.slice(-3);
 
   return (
     <div className={className} aria-label={he.table.guessedCards}>
       <div className="mb-1 flex items-center justify-between px-1">
         <span className="text-[10px] font-bold text-[var(--color-text-secondary)]">
-          {he.table.guessedCards}
+          {he.table.myGuessedCards}
         </span>
         <span dir="ltr" className="font-numeric text-[10px] font-bold text-[var(--color-blue-700)]">
-          {history.length}
+          {cards.length}
         </span>
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {entries.map((entry) => {
-          const player = players.find((p) => p.id === entry.result.playerId);
-          const mine = entry.result.playerId === meId;
+      <div className="flex flex-wrap items-stretch justify-center gap-1.5">
+        {recent.map((card, index) => {
+          const guess = guesses[guesses.length - recent.length + index]?.result.value;
           return (
             <div
-              key={entry.index}
-              className="relative h-[44px] w-[32px] shrink-0"
-              title={`${player?.name ?? ''} — ${he.reveal.guessValue(entry.result.value)}`}
+              key={`${card.id}-${index}`}
+              className="relative flex min-h-[52px] max-w-[112px] flex-1 flex-col justify-between overflow-hidden rounded-[8px] border-2 border-[var(--color-navy)] bg-[var(--color-blue-700)] p-1.5 text-[var(--color-cream)] shadow-[0_2px_0_var(--color-navy)]"
             >
-              <CardBack className="!rounded-[6px] !border" />
-              <span
-                dir="ltr"
-                className="absolute inset-x-0 bottom-0 rounded-b-[5px] bg-white/95 py-0.5 text-center font-numeric text-[11px] font-black text-[var(--color-navy)]"
-              >
-                {entry.result.value ?? '—'}
+              <span className="line-clamp-2 text-[9px] font-semibold leading-[12px]">
+                {card.text}
               </span>
-              {mine && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-1 -end-1 h-2.5 w-2.5 rounded-full border border-white bg-[var(--color-orange-500)]"
-                />
-              )}
+              <span className="flex items-center justify-between gap-1">
+                <CardBack className="!relative !h-3 !w-2 !rounded-[2px] !border" />
+                <span dir="ltr" className="font-numeric text-[11px] font-black tabular-nums">
+                  {guess ?? '—'}
+                </span>
+              </span>
             </div>
           );
         })}

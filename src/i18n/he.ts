@@ -151,6 +151,7 @@ export const he = {
       `${name}, ${cards} מתוך ${target} קלפים`,
     cardsWon: (n: number) => `${n} קלפים שנצברו`,
     guessedCards: 'קלפים שניחשו כבר',
+    myGuessedCards: 'הקלפים שכבר ניחשתי',
   },
 
   game: {
@@ -162,6 +163,9 @@ export const he = {
     rangeValue: (low: number, high: number) => `${low} – ${high}`,
     rangeHint: 'הציון האמיתי והניחוש צריכים ליפול לאותו מקום בין הקלפים שלכם — המספר המדויק לא משנה.',
     meterHint: 'המד יקפוץ מיד אחרי הניחוש',
+    pause: 'עצירת משחק',
+    resume: 'המשך משחק',
+    pausedBanner: 'המשחק מושהה — ממתינים למארח',
     prompt: 'כמה אומלל המצב?',
     scaleLow: 'סבבה',
     scaleHigh: 'אסון',
