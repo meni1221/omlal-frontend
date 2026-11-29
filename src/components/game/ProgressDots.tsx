@@ -16,10 +16,10 @@ export function ProgressDots({ submitted, total, className }: ProgressDotsProps)
           <span
             key={index}
             className={clsx(
-              'h-2 w-2 rounded-full border transition-colors',
+              'progress-segment h-3 w-3 rounded-[4px] border-2 border-[var(--color-navy)] transition-colors',
               index < submitted
-                ? 'border-[var(--color-blue-500)] bg-[var(--color-blue-500)]'
-                : 'border-[var(--color-border-input)] bg-[var(--color-surface-sunken)]',
+                ? 'bg-[var(--color-orange-400)]'
+                : 'bg-[var(--color-surface-sunken)]',
             )}
           />
         ))}
