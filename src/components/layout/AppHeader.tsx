@@ -40,11 +40,18 @@ export function AppHeader({
         )}
         <div
           className={clsx(
-            'min-w-0 flex-1 font-display text-[17px] font-bold text-[var(--color-navy)]',
-            center && 'text-center',
+            'flex min-w-0 flex-1 items-center gap-1.5 font-display text-[17px] font-bold text-[var(--color-navy)]',
+            center && 'justify-center text-center',
           )}
         >
-          {title}
+          <img
+            src="/logo.webp"
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="h-6 w-auto shrink-0 object-contain"
+          />
+          <span className="truncate">{title}</span>
         </div>
         <div className="flex shrink-0 items-center gap-1">{right}</div>
       </div>

@@ -24,7 +24,16 @@ import {
   Sheet,
 } from '@/components/ui';
 import { ConnectionBanner, useOnlineStatus } from '@/components/layout/ConnectionBanner';
-import { LinkIcon, PlayIcon, RobotIcon, SettingsIcon, UsersIcon } from '@/components/ui/Icons';
+import {
+  CardIcon,
+  LinkIcon,
+  PlayIcon,
+  RobotIcon,
+  SettingsIcon,
+  TargetIcon,
+  TrophyIcon,
+  UsersIcon,
+} from '@/components/ui/Icons';
 import { RulesSheet } from '@/components/layout/RulesSheet';
 
 export function HomeScreen() {
@@ -167,6 +176,29 @@ export function HomeScreen() {
           <p className="mt-1 text-[12px] font-medium text-[var(--color-text-secondary)]">
             {he.home.logoHint}
           </p>
+        </section>
+
+        <section
+          aria-label={he.rules.title}
+          className="grid grid-cols-3 gap-2"
+        >
+          {[
+            { icon: <CardIcon size={18} />, label: he.rules.roundTitle },
+            { icon: <TargetIcon size={18} />, label: he.rules.scoreTitle },
+            { icon: <TrophyIcon size={18} />, label: he.rules.goalTitle },
+          ].map((step, index) => (
+            <div
+              key={index}
+              className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-white bg-white/80 px-2 text-center shadow-[var(--shadow-sm)] backdrop-blur-sm"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-blue-100)] text-[var(--color-blue-700)]">
+                {step.icon}
+              </span>
+              <span className="text-[11px] font-bold leading-tight text-[var(--color-navy)]">
+                {step.label}
+              </span>
+            </div>
+          ))}
         </section>
 
         {session && (
