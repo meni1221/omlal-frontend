@@ -31,9 +31,8 @@ export interface MiseryScaleProps {
   testId?: string;
   min?: number;
   max?: number;
-  /** Position markers for the player's two starting cards (not hard bounds). */
-  rangeLow?: number;
-  rangeHigh?: number;
+  /** The player's collected cards, shown as position markers on the scale. */
+  markerValues?: number[];
   /** Every revealed turn, drawn as persistent tokens on the scale. */
   history?: TurnRecord[];
   players?: PlayerView[];
@@ -74,8 +73,7 @@ export function MiseryScale({
   testId,
   min = 1,
   max = 100,
-  rangeLow,
-  rangeHigh,
+  markerValues,
   history,
   players,
 }: MiseryScaleProps) {
@@ -200,7 +198,7 @@ export function MiseryScale({
   return (
     <div
       className={clsx(
-        'rounded-[20px] border border-[var(--color-border-subtle)] bg-white p-4 shadow-[var(--shadow-sm)]',
+        'rounded-[20px] border border-[var(--color-blue-200)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-sm)]',
         disabled && 'opacity-45',
         className,
       )}
@@ -331,17 +329,19 @@ export function MiseryScale({
             </div>
           )}
 
-          {/* The two starting cards are markers on the scale, not walls. */}
-          {!reveal && rangeLow !== undefined && rangeHigh !== undefined && (
+          {/* Collected cards are position markers, not walls. */}
+          {!reveal && (markerValues?.length ?? 0) > 0 && (
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-              <span
-                className="scale-range-marker"
-                style={{ insetInlineStart: `${percentOf(rangeLow, min, max)}%` }}
-              />
-              <span
-                className="scale-range-marker scale-range-marker--high"
-                style={{ insetInlineStart: `${percentOf(rangeHigh, min, max)}%` }}
-              />
+              {markerValues!.map((value, index) => (
+                <span
+                  key={`${value}-${index}`}
+                  className={clsx(
+                    'scale-range-marker',
+                    index % 2 === 1 && 'scale-range-marker--high',
+                  )}
+                  style={{ insetInlineStart: `${percentOf(value, min, max)}%` }}
+                />
+              ))}
             </div>
           )}
 

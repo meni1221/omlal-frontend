@@ -73,15 +73,14 @@ export function GameScreen({ state, session }: GameScreenProps) {
   const isHost = state.hostId === session.playerId;
   const connected = connection === 'connected';
   const card = round?.card ?? round?.revealedCard ?? null;
-  const rangeLow = turnPlayer?.rangeLow ?? 1;
-  const rangeHigh = turnPlayer?.rangeHigh ?? 100;
+  const cardValues = turnPlayer?.cardValues ?? [];
   const expired = Boolean(
     round?.deadlineAt && Date.parse(round.deadlineAt) <= Date.now() && !locked,
   );
 
   useEffect(() => {
     setGuess(round?.myGuess ?? 50);
-  }, [roundIndex, round?.myGuess, turnPlayer?.rangeLow]);
+  }, [roundIndex, round?.myGuess, turnPlayer?.cardValues]);
 
   // Sound cues: a card is pulled on each new turn; success/failure on reveal.
   useEffect(() => {
@@ -180,14 +179,14 @@ export function GameScreen({ state, session }: GameScreenProps) {
             <button
               type="button"
               onClick={() => setScoreboardOpen(true)}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-[var(--color-blue-700)]"
+              className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/20 px-3 text-[13px] font-bold text-white"
             >
               <TrophyIcon size={15} />
               {he.game.scoreboardShort}
             </button>
           </div>
 
-          <p className="flex shrink-0 items-center justify-center gap-1.5 text-[12px] font-bold text-[var(--color-navy)]">
+          <p className="flex shrink-0 items-center justify-center gap-1.5 text-[12px] font-bold text-white">
             {isMyTurn ? he.game.readerIsMe : he.game.readerIs(turnPlayer?.name ?? '')}
           </p>
 
@@ -207,10 +206,11 @@ export function GameScreen({ state, session }: GameScreenProps) {
                 {he.game.rangeTitle}
                 <TargetIcon size={13} className="text-[var(--color-blue-700)]" />
               </span>
-              {[rangeLow, rangeHigh].map((value, index) => (
+              {cardValues.slice(-8).map((value, index) => (
                 <span
-                  key={index}
-                  className="flex min-h-[34px] min-w-[54px] items-center justify-center rounded-[10px] border-2 border-[var(--color-orange-400)] bg-[var(--color-cream)] px-2 font-numeric text-[17px] font-black text-[var(--color-navy)] shadow-[var(--shadow-sm)]"
+                  key={`${value}-${index}`}
+                  dir="ltr"
+                  className="flex min-h-[30px] min-w-[38px] items-center justify-center rounded-[10px] border-2 border-[var(--color-orange-400)] bg-[var(--color-cream)] px-1.5 font-numeric text-[15px] font-black text-[var(--color-navy)] shadow-[var(--shadow-sm)]"
                 >
                   {value}
                 </span>
@@ -231,8 +231,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
               onChange={setGuess}
               min={1}
               max={100}
-              rangeLow={rangeLow}
-              rangeHigh={rangeHigh}
+              markerValues={cardValues}
               history={state.history}
               players={state.players}
               locked={locked || !isMyTurn}
@@ -266,7 +265,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
             {expired ? he.game.timeUp : he.game.submit}
           </Button>
         ) : (
-          <div className="flex min-h-[52px] items-center justify-center gap-2 rounded-[20px] bg-white px-4 shadow-[var(--shadow-sm)]">
+          <div className="flex min-h-[52px] items-center justify-center gap-2 rounded-[20px] bg-[var(--color-surface)] px-4 shadow-[var(--shadow-sm)]">
             {locked && (
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-success-soft)] text-[var(--color-success-700)]">
                 <LockIcon size={18} />

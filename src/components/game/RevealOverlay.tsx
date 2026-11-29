@@ -273,7 +273,7 @@ export function RevealOverlay({
                       <p className="text-[12px] text-[var(--color-text-secondary)]">
                         {he.reveal.guessValue(result.value)}
                          <span className="mt-0.5 block text-[11px] font-semibold text-[var(--color-blue-700)]">
-                           {he.reveal.rangeLine(player?.rangeLow ?? 0, player?.rangeHigh ?? 0)}
+                           {he.reveal.cardsOnTable((player?.cardValues ?? []).join(' – '))}
                          </span>
                       </p>
                     </div>
