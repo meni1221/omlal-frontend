@@ -13,6 +13,10 @@ import {
   FaChevronRight,
   FaCircleInfo,
   FaClock,
+  FaGear,
+  FaMusic,
+  FaVolumeHigh,
+  FaVolumeXmark,
   FaCopy,
   FaCrown,
   FaDice,
@@ -85,3 +89,7 @@ export const FireIcon = make(FaFire);
 export const MedalIcon = make(FaMedal);
 export const BoltIcon = make(FaBolt);
 export const TrashIcon = make(FaTrash);
+export const SettingsIcon = make(FaGear);
+export const MusicIcon = make(FaMusic);
+export const VolumeIcon = make(FaVolumeHigh);
+export const MuteIcon = make(FaVolumeXmark);

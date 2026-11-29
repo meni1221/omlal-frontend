@@ -3,8 +3,20 @@ import { he } from '@/i18n/he';
 import type { GameStateView, Session } from '@/api/types';
 import { turnPlayerOf } from '@/api/types';
 import { useGameStore } from '@/store/gameStore';
+import { useSettingsStore } from '@/store/settingsStore';
+import { SettingsSheet } from '@/components/layout/SettingsSheet';
 import { Button, LockIcon, Sheet } from '@/components/ui';
-import { CardIcon, ClockIcon, InfoIcon, PlayIcon, TargetIcon, TrophyIcon } from '@/components/ui/Icons';
+import {
+  CardIcon,
+  ClockIcon,
+  InfoIcon,
+  MuteIcon,
+  MusicIcon,
+  PlayIcon,
+  SettingsIcon,
+  TargetIcon,
+  TrophyIcon,
+} from '@/components/ui/Icons';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
 import { LeaveSheet } from '@/components/layout/LeaveSheet';
@@ -34,8 +46,12 @@ export function GameScreen({ state, session }: GameScreenProps) {
   const nextRound = useGameStore((s) => s.nextRound);
   const requestReveal = useGameStore((s) => s.requestReveal);
   const leave = useGameStore((s) => s.leave);
+  const musicEnabled = useSettingsStore((s) => s.musicEnabled);
+  const setMusicEnabled = useSettingsStore((s) => s.setMusicEnabled);
 
   const [guess, setGuess] = useState(1);
+  const [showResults, setShowResults] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [scoreboardOpen, setScoreboardOpen] = useState(false);
@@ -60,7 +76,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
     setGuess(round?.myGuess ?? turnPlayer?.rangeLow ?? 1);
   }, [roundIndex, round?.myGuess, turnPlayer?.rangeLow]);
 
-  if (state.phase === 'game_over') {
+  if (state.phase === 'game_over' && showResults) {
     return <ResultsScreen state={state} session={session} />;
   }
 
@@ -102,6 +118,22 @@ export function GameScreen({ state, session }: GameScreenProps) {
               className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
             >
               <InfoIcon size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMusicEnabled(!musicEnabled)}
+              aria-label={musicEnabled ? he.settings.musicOn : he.settings.musicOff}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
+            >
+              {musicEnabled ? <MusicIcon size={18} /> : <MuteIcon size={18} />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-label={he.common.settings}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
+            >
+              <SettingsIcon size={19} />
             </button>
           </>
         }
@@ -219,7 +251,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
         />
       </Sheet>
 
-      {state.phase === 'reveal' && (
+      {(state.phase === 'reveal' || (state.phase === 'game_over' && !showResults)) && (
         <RevealOverlay
           state={state}
           reveal={reveal}
@@ -227,7 +259,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
           busy={busy === 'next'}
           disabled={!connected}
           onNext={() => void nextRound()}
-          onShowResults={() => undefined}
+          onShowResults={() => setShowResults(true)}
           onOpenScoreboard={() => setScoreboardOpen(true)}
         />
       )}
@@ -243,6 +275,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
         busy={busy === 'leave'}
       />
       <RulesSheet open={rulesOpen} onClose={() => setRulesOpen(false)} config={config} />
+      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }

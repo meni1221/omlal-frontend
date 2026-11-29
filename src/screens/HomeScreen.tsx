@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import clsx from 'clsx';
 import { he } from '@/i18n/he';
 import { useGameStore } from '@/store/gameStore';
+import { useSettingsStore } from '@/store/settingsStore';
+import { SettingsSheet } from '@/components/layout/SettingsSheet';
 import { AVATARS, avatarLabel, randomAvatar } from '@/lib/avatars';
 import {
   isCompleteCode,
@@ -22,7 +24,7 @@ import {
   Sheet,
 } from '@/components/ui';
 import { ConnectionBanner, useOnlineStatus } from '@/components/layout/ConnectionBanner';
-import { LinkIcon, PlayIcon, RobotIcon, UsersIcon } from '@/components/ui/Icons';
+import { LinkIcon, PlayIcon, RobotIcon, SettingsIcon, UsersIcon } from '@/components/ui/Icons';
 import { RulesSheet } from '@/components/layout/RulesSheet';
 
 export function HomeScreen() {
@@ -44,7 +46,8 @@ export function HomeScreen() {
   const [code, setCode] = useState(() => normalizeCode(params.code ?? ''));
   const [nameError, setNameError] = useState<string | null>(null);
   const [codeError, setCodeError] = useState<string | null>(null);
-  const [bots, setBots] = useState(0);
+  const botsCount = useSettingsStore((s) => s.botsCount);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [avatarsOpen, setAvatarsOpen] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -66,7 +69,22 @@ export function HomeScreen() {
       return;
     }
     setNameError(null);
-    const ok = await createRoom(normalizeName(name), avatar, bots);
+    const ok = await createRoom(normalizeName(name), avatar, 0);
+    if (ok) {
+      const roomCode = useGameStore.getState().session?.roomCode;
+      if (roomCode) navigate(`/room/${roomCode}`);
+    }
+  };
+
+  const handlePlayBot = async () => {
+    const validation = validateName(name);
+    if (validation) {
+      setNameError(validation);
+      nameRef.current?.focus();
+      return;
+    }
+    setNameError(null);
+    const ok = await createRoom(normalizeName(name), avatar, botsCount || 1);
     if (ok) {
       const roomCode = useGameStore.getState().session?.roomCode;
       if (roomCode) navigate(`/room/${roomCode}`);
@@ -118,13 +136,23 @@ export function HomeScreen() {
         <a href="/" aria-label={he.a11y.homeLink} onClick={(e) => e.preventDefault()}>
           <Logo size={54} />
         </a>
-        <button
-          type="button"
-          onClick={() => setRulesOpen(true)}
-          className="min-h-[44px] rounded-full px-3 text-[14px] font-bold text-[var(--color-blue-700)]"
-        >
-          {he.common.rules}
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            aria-label={he.common.settings}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--color-blue-700)] shadow-[var(--shadow-sm)]"
+          >
+            <SettingsIcon size={19} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setRulesOpen(true)}
+            className="min-h-[44px] rounded-full px-3 text-[14px] font-bold text-[var(--color-blue-700)]"
+          >
+            {he.common.rules}
+          </button>
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col gap-4 px-4 pb-10 pt-2">
@@ -244,48 +272,20 @@ export function HomeScreen() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-[16px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)] p-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-[14px] font-bold text-[var(--color-navy)]">
-                  <RobotIcon size={16} className="text-[var(--color-blue-700)]" />
-                  {he.bots.homeTitle}
-                </p>
-                <p className="mt-0.5 text-[12px] leading-snug text-[var(--color-text-secondary)]">
-                  {he.bots.hint}
-                </p>
-              </div>
-              <Badge tone={bots > 0 ? 'accent' : 'neutral'} size="sm">
-                {bots > 0 ? he.bots.count(bots) : he.bots.none}
-              </Badge>
-            </div>
-            <div className="mt-3 flex items-center justify-center gap-5">
-              <button
-                type="button"
-                aria-label={he.common.less}
-                disabled={bots === 0 || creating}
-                onClick={() => setBots((value) => Math.max(0, value - 1))}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[24px] font-bold leading-none text-[var(--color-blue-700)] transition active:scale-95 disabled:opacity-40"
-              >
-                −
-              </button>
-              <span
-                dir="ltr"
-                className="min-w-[2ch] text-center font-numeric text-[30px] font-black text-[var(--color-blue-700)]"
-              >
-                {bots}
+          <button
+            type="button"
+            disabled={!online || creating || joining || !nameValid}
+            onClick={() => void handlePlayBot()}
+            className="mt-4 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-[18px] border-2 border-[var(--color-orange-300)] bg-[var(--color-orange-100)] px-4 text-[15px] font-extrabold text-[#8a4208] transition active:scale-[0.98] disabled:opacity-50"
+          >
+            <RobotIcon size={22} />
+            <span className="flex flex-col items-start leading-tight">
+              <span>{he.home.playBot}</span>
+              <span className="text-[11px] font-medium opacity-80">
+                {he.bots.count(botsCount)} · {he.home.playBotHint}
               </span>
-              <button
-                type="button"
-                aria-label={he.common.more}
-                disabled={bots >= 7 || creating}
-                onClick={() => setBots((value) => Math.min(7, value + 1))}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[24px] font-bold leading-none text-[var(--color-blue-700)] transition active:scale-95 disabled:opacity-40"
-              >
-                +
-              </button>
-            </div>
-          </div>
+            </span>
+          </button>
 
           <Button
             className="mt-5"
@@ -372,6 +372,7 @@ export function HomeScreen() {
       </main>
 
       <RulesSheet open={rulesOpen} onClose={() => setRulesOpen(false)} config={config} />
+      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       <Sheet
         open={avatarsOpen}

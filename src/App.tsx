@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useGameStore } from '@/store/gameStore';
+import { useSettingsStore } from '@/store/settingsStore';
+import { music } from '@/lib/music';
 import { Toaster } from '@/components/ui';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { RoomScreen } from '@/screens/RoomScreen';
@@ -8,11 +10,28 @@ import { RoomScreen } from '@/screens/RoomScreen';
 export default function App() {
   const loadConfig = useGameStore((s) => s.loadConfig);
   const wire = useGameStore((s) => s.wire);
+  const musicEnabled = useSettingsStore((s) => s.musicEnabled);
+  const volume = useSettingsStore((s) => s.volume);
 
   useEffect(() => {
     wire();
     void loadConfig();
   }, [loadConfig, wire]);
+
+  useEffect(() => {
+    music.setEnabled(musicEnabled, volume);
+  }, [musicEnabled, volume]);
+
+  useEffect(() => {
+    if (!musicEnabled) return;
+    const unlock = () => void music.unlock();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [musicEnabled]);
 
   return (
     <BrowserRouter>

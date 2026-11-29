@@ -20,6 +20,7 @@ export const he = {
     share: 'שיתוף',
     leave: 'יציאה',
     rules: 'איך משחקים?',
+    settings: 'הגדרות',
     home: 'חזרה לבית',
     players: 'שחקנים',
     cards: 'קלפים',
@@ -36,6 +37,18 @@ export const he = {
     more: 'עוד',
     less: 'פחות',
     and: 'ו',
+  },
+
+  settings: {
+    title: 'הגדרות המשחק',
+    music: 'מוזיקת רקע',
+    musicHint: 'מנגינה קצרה ומקורית שמתחילה בלחיצה הראשונה במסך',
+    musicOn: 'מוזיקה פועלת',
+    musicOff: 'מוזיקה כבויה',
+    volume: 'עוצמת מוזיקה',
+    bots: 'משחק מול בוטים',
+    botsHint: 'כמה בוטים יצטרפו בלחצן "שחקו מול בוט" בדף הבית',
+    done: 'סגירה',
   },
 
   bots: {
@@ -69,6 +82,8 @@ export const he = {
     avatarMore: 'עוד דמויות',
     create: 'פתחו חדר',
     creating: 'פותחים חדר…',
+    playBot: 'שחקו מול בוט',
+    playBotHint: 'חדר פרטי עם בוט — בלי להמתין לחברים',
     joinTitle: 'יש לכם קוד?',
     joinLabel: 'קוד חדר',
     joinHelper: '5 תווים, אותיות וספרות',
