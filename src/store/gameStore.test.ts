@@ -25,8 +25,7 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
         isBot: false,
         connected: true,
         hasGuessed: false,
-        rangeLow: 20,
-        rangeHigh: 50,
+        cardValues: [20, 50],
       },
       {
         id: 'p_2',
@@ -38,8 +37,7 @@ function makeState(version: number, phase: GameStateView['phase'] = 'guessing'):
         isBot: false,
         connected: true,
         hasGuessed: false,
-        rangeLow: 20,
-        rangeHigh: 50,
+        cardValues: [20, 50],
       },
     ],
     round: {

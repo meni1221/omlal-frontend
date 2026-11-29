@@ -291,15 +291,13 @@ export interface components {
             connected: boolean;
             hasGuessed: boolean;
             /**
-             * @description Lower card of the player's personal guessing range.
-             * @example 34
+             * @description Sorted ratings of the player's collected cards (gaps decide scoring).
+             * @example [
+             *       6,
+             *       11
+             *     ]
              */
-            rangeLow: number;
-            /**
-             * @description Upper card of the player's personal guessing range.
-             * @example 58
-             */
-            rangeHigh: number;
+            cardValues: number[];
         };
         /** @enum {string} */
         GuessOutcome: "perfect" | "close" | "miss" | "timeout";
@@ -313,8 +311,8 @@ export interface components {
             /** @enum {integer} */
             awarded: 0 | 1 | 2;
             outcome: components["schemas"]["GuessOutcome"];
-            /** @description True when the true score fell inside the player's two starting cards. */
-            inRange: boolean;
+            /** @description True when guess and true score fell in the same slot relative to the player's cards. */
+            correctPlacement: boolean;
         };
         TurnRecord: {
             index: number;
