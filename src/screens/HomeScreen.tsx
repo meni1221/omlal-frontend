@@ -14,6 +14,7 @@ import {
   validateName,
 } from '@/lib/validation';
 import {
+  AssetIcon,
   Avatar,
   Badge,
   Button,
@@ -26,12 +27,9 @@ import {
 import { ConnectionBanner, useOnlineStatus } from '@/components/layout/ConnectionBanner';
 import {
   CardIcon,
-  GamepadIcon,
-  HelpIcon,
   LinkIcon,
   PlayIcon,
   RobotIcon,
-  SettingsIcon,
   TargetIcon,
   TrophyIcon,
   UsersIcon,
@@ -148,7 +146,7 @@ export function HomeScreen() {
           aria-hidden="true"
           className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-blue-100)] text-[var(--color-blue-700)]"
         >
-          <GamepadIcon size={22} />
+          <AssetIcon name="Game" size={24} tone="orange" />
         </span>
         <div className="flex items-center gap-1">
           <button
@@ -157,7 +155,7 @@ export function HomeScreen() {
             aria-label={he.common.settings}
             className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--color-blue-700)] shadow-[var(--shadow-sm)]"
           >
-            <SettingsIcon size={19} />
+            <AssetIcon name="Gear" size={22} />
           </button>
           <button
             type="button"
@@ -165,7 +163,7 @@ export function HomeScreen() {
             aria-label={he.common.rules}
             className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
           >
-            <HelpIcon size={20} />
+            <AssetIcon name="Help" size={22} tone="orange" />
           </button>
         </div>
       </header>
@@ -418,7 +416,7 @@ export function HomeScreen() {
           aria-label={he.common.rules}
           className="home-compact-hide mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--color-blue-700)] shadow-[var(--shadow-sm)]"
         >
-          <HelpIcon size={20} />
+          <AssetIcon name="Help" size={22} tone="orange" />
         </button>
       </main>
 

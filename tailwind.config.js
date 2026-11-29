@@ -14,7 +14,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'],
+        display: ['Secular One', 'Heebo', 'system-ui', 'sans-serif'],
         body: ['Rubik', 'Heebo', 'system-ui', 'sans-serif'],
         numeric: ['Rubik', 'Heebo', 'system-ui', 'sans-serif'],
       },

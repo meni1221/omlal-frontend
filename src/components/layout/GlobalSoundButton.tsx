@@ -1,7 +1,7 @@
 import { he } from '@/i18n';
 import { music } from '@/lib/music';
 import { useSettingsStore } from '@/store/settingsStore';
-import { MusicIcon, MuteIcon } from '@/components/ui/Icons';
+import { AssetIcon } from '@/components/ui';
 
 /** Always-available music toggle, above the action dock on every screen. */
 export function GlobalSoundButton() {
@@ -24,7 +24,7 @@ export function GlobalSoundButton() {
         bottom: 'calc(88px + env(safe-area-inset-bottom, 0px))',
       }}
     >
-      {enabled ? <MusicIcon size={17} /> : <MuteIcon size={17} />}
+      <AssetIcon name={enabled ? 'Music' : 'Mute'} size={22} tone={enabled ? 'blue' : 'orange'} />
     </button>
   );
 }

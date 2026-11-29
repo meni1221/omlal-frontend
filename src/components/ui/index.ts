@@ -10,6 +10,8 @@ export { Avatar } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
 export { Logo } from './Logo';
 export type { LogoProps } from './Logo';
+export { AssetIcon } from './AssetIcon';
+export type { AssetIconProps } from './AssetIcon';
 export { Loader, Skeleton } from './Loader';
 export { Sheet } from './Sheet';
 export type { SheetProps, SheetVariant } from './Sheet';

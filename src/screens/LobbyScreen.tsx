@@ -6,6 +6,7 @@ import { useGameStore } from '@/store/gameStore';
 import { copyText, shareUrl } from '@/lib/clipboard';
 import { toast } from '@/store/toastStore';
 import {
+  AssetIcon,
   Badge,
   Button,
   Card,
@@ -13,10 +14,9 @@ import {
   EmptySlot,
   LinkIcon,
   PlayerChip,
-  ShareIcon,
   UsersIcon,
 } from '@/components/ui';
-import { HelpIcon, PlayIcon, PlusIcon, RobotIcon, TrashIcon } from '@/components/ui/Icons';
+import { PlayIcon, PlusIcon, RobotIcon, TrashIcon } from '@/components/ui/Icons';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
 import { LeaveSheet } from '@/components/layout/LeaveSheet';
@@ -119,47 +119,54 @@ export function LobbyScreen({ state, session }: LobbyScreenProps) {
             aria-label={he.common.rules}
             className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-blue-700)]"
           >
-            <HelpIcon size={20} />
+            <AssetIcon name="Help" size={22} tone="orange" />
           </button>
         }
       />
       <ConnectionBanner />
 
       <main className="flex flex-1 flex-col gap-4 px-4 pb-[150px] pt-2">
-        <Card
-          padding="spacious"
-          className="border-0 text-white shadow-[var(--shadow-card)]"
-          style={{ background: 'var(--gradient-brand)' }}
-        >
-          <p className="text-center text-[13px] font-semibold text-white/80">{he.lobby.roomCode}</p>
-          <p
+        <div className="room-ticket">
+          <div className="mb-2 flex items-center justify-center gap-2">
+            <span className="text-[13px] font-extrabold text-[var(--color-navy)]">
+              {he.lobby.roomCode}
+            </span>
+            <Badge tone="brand" size="sm">5</Badge>
+          </div>
+
+          <div
             dir="ltr"
             aria-label={`קוד חדר: ${Array.from(state.roomCode).join(' ')}`}
-            className="mt-1 text-center font-numeric text-[42px] font-black tracking-[0.18em] text-white"
+            className="flex items-center justify-center gap-1.5"
           >
-            {state.roomCode}
-          </p>
-          <div className="mt-4 flex gap-2">
+            {Array.from(state.roomCode).map((letter, index) => (
+              <span key={index} className="room-code-cell font-numeric">
+                {letter}
+              </span>
+            ))}
+          </div>
+
+          <div className="room-ticket-divider" aria-hidden="true" />
+
+          <div className="flex gap-2">
             <Button
-              variant="ghost"
+              variant="accent"
               size="sm"
               onClick={handleCopy}
-              leadingIcon={<CopyIcon size={18} />}
-              className="border border-white/25 bg-white/15 text-white hover:bg-white/25"
+              leadingIcon={<AssetIcon name="Document" size={20} tone="orange" />}
             >
               {he.lobby.copyCode}
             </Button>
             <Button
-              variant="ghost"
+              variant="secondary"
               size="sm"
               onClick={handleShare}
-              leadingIcon={<ShareIcon size={18} />}
-              className="border border-white/25 bg-white/15 text-white hover:bg-white/25"
+              leadingIcon={<AssetIcon name="Share" size={20} />}
             >
               {he.lobby.share}
             </Button>
           </div>
-        </Card>
+        </div>
 
         <section>
           <div className="mb-2 flex items-center justify-between">

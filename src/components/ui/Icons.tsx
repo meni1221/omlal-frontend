@@ -191,6 +191,12 @@ export const EyeOffIcon = make(
   </>,
 );
 export const PlayIcon = make(<path d="M6.5 3.5v17l14-8.5z" fill="#FFAD4D" />);
+export const PauseIcon = make(
+  <>
+    <rect x="5" y="4" width="5" height="16" rx="2" fill="#FFAD4D" />
+    <rect x="14" y="4" width="5" height="16" rx="2" fill="#FFAD4D" />
+  </>,
+);
 export const TargetIcon = make(
   <>
     <circle cx="12" cy="12" r="9" />
