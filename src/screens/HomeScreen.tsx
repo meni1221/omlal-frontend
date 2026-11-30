@@ -144,14 +144,9 @@ export function HomeScreen() {
     <div className="app-shell flex min-h-[100dvh] flex-col">
       <ConnectionBanner />
 
-      <header className="flex items-center justify-between px-4 pt-3">
-        <span
-          aria-hidden="true"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-blue-100)] text-[var(--color-blue-700)]"
-        >
-          <AssetIcon name="Game" size={24} tone="orange" />
-        </span>
-        <div className="flex items-center gap-1">
+      <header className="relative flex items-center justify-center px-4 pt-3">
+        <Logo size={56} className="home-logo-header" />
+        <div className="absolute inset-y-0 end-4 flex items-center gap-1">
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
