@@ -673,6 +673,7 @@ body::after {
 
   .game-screen > main {
     padding-inline: 20px;
+    padding-bottom: 66px;
   }
 
   .game-screen .game-stage {
@@ -710,7 +711,8 @@ body::after {
   }
 
   .game-screen .game-table {
-    height: min(70dvh, 460px);
+    height: min(100%, 72dvh);
+    max-height: 100%;
   }
 
   .game-screen .playing-card {
