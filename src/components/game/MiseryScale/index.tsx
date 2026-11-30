@@ -227,7 +227,7 @@ export function MiseryScale({
           aria-hidden="true"
         >
           <span
-            className="flex min-w-[56px] items-center justify-center rounded-[16px] border bg-white px-2 py-1 font-numeric text-[20px] font-extrabold tabular-nums shadow-[var(--shadow-md)]"
+            className="misery-bubble flex min-w-[58px] items-center justify-center px-2 py-1 font-numeric text-[22px] font-black tabular-nums"
             style={{ color: band.color, borderColor: band.color }}
           >
             {displayValue}
@@ -255,16 +255,11 @@ export function MiseryScale({
           onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
           className={clsx(
-            'relative h-[14px] touch-none rounded-full',
+            'misery-track relative touch-none',
             interactive ? 'cursor-pointer' : 'cursor-default',
             'focus-visible:outline-none focus-visible:shadow-[var(--shadow-focus)]',
             locked && 'saturate-[.55]',
           )}
-          style={{
-            background: 'var(--gradient-misery)',
-            boxShadow: 'var(--shadow-inset-scale)',
-            border: '1px solid rgba(20,33,61,0.08)',
-          }}
         >
           {/* Guess markers (reveal only) */}
           {reveal && (
@@ -302,7 +297,7 @@ export function MiseryScale({
                 }}
               >
                 <span
-                  className="flex h-8 min-w-8 items-center justify-center rounded-[10px] px-1.5 font-numeric text-[14px] font-extrabold text-white shadow-[var(--shadow-md)]"
+                  className="misery-flag flex h-9 min-w-9 items-center justify-center px-1.5 font-numeric text-[15px] font-black"
                   style={{ background: 'var(--color-navy)' }}
                 >
                   {reveal.misery}
@@ -348,7 +343,7 @@ export function MiseryScale({
           {/* Thumb */}
           <span
             className={clsx(
-              'pointer-events-none absolute top-1/2 flex h-11 w-11 items-center justify-center',
+              'misery-thumb pointer-events-none absolute top-1/2 flex items-center justify-center',
               dragging && 'scale-105',
             )}
             style={{
@@ -358,10 +353,7 @@ export function MiseryScale({
             }}
             aria-hidden="true"
           >
-            <span
-              className="h-8 w-8 rounded-full border-[3px] bg-white shadow-[var(--shadow-md)]"
-              style={{ borderColor: 'var(--color-blue-700)' }}
-            />
+            <span className="misery-thumb__inner" />
           </span>
         </div>
 
