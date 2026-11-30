@@ -12,16 +12,11 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const TONES: Record<BadgeTone, string> = {
-  neutral:
-    'bg-[var(--color-surface-sunken)] text-[var(--color-navy)] border border-[rgba(20,33,61,0.08)]',
-  brand:
-    'bg-[var(--color-blue-100)] text-[var(--color-blue-800)] border border-[var(--color-blue-200)]',
-  accent:
-    'bg-[var(--color-orange-100)] text-[#8a4208] border border-[var(--color-orange-200)]',
-  success:
-    'bg-[var(--color-success-soft)] text-[var(--color-success-700)] border border-[#b7ecd8]',
-  danger:
-    'bg-[var(--color-danger-soft)] text-[var(--color-danger-700)] border border-[#ffc9cc]',
+  neutral: 'oml-chip oml-chip--neutral text-[var(--color-navy)]',
+  brand: 'oml-chip oml-chip--brand text-[var(--color-cream)]',
+  accent: 'oml-chip oml-chip--accent text-[var(--color-navy)]',
+  success: 'oml-chip oml-chip--success text-[var(--color-navy)]',
+  danger: 'oml-chip oml-chip--danger text-[var(--color-navy)]',
 };
 
 const SIZES: Record<BadgeSize, string> = {
@@ -41,7 +36,7 @@ export function Badge({
   return (
     <span
       className={clsx(
-        'inline-flex max-w-full items-center gap-1 rounded-full font-semibold whitespace-nowrap',
+        'inline-flex max-w-full items-center gap-1 font-display font-extrabold whitespace-nowrap',
         TONES[tone],
         SIZES[size],
         className,

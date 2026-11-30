@@ -10,15 +10,13 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
+/** Every surface follows the same toy-block anatomy: navy outline + hard edge. */
 const VARIANTS: Record<CardVariant, string> = {
-  plain: 'bg-white border border-[var(--color-border-subtle)] shadow-[var(--shadow-sm)]',
-  raised: 'bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)]',
-  sticker:
-    'bg-white border-[3px] border-white shadow-[var(--shadow-card)] ring-1 ring-[var(--color-border)]',
-  inverse:
-    'bg-[var(--gradient-night)] text-white border border-[rgba(255,255,255,0.14)] shadow-[var(--shadow-card)]',
-  interactive:
-    'bg-white border border-[var(--color-border-subtle)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:-translate-y-0.5 transition',
+  plain: 'oml-panel',
+  raised: 'oml-panel oml-panel--raised',
+  sticker: 'oml-panel oml-panel--sticker',
+  inverse: 'oml-panel oml-panel--inverse text-[var(--color-cream)]',
+  interactive: 'oml-panel oml-panel--interactive',
 };
 
 const PADDING: Record<CardPadding, string> = {
@@ -38,7 +36,7 @@ export function Card({
   return (
     <div
       className={clsx(
-        'rounded-[var(--radius-card)]',
+        'oml-card',
         VARIANTS[variant],
         PADDING[padding],
         className,
