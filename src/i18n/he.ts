@@ -78,6 +78,7 @@ export const he = {
   },
 
   connection: {
+    offlineTitle: 'אומלל בלי רשת',
     offline: 'אין חיבור לאינטרנט — מנסים להתחבר…',
     online: 'החיבור חזר',
     lost: 'החיבור אבד — מנסים להחזיר אתכם לחדר…',

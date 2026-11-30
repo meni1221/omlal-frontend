@@ -41,6 +41,7 @@ export const en = {
   },
 
   connection: {
+    offlineTitle: 'OMLAL without a network',
     offline: 'No internet — trying to reconnect…',
     online: 'Back online',
     lost: 'Connection lost — bringing you back to the room…',

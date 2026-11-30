@@ -123,16 +123,22 @@ export function ScoreBoard({
               key={player.id}
               aria-label={he.scoreboard.rowLabel(rank, player.name, player.cards, targetCards)}
               className={clsx(
-                'flex min-h-[56px] items-center gap-3 rounded-[16px] px-2.5',
+                'oml-panel score-row flex min-h-[56px] items-center gap-3 px-2.5',
                 winner
-                  ? 'bg-[var(--color-orange-100)] ring-1 ring-[var(--color-orange-300)]'
+                  ? 'score-row--winner'
                   : player.id === meId
-                    ? 'bg-[var(--color-blue-100)]'
-                    : 'bg-[var(--color-surface-muted)]',
+                    ? 'score-row--me'
+                    : 'score-row--other',
                 !player.connected && 'opacity-75',
               )}
             >
-              <span className="w-5 shrink-0 text-center font-numeric text-[14px] font-bold tabular-nums text-[var(--color-text-secondary)]">
+              <span
+                className={clsx(
+                  'score-rank flex h-9 w-9 shrink-0 items-center justify-center font-numeric text-[16px] font-black tabular-nums',
+                  rank === 1 && 'score-rank--first',
+                )}
+                aria-label={he.scoreboard.rank(rank)}
+              >
                 {rank}
               </span>
               <Avatar
@@ -144,7 +150,7 @@ export function ScoreBoard({
               />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate text-[15px] font-semibold text-[var(--color-navy)]">
+                  <span className="truncate font-display text-[16px] font-extrabold text-[var(--color-navy)]">
                     {player.name}
                   </span>
                   {player.isHost && (

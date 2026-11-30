@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { he } from '@/i18n';
 import { useGameStore } from '@/store/gameStore';
-import { WifiOffIcon } from '@/components/ui';
+import { Logo } from '@/components/ui';
+import { WifiOffIcon } from '@/components/ui/Icons';
 
 export function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(() =>
@@ -54,20 +55,24 @@ export function ConnectionBanner() {
       role="status"
       aria-live="polite"
       className={clsx(
-        'flex min-h-[40px] items-center gap-2 px-4 py-2 text-[13px] font-semibold',
-        down
-          ? 'bg-[var(--color-orange-100)] text-[#8a4208]'
-          : 'bg-[var(--color-success-soft)] text-[var(--color-success-700)]',
+        'connection-banner flex min-h-[46px] items-center gap-2 px-4 py-2 font-display text-[13px] font-extrabold',
+        down ? 'connection-banner--down' : 'connection-banner--up',
       )}
     >
-      {down && <WifiOffIcon size={18} />}
-      <span>
-        {!online
-          ? he.connection.offline
-          : down
-            ? he.connection.retrying
-            : he.connection.online}
-      </span>
+      {down ? (
+        <>
+          <Logo size={38} />
+          <span className="flex flex-col leading-tight">
+            <span>{he.connection.offlineTitle}</span>
+            <span className="font-body text-[11px] font-medium opacity-80">
+              {!online ? he.connection.offline : he.connection.retrying}
+            </span>
+          </span>
+          <WifiOffIcon size={20} className="ms-auto shrink-0" />
+        </>
+      ) : (
+        <span>{he.connection.online}</span>
+      )}
     </div>
   );
 }

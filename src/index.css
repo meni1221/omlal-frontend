@@ -106,6 +106,36 @@
     box-shadow: 0 2px 0 rgba(20, 33, 61, 0.5);
   }
 
+  .score-row {
+    border-radius: var(--radius-md);
+    box-shadow: 0 3px 0 var(--color-navy);
+  }
+
+  .score-row--winner {
+    background: linear-gradient(135deg, #ffad4d, #f58220);
+  }
+
+  .score-row--me {
+    background: var(--color-blue-100);
+  }
+
+  .score-row--other {
+    background: var(--color-cream);
+  }
+
+  .score-rank {
+    border: 2px solid var(--color-navy);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-navy);
+    box-shadow: 0 2px 0 rgba(20, 33, 61, 0.45);
+  }
+
+  .score-rank--first {
+    background: var(--color-navy);
+    color: var(--color-orange-300);
+  }
+
   .oml-chip--neutral { background: var(--color-cream); }
   .oml-chip--brand { background: var(--color-blue-700); }
   .oml-chip--accent { background: var(--color-orange-300); }
@@ -1046,6 +1076,21 @@ body::after {
   .app-shell:not(.game-screen) main > section.home-compact-hide {
     display: none;
   }
+}
+
+/* Offline state — branded "OMLAL without a network" banner. */
+.connection-banner {
+  border-bottom: 3px solid var(--color-navy);
+}
+
+.connection-banner--down {
+  background: linear-gradient(135deg, #f58220, #ffad4d);
+  color: var(--color-navy);
+}
+
+.connection-banner--up {
+  background: var(--color-success-soft);
+  color: var(--color-success-700);
 }
 
 /* Now-playing ribbon — branded game HUD, not a generic status chip. */
