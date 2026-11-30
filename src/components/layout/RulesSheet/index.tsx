@@ -37,37 +37,39 @@ export function RulesSheet({ open, onClose, config }: RulesSheetProps) {
           {he.rules.round(config.roundSeconds)}
         </RuleCard>
 
-        <div className="rules-card">
-          <div className="flex items-center gap-2">
-            <AssetIcon name="Target" size={26} tone="orange" />
-            <h3 className="font-display text-[17px] leading-tight text-[var(--color-navy)]">
+        <section className="rule-card">
+          <div className="rule-card__head">
+            <span className="rule-card__icon">
+              <AssetIcon name="Target" size={22} tone="orange" />
+            </span>
+            <h3 className="font-display text-[16px] font-black leading-tight text-[var(--color-navy)]">
               {he.rules.scoreTitle}
             </h3>
           </div>
-          <table className="mt-2 w-full overflow-hidden rounded-[10px] border-2 border-[var(--color-navy)] text-center text-[13px]">
+          <table className="rule-table mt-2 w-full text-center text-[13px]">
             <caption className="sr-only">{he.rules.scoreTableCaption}</caption>
             <thead>
-              <tr className="bg-[var(--color-blue-100)] text-[var(--color-blue-800)]">
-                <th scope="col" className="px-2 py-1.5 font-bold">
+              <tr>
+                <th scope="col" className="px-2 py-1.5">
                   {he.rules.scoreDistance}
                 </th>
-                <th scope="col" className="px-2 py-1.5 font-bold">
+                <th scope="col" className="px-2 py-1.5">
                   {he.rules.scoreCards}
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-[var(--color-surface)]">
-              <tr className="border-t-2 border-[var(--color-navy)]">
+            <tbody>
+              <tr>
                 <td className="px-2 py-1.5">{he.rules.scorePerfect}</td>
                 <td className="px-2 py-1.5 font-numeric font-black">1</td>
               </tr>
-              <tr className="border-t border-[var(--color-border-subtle)]">
+              <tr>
                 <td className="px-2 py-1.5">{he.rules.scoreMiss}</td>
                 <td className="px-2 py-1.5 font-numeric font-black">0</td>
               </tr>
             </tbody>
           </table>
-        </div>
+        </section>
 
         <RuleCard icon="User" title={he.rules.readerTitle}>
           {he.rules.reader}

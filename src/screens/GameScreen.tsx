@@ -284,6 +284,7 @@ export function GameScreen({ state, session }: GameScreenProps) {
         onClose={() => setScoreboardOpen(false)}
         title={he.scoreboard.title}
         variant="bottom"
+        zIndex="var(--z-scoreboard)"
       >
         <ScoreBoard
           players={state.players}

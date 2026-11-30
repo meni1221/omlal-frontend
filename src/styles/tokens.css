@@ -110,6 +110,7 @@
   --z-sheet: 50;
   --z-reveal: 70;
   --z-toast: 90;
+  --z-scoreboard: 120;
 }
 
 @media (prefers-reduced-motion: reduce) {
