@@ -174,9 +174,9 @@ export function RevealOverlay({
         initial={reduceMotion ? false : { y: 60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="flex max-h-[100dvh] w-full max-w-[480px] flex-col overflow-hidden rounded-t-[28px] bg-[var(--color-bg)] shadow-[0_-20px_60px_-20px_rgba(20,33,61,0.6)] outline-none sm:rounded-[28px]"
+        className="reveal-sheet flex max-h-[100dvh] w-full max-w-[480px] flex-col overflow-hidden rounded-t-[28px] bg-[var(--color-bg)] shadow-[0_-20px_60px_-20px_rgba(20,33,61,0.6)] outline-none sm:rounded-[28px]"
       >
-        <header className="flex items-center justify-between gap-2 bg-white px-5 pb-2 pt-4">
+        <header className="reveal-sheet__header flex items-center justify-between gap-2 px-5 pb-2 pt-4">
           <h2 id={titleId} className="font-display text-[22px] font-extrabold text-[var(--color-navy)]">
             {he.reveal.title}
           </h2>
@@ -190,7 +190,7 @@ export function RevealOverlay({
         </header>
 
         <div className="min-h-0 flex-1 overflow-hidden px-4 pb-2">
-          <div className="reveal-score rounded-[24px] bg-white px-4 py-5 text-center shadow-[var(--shadow-sm)]">
+          <div className="reveal-score oml-panel oml-panel--raised px-4 py-5 text-center">
             <p className="font-numeric text-[64px] font-black leading-none tabular-nums text-[var(--color-navy)]">
               {shown}
             </p>
@@ -243,7 +243,7 @@ export function RevealOverlay({
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: delay(index), duration: reduceMotion ? 0 : 0.24 }}
                     aria-label={`${player?.name ?? ''}, ניחוש ${result.value ?? '—'}, ${OUTCOME_COPY[result.outcome]}, ${result.awarded} קלפים`}
-                    className="flex min-h-[56px] items-center gap-2.5 rounded-[16px] bg-white px-2.5 py-2 shadow-[var(--shadow-sm)]"
+                    className="reveal-result oml-panel flex min-h-[56px] items-center gap-2.5 px-2.5 py-2"
                   >
                     <Avatar
                       id={player?.avatar}
@@ -271,13 +271,13 @@ export function RevealOverlay({
             </ul>
 
             {bonus && (
-              <div className="mt-2 rounded-[16px] bg-[var(--color-surface-accent-soft)] px-3 py-2.5 text-[13px] font-semibold text-[#8a4208]">
+              <div className="reveal-note oml-chip oml-chip--accent mt-2 px-3 py-2.5 text-[13px] font-extrabold">
                 {he.reveal.readerBonus}
               </div>
             )}
 
             {gameOver && (
-              <p className="mt-3 rounded-[16px] bg-[var(--color-blue-100)] px-3 py-2.5 text-center text-[13px] font-semibold text-[var(--color-blue-800)]">
+              <p className="reveal-note oml-chip oml-chip--brand mt-3 px-3 py-2.5 text-center text-[13px] font-extrabold">
                 {joinNames(
                   state.players
                     .filter((p) => state.winnerIds.includes(p.id))
@@ -290,7 +290,7 @@ export function RevealOverlay({
         </div>
 
         <footer
-          className="border-t border-[var(--color-border-subtle)] bg-white px-5 pt-3"
+          className="reveal-sheet__footer border-t-2 border-[var(--color-navy)] px-5 pt-3"
           style={{ paddingBottom: 'calc(12px + var(--safe-bottom))' }}
         >
           <div className="flex flex-col gap-2">

@@ -31,9 +31,10 @@ export function AppHeader({
             type="button"
             onClick={onBack}
             aria-label={backLabel}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--color-navy)] transition hover:bg-[rgba(20,33,61,0.07)] active:scale-95"
+            className="exit-button flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[var(--radius-pill)] px-3 font-display text-[13px] font-extrabold text-[var(--color-navy)]"
           >
-            <ChevronRightIcon size={24} />
+            <ChevronRightIcon size={18} />
+            <span>{backLabel}</span>
           </button>
         ) : (
           <span className="w-1 shrink-0" aria-hidden="true" />

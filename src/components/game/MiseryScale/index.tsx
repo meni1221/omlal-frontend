@@ -198,7 +198,7 @@ export function MiseryScale({
   return (
     <div
       className={clsx(
-        'misery-scale rounded-[20px] border border-[var(--color-blue-200)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-sm)]',
+        'misery-scale oml-panel p-4',
         disabled && 'opacity-45',
         className,
       )}
