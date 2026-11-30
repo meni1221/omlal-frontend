@@ -692,6 +692,23 @@ body::after {
     min-height: 0;
   }
 
+  .game-screen .game-play-column {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .game-screen .game-play-column .playing-card {
+    flex: 0 0 auto;
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .game-screen .game-play-column .misery-scale {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .game-screen .game-table {
     height: clamp(300px, 62dvh, 560px);
   }
