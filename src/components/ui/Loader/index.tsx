@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { he } from '@/i18n';
+import { Logo } from '@/components/ui/Logo';
 
 export interface LoaderProps {
   variant?: 'inline' | 'page' | 'dots';
@@ -49,9 +50,9 @@ export function Loader({ variant = 'page', label, className }: LoaderProps) {
       role="status"
       aria-live="polite"
     >
-      <div className="relative h-14 w-14">
-        <span className="absolute inset-0 rounded-full border-[3px] border-[var(--color-blue-100)]" />
-        <span className="absolute inset-0 animate-spin rounded-full border-[3px] border-transparent border-t-[var(--color-blue-700)]" />
+      <div className="loading-logo relative flex h-24 w-24 items-center justify-center">
+        <span className="absolute inset-0 animate-spin rounded-full border-[3px] border-transparent border-t-[var(--color-orange-500)]" />
+        <Logo size={72} />
       </div>
       <p className="text-[14px] font-medium text-[var(--color-text-secondary)]">
         {label ?? he.common.loading}

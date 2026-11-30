@@ -85,7 +85,17 @@ export function ScenarioCard({
           <Skeleton className="h-4 w-2/3" />
         </div>
         <p className="px-2 text-center text-[11px] font-medium text-[var(--color-cream)]/80">
-          {he.game.shuffling}
+          <span className="flex items-center gap-2">
+            <img
+              src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
+              alt=""
+              aria-hidden="true"
+              width={40}
+              height={28}
+              className="h-7 w-auto object-contain opacity-90"
+            />
+            <span>{he.game.shuffling}</span>
+          </span>
         </p>
       </div>
     );
