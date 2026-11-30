@@ -982,6 +982,93 @@ body::after {
   }
 }
 
+/* Now-playing ribbon — branded game HUD, not a generic status chip. */
+.turn-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 5px 10px;
+  border: 3px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 0 var(--color-navy), 0 10px 20px -12px rgba(20, 33, 61, 0.6);
+  background: linear-gradient(135deg, #0e3fa6, #1746c8 60%, #2463eb);
+  color: var(--color-cream);
+  flex-shrink: 0;
+}
+
+.turn-banner--mine {
+  background: linear-gradient(135deg, #f58220, #ffad4d);
+  color: var(--color-navy);
+  animation: turn-pulse 1.8s ease-in-out infinite;
+}
+
+.turn-banner--paused {
+  filter: saturate(0.6);
+}
+
+.turn-banner__token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 2px solid var(--color-navy);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 0 rgba(20, 33, 61, 0.45);
+}
+
+.turn-banner__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.1;
+}
+
+.turn-banner__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.turn-banner__name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.turn-banner__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 2px solid var(--color-navy);
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-blue-700);
+}
+
+@keyframes turn-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 0 var(--color-navy), 0 10px 20px -12px rgba(20, 33, 61, 0.6);
+  }
+  50% {
+    box-shadow: 0 4px 0 var(--color-navy), 0 0 0 6px rgba(255, 173, 77, 0.35);
+  }
+}
+
 /* Phone portrait: landscape-only prompt covers every screen. */
 .orientation-gate {
   position: fixed;
