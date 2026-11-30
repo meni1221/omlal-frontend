@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import clsx from 'clsx';
 import { he } from '@/i18n';
 import type { GameStateView, Session } from '@/api/types';
 import { turnPlayerOf } from '@/api/types';
 import { useGameStore } from '@/store/gameStore';
 import { sfx } from '@/lib/sfx';
 import { SettingsSheet } from '@/components/layout/SettingsSheet';
-import { AssetIcon, Button, LockIcon, Sheet } from '@/components/ui';
+import { AssetIcon, Avatar, Button, LockIcon, Sheet } from '@/components/ui';
 import {
+  BoltIcon,
   CardIcon,
   ClockIcon,
   PauseIcon,
@@ -186,9 +188,31 @@ export function GameScreen({ state, session }: GameScreenProps) {
             </button>
           </div>
 
-          <p className="flex shrink-0 items-center justify-center gap-1.5 text-[12px] font-bold text-white">
-            {isMyTurn ? he.game.readerIsMe : he.game.readerIs(turnPlayer?.name ?? '')}
-          </p>
+          <div
+            role="status"
+            aria-live="polite"
+            className={clsx(
+              'turn-banner flex shrink-0 items-center justify-center gap-2 rounded-[14px] border-2 px-3 py-1.5 text-[13px] font-black',
+              isMyTurn
+                ? 'border-[var(--color-orange-500)] bg-[var(--color-orange-100)] text-[var(--color-navy)]'
+                : 'border-white/40 bg-white/20 text-white',
+            )}
+          >
+            {turnPlayer && (
+              <Avatar
+                id={turnPlayer.avatar}
+                name={turnPlayer.name}
+                size="xs"
+                decorative
+              />
+            )}
+            <span>
+              {isMyTurn
+                ? he.game.yourTurnNow
+                : `${he.game.currentTurn}: ${turnPlayer?.name ?? ''}`}
+            </span>
+            {isMyTurn && <BoltIcon size={16} className="text-[var(--color-orange-600)]" />}
+          </div>
 
           <div className="game-table-column flex min-h-0 shrink-0 flex-col gap-2">
             <GameTable

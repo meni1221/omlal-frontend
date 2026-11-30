@@ -46,7 +46,7 @@ export function CodeInput({
       <div
         dir="ltr"
         className={clsx(
-          'relative flex justify-center gap-2 rounded-[14px]',
+          'code-cells relative mx-auto flex w-full max-w-[300px] justify-center gap-2 rounded-[14px]',
           error && 'animate-shake',
         )}
         onClick={() => inputRef.current?.focus()}
@@ -82,7 +82,7 @@ export function CodeInput({
               key={index}
               aria-hidden="true"
               className={clsx(
-                'flex h-[58px] flex-1 items-center justify-center rounded-[12px] border bg-white',
+                'flex h-[52px] w-[46px] shrink-0 items-center justify-center rounded-[12px] border bg-white',
                 'font-numeric text-[24px] font-extrabold text-[var(--color-navy)] tabular-nums',
                 error
                   ? 'border-[var(--color-danger-500)] bg-[var(--color-danger-soft)]'

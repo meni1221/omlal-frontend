@@ -6,6 +6,7 @@ import { music } from '@/lib/music';
 import { sfx } from '@/lib/sfx';
 import { getLocale } from '@/i18n';
 import { GlobalSoundButton } from '@/components/layout/GlobalSoundButton';
+import { OrientationGate } from '@/components/layout/OrientationGate';
 import { Toaster } from '@/components/ui';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { RoomScreen } from '@/screens/RoomScreen';
@@ -47,6 +48,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <OrientationGate />
       <GlobalSoundButton />
       <div key={locale} className="contents">
         <Routes>

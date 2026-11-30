@@ -814,6 +814,10 @@ body::after {
     display: none;
   }
 
+  .code-cells {
+    max-width: 270px !important;
+  }
+
   .app-shell main {
     gap: 8px;
   }
@@ -839,8 +843,9 @@ body::after {
   .join-card {
     display: flex;
     flex-direction: row;
-    align-items: flex-end;
-    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     padding: 10px !important;
   }
 
@@ -859,6 +864,8 @@ body::after {
     flex: 0 0 auto;
     width: auto !important;
     min-width: 88px;
+    min-height: 52px !important;
+    align-self: center;
   }
 
   .join-card > p {
@@ -886,13 +893,65 @@ body::after {
 }
 
 @media (orientation: landscape) and (max-height: 560px) {
-  .app-shell:not(.game-screen) main {
-    zoom: 0.5;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-content: start;
-    gap: 8px;
+  .app-shell:not(.game-screen) {
+    width: min(100vw, 980px);
+    zoom: 1;
   }
+
+  .app-shell:not(.game-screen) main {
+    zoom: 0.68;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: center;
+    gap: 8px 16px;
+    padding-top: 4px;
+  }
+
+  .home-logo {
+    display: none;
+  }
+
+  .app-shell:not(.game-screen) main > section:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell:not(.game-screen) main > section:first-child h1 {
+    font-size: 19px !important;
+  }
+
+  .app-shell:not(.game-screen) main > section.home-compact-hide {
+    display: none;
+  }
+}
+
+/* Phone portrait: landscape-only prompt covers every screen. */
+.orientation-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(36, 99, 235, 0.5), transparent 55%),
+    linear-gradient(160deg, #0e3fa6, #1746c8 55%, #2463eb);
+}
+
+.orientation-gate__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border: 3px solid var(--color-navy);
+  border-radius: 50%;
+  background: var(--color-orange-100);
+  box-shadow: 0 4px 0 var(--color-navy);
 }
 
 /* Landscape phones and wide short screens: two-column board, still no scrolling. */

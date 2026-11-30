@@ -35,6 +35,11 @@ export const en = {
     and: ' and ',
   },
 
+  orientation: {
+    title: 'Turn your device sideways',
+    body: 'OMLAL is played in landscape on phones. Rotate your device to continue.',
+  },
+
   connection: {
     offline: 'No internet — trying to reconnect…',
     online: 'Back online',
@@ -155,6 +160,10 @@ export const en = {
     cardLabel: (n: number) => `Scenario card ${n}`,
     readerIs: (name: string) => `${name}'s turn`,
     readerIsMe: "It's your turn — make your guess",
+    currentTurn: 'Now playing',
+    yourTurnNow: 'Your turn now',
+    yourCard: 'Your card',
+    theirCard: 'Card of',
     rangeTitle: 'Your cards on the table',
     rangeValue: (low: number, high: number) => `${low} – ${high}`,
     rangeHint: 'Your guess and the true score must land in the same slot between your cards — exact numbers do not matter.',

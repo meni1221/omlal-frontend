@@ -33,6 +33,7 @@ export const he = {
     waiting: 'ממתינים…',
     saving: 'שומרים…',
     skip: 'דלגו',
+    orientationTitle: 'הפכו את המכשיר לרוחב',
     dismiss: 'סגירת ההודעה',
     more: 'עוד',
     less: 'פחות',
@@ -69,6 +70,11 @@ export const he = {
     removed: 'הבוט הוסר מהחדר',
     hint: 'הבוטים מנחשים בעצמם — אפשר לשחק לבד או יחד עם חברים.',
     removeOne: (name: string) => `הסרת ${name}`,
+  },
+
+  orientation: {
+    title: 'הפכו את המכשיר לרוחב',
+    body: 'אומלל משוחק לרוחב במכשירים ניידים. סובבו את הטלפון כדי להמשיך.',
   },
 
   connection: {
@@ -159,6 +165,10 @@ export const he = {
     cardLabel: (n: number) => `קלף תרחיש מספר ${n}`,
     readerIs: (name: string) => `התור של ${name}`,
     readerIsMe: 'התור שלכם — הניחוש שלכם',
+    currentTurn: 'התור כרגע',
+    yourTurnNow: 'התור שלכם עכשיו',
+    yourCard: 'הקלף שלכם',
+    theirCard: 'הקלף של',
     rangeTitle: 'הקלפים שלכם על השולחן',
     rangeValue: (low: number, high: number) => `${low} – ${high}`,
     rangeHint: 'הציון האמיתי והניחוש צריכים ליפול לאותו מקום בין הקלפים שלכם — המספר המדויק לא משנה.',
