@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import clsx from 'clsx';
 import { he } from '@/i18n';
 import type { PlayerView, RoundView } from '@/api/types';
@@ -10,9 +11,18 @@ export interface PlayerSeatProps {
   targetCards: number;
   left: number;
   top: number;
+  dealIndex?: number;
 }
 
-export function PlayerSeat({ player, meId, round, targetCards, left, top }: PlayerSeatProps) {
+export function PlayerSeat({
+  player,
+  meId,
+  round,
+  targetCards,
+  left,
+  top,
+  dealIndex = 0,
+}: PlayerSeatProps) {
   return (
     <div
       className={clsx(
@@ -21,7 +31,13 @@ export function PlayerSeat({ player, meId, round, targetCards, left, top }: Play
         player.isReader && 'game-seat--reader',
         !player.connected && 'game-seat--away',
       )}
-      style={{ left: `${left}%`, top: `${top}%` }}
+      style={
+        {
+          left: `${left}%`,
+          top: `${top}%`,
+          '--deal-index': dealIndex,
+        } as CSSProperties
+      }
       title={he.table.seat(player.name, player.cards, targetCards)}
       aria-label={he.table.seat(player.name, player.cards, targetCards)}
       data-guessed={round && player.hasGuessed ? 'true' : undefined}

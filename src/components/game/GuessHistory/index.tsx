@@ -16,7 +16,7 @@ export function GuessHistory({ history, players, meId, className }: GuessHistory
   if (cards.length === 0) return null;
 
   const guesses = history.filter((entry) => entry.result.playerId === meId);
-  const recent = cards.slice(-3);
+  const recent = cards.slice(-4);
 
   return (
     <div className={className} aria-label={he.table.guessedCards}>
@@ -33,6 +33,7 @@ export function GuessHistory({ history, players, meId, className }: GuessHistory
           <GuessedCardTile
             key={`${card.id}-${index}`}
             card={card}
+            revealed
             guess={guesses[guesses.length - recent.length + index]?.result.value}
           />
         ))}

@@ -41,6 +41,7 @@ export function GameTable({
             targetCards={targetCards}
             left={50 + Math.cos(angle) * 30}
             top={50 + Math.sin(angle) * 37}
+            dealIndex={index}
           />
         );
       })}
