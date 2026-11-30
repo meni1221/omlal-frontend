@@ -104,6 +104,7 @@ export const he = {
     joinDisabled: 'מלאו שם תקין והקלידו קוד בן 5 תווים',
     ambiguous: 'בקוד אין 0, O, 1 או I',
     invalidName: 'השם צריך להכיל 2–20 תווים',
+    nameExample: 'למשל: דנה',
     invalidCode: 'הקוד חייב להכיל 5 תווים',
     rulesLink: 'איך משחקים?',
     resumeTitle: (code: string) => `מצאנו אתכם בחדר ${code}`,

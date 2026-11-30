@@ -251,7 +251,10 @@ export function HomeScreen() {
           <Input
             ref={nameRef}
             label={he.home.nameLabel}
-            placeholder={he.home.namePlaceholder}
+            placeholder={he.home.nameExample}
+            name="playerName"
+            autoComplete="nickname"
+            spellCheck={false}
             value={name}
             onChange={(event) => {
               setName(event.target.value);
@@ -261,7 +264,6 @@ export function HomeScreen() {
               if (event.key === 'Enter') void handleCreate();
             }}
             maxLength={20}
-            autoComplete="nickname"
             enterKeyHint="go"
             counter={
               Array.from(name).length >= 16

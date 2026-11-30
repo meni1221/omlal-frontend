@@ -111,6 +111,7 @@ export const en = {
     joinDisabled: 'Enter a valid name and a 5-character code',
     ambiguous: 'The code has no 0, O, 1 or I',
     invalidName: 'Name must be 2–20 characters',
+    nameExample: 'e.g. Dana',
     invalidCode: 'Code must be 5 characters',
     rulesLink: 'How to play?',
     resumeTitle: (code: string) => `You are in room ${code}`,

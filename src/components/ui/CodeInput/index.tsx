@@ -50,6 +50,9 @@ export function CodeInput({
           error && 'animate-shake',
         )}
         onClick={() => inputRef.current?.focus()}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && onEnter) onEnter();
+        }}
       >
         <input
           ref={inputRef}
