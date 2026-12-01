@@ -1,0 +1,35 @@
+// AssetIcon styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+.asset-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-md) !important;
+  height: var(--icon-md) !important;
+  padding: 3px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-blue-700);
+  box-shadow: 0 2px 0 var(--color-navy);
+  flex-shrink: 0;
+}
+
+.asset-icon--orange {
+  background: var(--color-orange-500);
+}
+
+.asset-icon--navy {
+  background: var(--color-navy);
+}
+
+.asset-icon--cream {
+  background: var(--color-cream);
+}
+
+.asset-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

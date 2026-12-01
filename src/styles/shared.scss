@@ -1,0 +1,96 @@
+// Shared toy-block design language (extracted from index.css)
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer base {
+  .oml-card {
+      border-radius: var(--radius-lg);
+    }
+
+  .oml-panel {
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-lg);
+      background: var(--color-cream);
+      box-shadow: 0 4px 0 var(--color-navy), 0 12px 22px -14px rgba(20, 33, 61, 0.6);
+    }
+
+  .oml-panel--raised {
+      box-shadow: 0 6px 0 var(--color-navy), 0 18px 30px -16px rgba(20, 33, 61, 0.65);
+    }
+
+  .oml-panel--sticker {
+      border-width: 3px;
+      border-color: var(--color-white);
+      background: var(--color-cream);
+      box-shadow: 0 0 0 2px var(--color-navy), 0 6px 0 var(--color-navy);
+    }
+
+  .oml-panel--inverse {
+      border-color: var(--color-white);
+      background: var(--gradient-night);
+      box-shadow: 0 6px 0 var(--color-navy-deep);
+    }
+
+  .oml-panel--interactive {
+      transition: transform var(--duration-fast) var(--ease-out);
+    }
+
+  .oml-panel--interactive:hover {
+      transform: translateY(-2px);
+    }
+
+  .oml-panel--interactive:active {
+      transform: translateY(2px);
+    }
+
+  .oml-chip {
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-pill);
+      padding-inline: 10px;
+      box-shadow: 0 2px 0 rgba(20, 33, 61, 0.5);
+    }
+
+  .oml-chip--neutral { background: var(--color-cream); }
+
+  .oml-chip--brand { background: var(--color-blue-700); }
+
+  .oml-chip--accent { background: var(--color-orange-300); }
+
+  .oml-chip--success { background: var(--color-success-soft); }
+
+  .oml-chip--danger { background: var(--color-danger-soft); }
+
+  .bg-white {
+      background-color: var(--color-cream) !important;
+    }
+
+  [class*='border-[var(--color-border'] {
+      border-color: rgba(20, 33, 61, 0.32) !important;
+    }
+
+  .text-\[var\(--color-text-secondary\)\] {
+      color: rgba(20, 33, 61, 0.74) !important;
+    }
+}
+
+
+@layer components {
+  .surface {
+      background: var(--color-surface);
+      border: 1px solid var(--color-blue-200);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+  .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+  .text-balance {
+      text-wrap: balance;
+    }
+}

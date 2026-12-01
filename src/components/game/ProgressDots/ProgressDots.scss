@@ -1,0 +1,8 @@
+// ProgressDots styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer components {
+  .progress-segment {
+      box-shadow: 0 1px 0 rgba(20, 33, 61, 0.45);
+    }
+}

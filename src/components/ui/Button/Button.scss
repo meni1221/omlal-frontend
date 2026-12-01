@@ -1,0 +1,21 @@
+// Button styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer components {
+  .game-button {
+      border: 2px solid var(--color-navy) !important;
+      border-radius: var(--radius-md) !important;
+      box-shadow:
+        0 4px 0 var(--color-navy),
+        0 12px 20px -12px rgba(20, 33, 61, 0.55) !important;
+    }
+
+  .game-button:active:not(:disabled) {
+      transform: translateY(3px) scale(0.99);
+      box-shadow: 0 1px 0 var(--color-navy) !important;
+    }
+
+  .game-button {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 60%);
+    }
+}

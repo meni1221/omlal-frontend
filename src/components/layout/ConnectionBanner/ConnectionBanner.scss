@@ -1,0 +1,16 @@
+// ConnectionBanner styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+.connection-banner {
+  border-bottom: 3px solid var(--color-navy);
+}
+
+.connection-banner--down {
+  background: linear-gradient(135deg, #f58220, #ffad4d);
+  color: var(--color-navy);
+}
+
+.connection-banner--up {
+  background: var(--color-success-soft);
+  color: var(--color-success-700);
+}

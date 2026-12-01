@@ -1,0 +1,8 @@
+// Toast styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer components {
+  .animate-fade-in {
+      animation: omlal-fade-in var(--duration-base) var(--ease-out) both;
+    }
+}

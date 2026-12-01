@@ -1,0 +1,95 @@
+// HomeScreen styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer components {
+  .compact-card {
+      box-shadow: none;
+      border-radius: var(--radius-lg);
+    }
+
+  .join-card {
+      box-shadow: none;
+      border-radius: var(--radius-lg);
+    }
+}
+
+
+@media (max-height: 1100px) {
+  .home-logo img {
+      height: clamp(62px, 11dvh, 100px) !important;
+      width: auto !important;
+    }
+
+  .home-compact-hide {
+      display: none;
+    }
+
+  .compact-card {
+      padding: 12px !important;
+    }
+
+  .compact-card > div:first-child {
+      margin-bottom: 8px !important;
+    }
+
+  .compact-card .mt-4 {
+      margin-top: 8px !important;
+    }
+
+  .compact-card .mt-5 {
+      margin-top: 8px !important;
+    }
+
+  .join-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px !important;
+    }
+
+  .join-title {
+      display: none;
+    }
+
+  .join-card > div:not(.home-compact-hide) {
+      flex: 1 1 190px;
+      min-width: 190px;
+      max-width: 100%;
+    }
+
+  .join-button {
+      margin-top: 0 !important;
+      flex: 0 0 auto;
+      width: auto !important;
+      min-width: 88px;
+      min-height: 52px !important;
+      align-self: center;
+    }
+
+  .join-card > p {
+      display: none;
+    }
+}
+
+@media (max-height: 760px) {
+  .home-logo {
+      display: none;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .home-logo {
+      display: none;
+    }
+
+  .home-logo-header {
+      height: 38px !important;
+      width: auto !important;
+    }
+
+  .app-shell:not(.game-screen) main > section.home-compact-hide {
+      display: none;
+    }
+}

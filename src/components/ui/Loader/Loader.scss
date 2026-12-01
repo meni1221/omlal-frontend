@@ -1,0 +1,20 @@
+// Loader styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer components {
+  .skeleton {
+      background: linear-gradient(
+        90deg,
+        var(--color-surface-sunken) 25%,
+        #f3f6fd 37%,
+        var(--color-surface-sunken) 63%
+      );
+      background-size: 400% 100%;
+      animation: omlal-shimmer 1.4s ease infinite;
+      border-radius: var(--radius-sm);
+    }
+
+  .animate-dot {
+      animation: omlal-dot 1.2s ease-in-out infinite;
+    }
+}

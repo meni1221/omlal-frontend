@@ -1,0 +1,8 @@
+// RoundTimer styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer components {
+  .timer-pulse {
+      animation: omlal-timer-pulse 1.6s ease-in-out infinite;
+    }
+}

@@ -1,0 +1,10 @@
+// ResultsScreen styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@media (max-height: 760px) {
+  .results-hero {
+      min-height: 150px !important;
+      padding-top: 16px !important;
+      padding-bottom: 20px !important;
+    }
+}

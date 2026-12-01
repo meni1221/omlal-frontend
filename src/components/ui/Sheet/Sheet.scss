@@ -1,0 +1,32 @@
+// Sheet styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer base {
+  .rule-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-orange-400) var(--color-cream);
+      overscroll-behavior: contain;
+    }
+
+  .rule-scroll::-webkit-scrollbar {
+      width: 10px;
+    }
+
+  .rule-scroll::-webkit-scrollbar-track {
+      background: var(--color-cream);
+      border-inline-start: 2px solid var(--color-navy);
+    }
+
+  .rule-scroll::-webkit-scrollbar-thumb {
+      background: var(--color-orange-400);
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-pill);
+    }
+}
+
+
+@layer components {
+  .animate-sheet-up {
+      animation: omlal-sheet-up var(--duration-slow) var(--ease-out) both;
+    }
+}

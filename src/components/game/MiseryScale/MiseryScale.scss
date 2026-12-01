@@ -1,0 +1,169 @@
+// MiseryScale styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer base {
+  .misery-track {
+      height: 22px;
+      border: 3px solid var(--color-navy);
+      border-radius: var(--radius-sm);
+      background: var(--gradient-misery);
+      box-shadow: 0 3px 0 var(--color-navy), inset 0 2px 4px rgba(20, 33, 61, 0.28);
+    }
+
+  .misery-thumb {
+      width: 36px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 3px solid var(--color-navy);
+      background: var(--color-cream);
+      box-shadow: 0 4px 0 var(--color-navy), 0 8px 16px rgba(20, 33, 61, 0.4);
+    }
+
+  .misery-thumb__inner {
+      width: 18px;
+      height: 22px;
+      border-radius: 4px;
+      border: 3px solid var(--color-blue-700);
+      background: var(--color-white);
+    }
+
+  .misery-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+  .misery-verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 var(--color-navy);
+    }
+
+  .misery-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 var(--color-navy);
+    }
+
+  .misery-verdict--win {
+      background: var(--color-success-soft);
+      color: var(--color-success-700);
+    }
+
+  .misery-verdict--miss {
+      background: var(--color-danger-soft);
+      color: var(--color-danger-700);
+    }
+
+  .misery-hint {
+      background: var(--color-cream);
+      color: var(--color-navy);
+    }
+
+  .misery-bubble {
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-sm);
+      background: var(--color-cream);
+      color: var(--color-navy);
+      box-shadow: 0 3px 0 var(--color-navy);
+    }
+
+  .misery-flag {
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-sm);
+      background: var(--color-cream);
+      color: var(--color-navy);
+      box-shadow: 0 3px 0 var(--color-navy);
+    }
+
+  .misery-flag {
+      background: var(--color-navy);
+      color: var(--color-orange-300);
+    }
+
+  .player-range-marker {
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 26px;
+      transform: translate(-50%, -50%);
+      border: 2px solid;
+      border-radius: 3px;
+      background: var(--color-white);
+      box-shadow: 0 2px 0 rgba(20, 33, 61, 0.45);
+    }
+
+  .player-range-marker--first {
+      top: -12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-cream);
+    }
+}
+
+
+.misery-scale {
+  padding: 8px 12px;
+}
+
+.history-token {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: #fff;
+  transform: translateX(50%);
+  box-shadow: 0 1px 3px rgba(6, 16, 40, 0.35);
+}
+
+.scale-range-marker {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: var(--color-orange-500);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.88);
+  opacity: 0.92;
+}
+
+.scale-range-marker--high {
+  background: var(--color-blue-700);
+}
+
+@media (min-width: 768px) {
+  .game-screen .game-play-column .misery-scale {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+  .game-screen .misery-scale {
+      padding: 10px 14px;
+    }
+}
+
+@media (max-height: 700px) {
+  .game-screen .misery-scale > div:last-child {
+      display: none;
+    }
+}

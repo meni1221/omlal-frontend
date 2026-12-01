@@ -1,0 +1,53 @@
+// GuessHistory styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+.guess-history__players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.guess-history__player {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  padding: 3px 5px;
+  box-shadow: 0 2px 0 var(--color-navy);
+}
+
+.guess-history__who {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 74px;
+}
+
+.guess-history__player > div:last-child > div {
+  animation: omlal-deal-out 380ms var(--ease-spring) both;
+}
+
+.guess-history {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 4px 6px;
+}
+
+@media (max-height: 700px) {
+  .guess-history > div:first-child {
+      display: none;
+    }
+
+  .game-screen .guess-history {
+      display: none;
+    }
+}
+
+@media (max-height: 900px) {
+  .guess-history > div:first-child {
+      display: none;
+    }
+}

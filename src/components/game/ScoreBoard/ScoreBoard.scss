@@ -1,0 +1,34 @@
+// ScoreBoard styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@layer base {
+  .score-row {
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--color-navy);
+    }
+
+  .score-row--winner {
+      background: linear-gradient(135deg, #ffad4d, #f58220);
+    }
+
+  .score-row--me {
+      background: var(--color-blue-100);
+    }
+
+  .score-row--other {
+      background: var(--color-cream);
+    }
+
+  .score-rank {
+      border: 2px solid var(--color-navy);
+      border-radius: var(--radius-sm);
+      background: var(--color-white);
+      color: var(--color-navy);
+      box-shadow: 0 2px 0 rgba(20, 33, 61, 0.45);
+    }
+
+  .score-rank--first {
+      background: var(--color-navy);
+      color: var(--color-orange-300);
+    }
+}

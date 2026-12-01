@@ -1,0 +1,40 @@
+// AppHeader / exit button styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+// Icon-only exit control: the Quit pictogram plus a danger-tinted token
+// make the action unmistakable without adding a text label.
+.exit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  padding: 0;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  box-shadow: 0 3px 0 var(--color-navy);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.exit-button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-soft);
+  box-shadow: 0 2px 0 var(--color-navy);
+}
+
+.exit-button:hover {
+  background: var(--color-orange-100);
+}
+
+.exit-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-navy);
+}

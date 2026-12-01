@@ -1,0 +1,26 @@
+// RevealOverlay styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .reveal-card {
+      display: none;
+    }
+}
+
+@media (max-height: 900px) {
+  .reveal-card {
+      display: none;
+    }
+
+  .reveal-score {
+      padding: 10px 16px !important;
+    }
+
+  .reveal-score > p:first-child {
+      font-size: 46px !important;
+    }
+
+  .reveal-scale {
+      margin-top: 8px !important;
+    }
+}

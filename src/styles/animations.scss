@@ -1,0 +1,60 @@
+// Shared keyframes (extracted from index.css)
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+@keyframes omlal-seat-deal {
+  from {
+    transform: translate(-50%, -70%) rotate(-8deg) scale(0.82);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes omlal-deal {
+  0% {
+    transform: translateY(-26px) rotate(-14deg) scale(0.86);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(4px) rotate(3deg) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes omlal-draw-stack {
+  0% {
+    transform: translateY(-14px) rotate(-8deg) scale(0.9);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes omlal-deal-out {
+  0% {
+    transform: translateY(-10px) rotate(-4deg) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes turn-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 0 var(--color-navy), 0 10px 20px -12px rgba(20, 33, 61, 0.6);
+  }
+  50% {
+    box-shadow: 0 4px 0 var(--color-navy), 0 0 0 6px rgba(255, 173, 77, 0.35);
+  }
+}

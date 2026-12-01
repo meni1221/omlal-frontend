@@ -1,0 +1,57 @@
+// ScenarioCard styles
+// Extracted from src/index.css — keep declarations in sync with the design language.
+
+.playing-card {
+  min-height: clamp(130px, 19dvh, 180px);
+  height: auto;
+  aspect-ratio: 63 / 88;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-cream);
+  overflow: hidden;
+  box-shadow:
+    0 5px 0 rgba(20, 33, 61, 0.35),
+    0 18px 30px -14px rgba(20, 33, 61, 0.65);
+}
+
+.scenario-paper {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 6px),
+    linear-gradient(150deg, #0e3fa6 0%, #1746c8 55%, #2463eb 100%);
+  border-color: var(--color-orange-400) !important;
+  color: var(--color-cream);
+  box-shadow:
+    0 2px 0 var(--color-orange-500),
+    0 14px 30px -14px rgba(20, 33, 61, 0.7);
+}
+
+.scenario-paper p {
+  color: var(--color-cream) !important;
+}
+
+@media (min-width: 768px) {
+  .game-screen .game-play-column .playing-card {
+      flex: 0 0 auto;
+      min-height: 100%;
+      height: 100%;
+    }
+
+  .game-screen .playing-card {
+      min-height: clamp(170px, 26dvh, 260px);
+    }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .game-play-column .scenario-paper {
+      min-height: 92px;
+      padding: 10px 14px;
+    }
+
+  .game-play-column .scenario-paper p {
+      font-size: 15px !important;
+      line-height: 20px !important;
+    }
+}
