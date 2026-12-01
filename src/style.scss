@@ -1,0 +1,46 @@
+// Global entry: tokens, Tailwind layers, then each component's style.scss.
+// The import order mirrors the original index.css cascade so rendering is unchanged.
+@import './styles/tokens.css';
+@import './styles/extra-tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import './styles/global/style';
+@import './styles/shared/style';
+@import './styles/animations/style';
+
+@import './components/ui/Sheet/style';
+@import './components/layout/RulesSheet/style';
+@import './components/game/MiseryScale/style';
+@import './components/game/ScoreBoard/style';
+@import './components/ui/Loader/style';
+@import './components/ui/Toast/style';
+@import './components/ui/CodeInput/style';
+@import './components/game/RoundTimer/style';
+
+@import './screens/GameScreen/style';
+@import './screens/HomeScreen/style';
+
+@import './components/ui/Button/style';
+@import './components/game/ProgressDots/style';
+@import './components/ui/Icons/style';
+@import './components/ui/AssetIcon/style';
+
+@import './screens/LobbyScreen/style';
+@import './components/ui/Logo/style';
+
+@import './components/game/GameTable/style';
+@import './components/game/GameTable/PlayerSeat/style';
+@import './components/game/GameTable/DeckStack/style';
+@import './components/game/ScenarioCard/style';
+@import './components/game/CardBack/style';
+@import './components/game/GuessHistory/style';
+@import './screens/ResultsScreen/style';
+
+@import './components/layout/AppHeader/style';
+@import './components/layout/ConnectionBanner/style';
+@import './components/game/TurnBanner/style';
+@import './components/layout/OrientationGate/style';
+@import './components/game/RevealOverlay/style';
