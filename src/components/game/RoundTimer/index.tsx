@@ -142,7 +142,7 @@ export function RoundTimer({
         aria-label={he.a11y.timer}
         className={clsx(
           'absolute font-numeric font-bold tabular-nums',
-          size === 'sm' ? 'text-[10px]' : size === 'md' ? 'text-[11px]' : 'text-[14px]',
+          size === 'sm' ? 'text-[11px]' : size === 'md' ? 'text-[12px]' : 'text-[14px]',
           state === 'critical' || state === 'expired'
             ? 'text-[var(--color-danger-700)]'
             : state === 'warning'

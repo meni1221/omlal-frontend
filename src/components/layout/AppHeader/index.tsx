@@ -32,7 +32,7 @@ export function AppHeader({
             onClick={onBack}
             aria-label={backLabel}
             title={backLabel}
-            className="exit-button flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[var(--radius-md)]"
+            className="exit-button flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-[var(--radius-md)]"
           >
             <span className="exit-button__icon" aria-hidden="true">
               <AssetIcon name="Quit" size={28} tone="orange" />

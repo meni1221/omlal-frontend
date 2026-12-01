@@ -20,7 +20,13 @@ export function AssetIcon({
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <img src={`/gui/icons/${name}.png`} alt="" draggable={false} />
+      <img
+        src={`/gui/icons/${name}.png`}
+        alt=""
+        width={typeof size === 'number' ? size : 32}
+        height={typeof size === 'number' ? size : 32}
+        draggable={false}
+      />
     </span>
   );
 }

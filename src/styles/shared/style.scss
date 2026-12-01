@@ -93,4 +93,17 @@
   .text-balance {
       text-wrap: balance;
     }
+
+  /* Icon controls: 52px source stays >=44px after the shell's 0.9 zoom. */
+  .app-shell button[class*='h-11 w-11'],
+  .app-shell button[class*='h-10 w-10'],
+  .app-shell .exit-button,
+  button.global-sound-button {
+      min-width: 52px;
+      min-height: 52px;
+    }
+
+  .app-shell [role='radio'][aria-label] {
+      min-height: 52px;
+    }
 }

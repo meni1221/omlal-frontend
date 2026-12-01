@@ -20,6 +20,8 @@ export function CardBack({ className, decorative = true }: CardBackProps) {
       <img
         src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
         alt={decorative ? '' : he.brandAlt}
+        width={64}
+        height={64}
         draggable={false}
         className="card-back-logo"
       />

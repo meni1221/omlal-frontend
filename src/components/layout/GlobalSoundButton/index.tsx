@@ -19,7 +19,7 @@ export function GlobalSoundButton() {
         setMusicEnabled(next);
         if (next) void music.unlock();
       }}
-      className="fixed flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white/95 text-[var(--color-blue-700)] shadow-[var(--shadow-md)] transition active:scale-95"
+      className="global-sound-button fixed flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white/95 text-[var(--color-blue-700)] shadow-[var(--shadow-md)] transition active:scale-95"
       style={{
         zIndex: 'var(--z-dock)',
         insetInlineStart: '10px',

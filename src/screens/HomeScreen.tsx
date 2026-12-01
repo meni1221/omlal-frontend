@@ -276,7 +276,7 @@ export function HomeScreen() {
               <button
                 type="button"
                 onClick={() => setAvatarsOpen(true)}
-                className="min-h-[32px] rounded-full px-2 text-[13px] font-bold text-[var(--color-blue-700)]"
+                className="min-h-[52px] rounded-full px-2 text-[13px] font-bold text-[var(--color-blue-700)]"
               >
                 {he.home.avatarMore}
               </button>
@@ -284,7 +284,7 @@ export function HomeScreen() {
             <div
               role="radiogroup"
               aria-label={he.home.avatarLabel}
-              className="grid grid-cols-8 gap-1"
+              className="grid grid-cols-4 gap-1 sm:grid-cols-8"
             >
               {visibleAvatars.map((preset) => (
                 <button

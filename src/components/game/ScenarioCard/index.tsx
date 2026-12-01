@@ -45,7 +45,7 @@ function Corner({ value, flipped = false }: { value: number; flipped?: boolean }
       )}
     >
       <span className="font-numeric text-[17px] font-black tabular-nums">{value}</span>
-      <span className="text-[9px] font-black tracking-tight">OMLAL</span>
+      <span className="text-[11px] font-black tracking-tight">OMLAL</span>
     </span>
   );
 }
@@ -153,6 +153,8 @@ export function ScenarioCard({
           src={getLocale() === 'en' ? '/logo-en.svg' : '/logo.webp'}
           alt=""
           aria-hidden="true"
+          width={96}
+          height={28}
           draggable={false}
           className="pointer-events-none h-6 w-auto max-w-[52%] object-contain opacity-70"
         />
