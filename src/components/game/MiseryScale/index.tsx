@@ -84,6 +84,7 @@ export function MiseryScale({
     (next: number) => Math.max(min, Math.min(max, Math.round(next))),
     [min, max],
   );
+  const results = reveal?.results ?? null;
   const displayValue = reveal ? reveal.misery : clampValue(value);
   const band = miseryBand(displayValue);
   const pct = percentOf(displayValue, min, max);
@@ -174,6 +175,20 @@ export function MiseryScale({
         };
       });
   }, [reveal]);
+
+  const playerRanges = useMemo(() => {
+    if (!players) return [];
+    return players.flatMap((player, playerIndex) =>
+      player.cardValues.slice(-6).map((value, index) => ({
+        key: `${player.id}-${index}`,
+        value,
+        color: HISTORY_COLORS[playerIndex % HISTORY_COLORS.length] ?? '#1746C8',
+        avatar: player.avatar,
+        first: index === 0,
+        name: player.name,
+      })),
+    );
+  }, [players]);
 
   const historyTokens = useMemo(() => {
     if (!history || !players) return [];
@@ -307,6 +322,29 @@ export function MiseryScale({
             </div>
           )}
 
+          {/* Each player's own card values are shown on the scale in their colour. */}
+          {!reveal && playerRanges.length > 0 && (
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              {playerRanges.map((marker) => (
+                <span
+                  key={marker.key}
+                  className={clsx(
+                    'player-range-marker',
+                    marker.first && 'player-range-marker--first',
+                  )}
+                  style={{
+                    insetInlineStart: `${percentOf(marker.value, min, max)}%`,
+                    borderColor: marker.color,
+                  }}
+                >
+                  {marker.first && (
+                    <Avatar id={marker.avatar} name={marker.name} size="xs" decorative />
+                  )}
+                </span>
+              ))}
+            </div>
+          )}
+
           {/* Every previously guessed card stays on the scale as a token. */}
           {!reveal && historyTokens.length > 0 && (
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -395,6 +433,26 @@ export function MiseryScale({
               className="h-11 w-[72px] rounded-[12px] border border-[var(--color-border-input)] bg-white text-center font-numeric text-[16px] font-bold tabular-nums text-[var(--color-navy)] focus:border-[var(--color-blue-700)] focus:outline-none focus:shadow-[var(--shadow-focus)] disabled:opacity-60"
             />
           </label>
+        )}
+      </div>
+
+      <div className="misery-footer" aria-hidden={!reveal}>
+        {reveal ? (
+          <span
+            className={clsx(
+              'misery-verdict',
+              results?.some((result) => result.awarded > 0)
+                ? 'misery-verdict--win'
+                : 'misery-verdict--miss',
+            )}
+          >
+            {he.reveal.results}
+            <span className="ms-1.5">
+              {results?.some((result) => result.awarded > 0) ? '✓' : '✕'}
+            </span>
+          </span>
+        ) : (
+          <span className="misery-hint">{he.game.meterHint}</span>
         )}
       </div>
     </div>

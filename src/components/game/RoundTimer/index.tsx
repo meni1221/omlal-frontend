@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { he } from '@/i18n';
 import { formatClock, serverOffset } from '@/lib/format';
+import { sfx } from '@/lib/sfx';
 
 export interface RoundTimerProps {
   deadlineAt: string | null;
@@ -28,11 +29,13 @@ export function RoundTimer({
   const [announcement, setAnnouncement] = useState('');
   const firedRef = useRef<string | null>(null);
   const thresholdsRef = useRef<Set<number>>(new Set());
+  const tickedRef = useRef<Set<number>>(new Set());
   const offset = useMemo(() => serverOffset(serverTime), [serverTime]);
 
   useEffect(() => {
     setTick(Date.now());
     thresholdsRef.current = new Set();
+    tickedRef.current = new Set();
   }, [deadlineAt]);
 
   useEffect(() => {
@@ -68,6 +71,10 @@ export function RoundTimer({
               : 'נשארו 30 שניות',
         );
       }
+    }
+    if (seconds > 0 && seconds <= 10 && !tickedRef.current.has(seconds)) {
+      tickedRef.current.add(seconds);
+      sfx.tick(seconds <= 3);
     }
     if (remaining === 0 && firedRef.current !== deadlineAt) {
       firedRef.current = deadlineAt;

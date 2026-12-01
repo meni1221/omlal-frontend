@@ -182,28 +182,63 @@
   }
 
   .misery-track {
-    height: 20px;
+    height: 22px;
     border: 3px solid var(--color-navy);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--gradient-misery);
     box-shadow: 0 3px 0 var(--color-navy), inset 0 2px 4px rgba(20, 33, 61, 0.28);
   }
 
   .misery-thumb {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    width: 36px;
+    height: 40px;
+    border-radius: var(--radius-sm);
     border: 3px solid var(--color-navy);
     background: var(--color-cream);
     box-shadow: 0 4px 0 var(--color-navy), 0 8px 16px rgba(20, 33, 61, 0.4);
   }
 
   .misery-thumb__inner {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
+    width: 18px;
+    height: 22px;
+    border-radius: 4px;
     border: 3px solid var(--color-blue-700);
     background: var(--color-white);
+  }
+
+  .misery-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .misery-verdict,
+  .misery-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: 2px solid var(--color-navy);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 900;
+    box-shadow: 0 2px 0 var(--color-navy);
+  }
+
+  .misery-verdict--win {
+    background: var(--color-success-soft);
+    color: var(--color-success-700);
+  }
+
+  .misery-verdict--miss {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-700);
+  }
+
+  .misery-hint {
+    background: var(--color-cream);
+    color: var(--color-navy);
   }
 
   .misery-bubble,
@@ -218,6 +253,29 @@
   .misery-flag {
     background: var(--color-navy);
     color: var(--color-orange-300);
+  }
+
+  .player-range-marker {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 26px;
+    transform: translate(-50%, -50%);
+    border: 2px solid;
+    border-radius: 3px;
+    background: var(--color-white);
+    box-shadow: 0 2px 0 rgba(20, 33, 61, 0.45);
+  }
+
+  .player-range-marker--first {
+    top: -12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-cream);
   }
 
   .score-row {
@@ -1002,7 +1060,31 @@ body::after {
   }
 }
 
-.guess-history > div:last-child > div {
+.guess-history__players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.guess-history__player {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  padding: 3px 5px;
+  box-shadow: 0 2px 0 var(--color-navy);
+}
+
+.guess-history__who {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 74px;
+}
+
+.guess-history__player > div:last-child > div {
   animation: omlal-deal-out 380ms var(--ease-spring) both;
 }
 
@@ -1199,6 +1281,34 @@ body::after {
   .app-shell:not(.game-screen) main > section.home-compact-hide {
     display: none;
   }
+}
+
+.exit-button__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-soft);
+  box-shadow: 0 2px 0 var(--color-navy);
+}
+
+.exit-button {
+  border: 2px solid var(--color-navy);
+  background: var(--color-cream);
+  box-shadow: 0 3px 0 var(--color-navy);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.exit-button:hover {
+  background: var(--color-orange-100);
+}
+
+.exit-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-navy);
 }
 
 /* Offline state — branded "OMLAL without a network" banner. */

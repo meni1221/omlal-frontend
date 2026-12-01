@@ -206,7 +206,8 @@ export const en = {
   reveal: {
     title: 'The real score',
     scoreLine: (v: number) => `Misery level: ${v}`,
-    results: 'Turn results',
+    results: 'Did it work?',
+    resultsLong: 'Turn results',
     perfect: 'You nailed the misery! +1 card',
     close: 'Right slot! +1 card',
     miss: 'The situation was different — miss',

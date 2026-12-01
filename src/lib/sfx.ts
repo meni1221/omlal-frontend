@@ -70,6 +70,14 @@ class SoundEffects {
     this.note(ctx, 261.63, 0.24, 0.32, 'triangle', 0.08);
   }
 
+  /** A short clock tick for the final ten seconds of a turn. */
+  tick(urgent = false): void {
+    const ctx = this.context();
+    if (!ctx) return;
+    void ctx.resume().catch(() => undefined);
+    this.note(ctx, urgent ? 1046.5 : 880, 0, 0.06, 'square', 0.08);
+  }
+
   /** A quick flick + tap, like pulling a card off the deck. */
   cardDraw(): void {
     const ctx = this.context();

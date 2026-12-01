@@ -214,7 +214,7 @@ export function RevealOverlay({
               value={card.misery}
               reveal={{ misery: card.misery, results, players: state.players }}
               compact
-              helper={he.reveal.results}
+              helper={he.reveal.resultsLong}
             />
           </div>
 

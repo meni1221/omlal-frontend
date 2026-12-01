@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { he } from '@/i18n';
-import { ChevronRightIcon } from '@/components/ui';
+import { AssetIcon } from '@/components/ui';
 
 export interface AppHeaderProps {
   title: ReactNode;
@@ -31,9 +31,11 @@ export function AppHeader({
             type="button"
             onClick={onBack}
             aria-label={backLabel}
-            className="exit-button flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[var(--radius-pill)] px-3 font-display text-[13px] font-extrabold text-[var(--color-navy)]"
+            className="exit-button flex min-h-[46px] shrink-0 items-center gap-2 rounded-[var(--radius-md)] px-3 font-display text-[13px] font-extrabold text-[var(--color-navy)]"
           >
-            <ChevronRightIcon size={18} />
+            <span className="exit-button__icon" aria-hidden="true">
+              <AssetIcon name="Quit" size={28} tone="orange" />
+            </span>
             <span>{backLabel}</span>
           </button>
         ) : (

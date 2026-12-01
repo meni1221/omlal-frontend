@@ -211,7 +211,8 @@ export const he = {
   reveal: {
     title: 'הציון האמיתי',
     scoreLine: (v: number) => `רמת האומללות: ${v}`,
-    results: 'תוצאות הסיבוב',
+    results: 'הצליחו?',
+    resultsLong: 'תוצאות הסיבוב',
     perfect: 'זיהיתם את האומללות! +1 קלף',
     close: 'המקום הנכון! +1 קלף',
     miss: 'המצב היה אחר לגמרי — פספוס',
