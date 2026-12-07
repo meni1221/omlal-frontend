@@ -1,0 +1,148 @@
+// CardCollection styles — ratings plus already-guessed scenario texts.
+
+.card-collection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  box-shadow: 0 3px 0 var(--color-navy);
+  overflow: hidden;
+}
+
+.card-collection__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-collection__label {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.card-collection__values,
+.card-collection__texts {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.card-collection__value {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 6px;
+  border: 2px solid var(--color-orange-500);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-family: var(--font-numeric);
+  font-size: 17px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 0 rgba(20, 33, 61, 0.35);
+}
+
+.card-collection__text {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  max-width: 168px;
+  min-height: 34px;
+  padding: 3px 7px;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  box-shadow: 0 2px 0 var(--color-navy);
+}
+
+.card-collection__category {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--color-blue-700);
+  line-height: 1.1;
+}
+
+.card-collection__excerpt {
+  max-width: 152px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-navy);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-collection__empty {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+@media (max-height: 560px) {
+  .game-screen .card-collection {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  .game-screen .card-collection__row {
+    flex: 1 1 0;
+    gap: 4px;
+  }
+
+  /* Keep the icons, drop the long labels — the icons carry the meaning. */
+  .game-screen .card-collection__label {
+    gap: 2px;
+    font-size: 0;
+  }
+
+  .game-screen .card-collection__label svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .game-screen .card-collection__value {
+    min-width: 32px;
+    height: 28px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .game-screen .card-collection__text {
+    max-width: 150px;
+    min-height: 28px;
+    padding: 2px 5px;
+  }
+
+  .game-screen .card-collection__category {
+    display: none;
+  }
+
+  .game-screen .card-collection__excerpt {
+    max-width: 140px;
+    font-size: 11px;
+  }
+}

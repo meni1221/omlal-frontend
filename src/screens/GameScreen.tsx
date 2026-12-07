@@ -8,17 +8,16 @@ import { sfx } from '@/lib/sfx';
 import { SettingsSheet } from '@/components/layout/SettingsSheet';
 import { AssetIcon, Button, LockIcon, Sheet } from '@/components/ui';
 import {
-  CardIcon,
   ClockIcon,
   PauseIcon,
   PlayIcon,
-  TargetIcon,
   TrophyIcon,
 } from '@/components/ui/Icons';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { ConnectionBanner } from '@/components/layout/ConnectionBanner';
 import { LeaveSheet } from '@/components/layout/LeaveSheet';
 import {
+  CardCollection,
   GameTable,
   GuessHistory,
   MiseryScale,
@@ -199,22 +198,12 @@ export function GameScreen({ state, session }: GameScreenProps) {
               className="shrink-0"
             />
 
-            <div className="flex shrink-0 items-center justify-center gap-2">
-              <span className="range-label flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-text-secondary)]">
-                <CardIcon size={14} className="text-[var(--color-orange-600)]" />
-                {he.game.rangeTitle}
-                <TargetIcon size={13} className="text-[var(--color-blue-700)]" />
-              </span>
-              {cardValues.slice(-8).map((value, index) => (
-                <span
-                  key={`${value}-${index}`}
-                  dir="ltr"
-                  className="flex min-h-[30px] min-w-[38px] items-center justify-center rounded-[10px] border-2 border-[var(--color-orange-400)] bg-[var(--color-cream)] px-1.5 font-numeric text-[15px] font-black text-[var(--color-navy)] shadow-[var(--shadow-sm)]"
-                >
-                  {value}
-                </span>
-              ))}
-            </div>
+            <CardCollection
+              values={cardValues}
+              cards={turnPlayer?.guessedCards ?? []}
+              playerName={turnPlayer?.name ?? ''}
+              className="shrink-0"
+            />
           </div>
 
           <div className="game-play-column flex min-h-0 flex-1 flex-col gap-2">

@@ -31,7 +31,8 @@ export function GameTable({
   return (
     <div className={clsx('game-table', className)} aria-label={he.table.label}>
       {players.map((player, index) => {
-        const angle = -Math.PI / 2 + (index / total) * Math.PI * 2;
+        // Start at the right edge so seats never sit behind the centre deck.
+        const angle = (index / total) * Math.PI * 2;
         return (
           <PlayerSeat
             key={player.id}

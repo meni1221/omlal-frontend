@@ -98,24 +98,12 @@
   .player-range-marker {
       position: absolute;
       top: 50%;
-      width: 6px;
-      height: 26px;
+      width: 4px;
+      height: 18px;
       transform: translate(-50%, -50%);
-      border: 2px solid;
-      border-radius: 3px;
-      background: var(--color-white);
-      box-shadow: 0 2px 0 rgba(20, 33, 61, 0.45);
-    }
-
-  .player-range-marker--first {
-      top: -12px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--color-cream);
+      border: 1px solid rgba(20, 33, 61, 0.75);
+      border-radius: 2px;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
     }
 }
 
@@ -149,6 +137,21 @@
 
 .scale-range-marker--high {
   background: var(--color-blue-700);
+}
+
+@media (max-height: 560px) {
+  .game-screen .misery-scale {
+    padding: 6px 10px;
+  }
+
+  .game-screen .misery-scale .misery-scale-track-wrap {
+    padding-top: 40px;
+    padding-bottom: 22px;
+  }
+
+  .game-screen .misery-scale-helper {
+    display: none;
+  }
 }
 
 @media (min-width: 768px) {

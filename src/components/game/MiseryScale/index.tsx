@@ -183,9 +183,6 @@ export function MiseryScale({
         key: `${player.id}-${index}`,
         value,
         color: HISTORY_COLORS[playerIndex % HISTORY_COLORS.length] ?? '#1746C8',
-        avatar: player.avatar,
-        first: index === 0,
-        name: player.name,
       })),
     );
   }, [players]);
@@ -231,7 +228,7 @@ export function MiseryScale({
         </span>
       </div>
 
-      <div className={clsx('relative', compact ? 'pb-6 pt-11' : 'pb-7 pt-12')}>
+      <div className={clsx('misery-scale-track-wrap relative', compact ? 'pb-6 pt-11' : 'pb-7 pt-12')}>
         {/* Value bubble */}
         <div
           className="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center"
@@ -328,19 +325,13 @@ export function MiseryScale({
               {playerRanges.map((marker) => (
                 <span
                   key={marker.key}
-                  className={clsx(
-                    'player-range-marker',
-                    marker.first && 'player-range-marker--first',
-                  )}
+                  className="player-range-marker"
                   style={{
                     insetInlineStart: `${percentOf(marker.value, min, max)}%`,
                     borderColor: marker.color,
+                    background: marker.color,
                   }}
-                >
-                  {marker.first && (
-                    <Avatar id={marker.avatar} name={marker.name} size="xs" decorative />
-                  )}
-                </span>
+                />
               ))}
             </div>
           )}
@@ -354,7 +345,7 @@ export function MiseryScale({
                   className="history-token"
                   style={{
                     insetInlineStart: `${percentOf(token.value, min, max)}%`,
-                    bottom: `calc(100% + ${5 + token.lane * 11}px)`,
+                    top: `calc(100% + ${3 + token.lane * 6}px)`,
                     borderColor: token.color,
                   }}
                 />
@@ -362,8 +353,8 @@ export function MiseryScale({
             </div>
           )}
 
-          {/* Collected cards are position markers, not walls. */}
-          {!reveal && (markerValues?.length ?? 0) > 0 && (
+          {/* Fallback markers when no full player list is available. */}
+          {!reveal && !players && (markerValues?.length ?? 0) > 0 && (
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               {markerValues!.map((value, index) => (
                 <span
@@ -412,7 +403,7 @@ export function MiseryScale({
         </div>
       </div>
 
-      <div className="mt-1 flex items-center gap-3">
+      <div className="misery-scale-helper mt-1 flex items-center gap-3">
         <p id={helperId} className="flex-1 text-[12px] leading-4 text-[var(--color-text-secondary)]">
           {locked ? he.game.locked : helper}
         </p>
